@@ -607,3 +607,97 @@ split 298 to 230, and the bill fell.
 - The "SS" labels in the April 2026 Noes (see 3.5).
 - 2008: the Rajya Sabha debate on the Delimitation (Amendment) and RP (Amendment) Bills; the 19 Feb 2008 Presidential
   Order and the 26 Nov 2008 consolidated Order in the Gazette; the printed date of the Lok Sabha debate.
+
+## Part 4. Could a redraw be bent towards the ruling party? A Tamil Nadu test on 2024 votes
+
+**Question (AK, 29 Nov 2026):** if constituencies are redrawn, could the BJP draw Tamil Nadu's map to suit itself?
+Two parts: what the law allows, and what the 2024 votes say a biased map could do. Work of 29 Nov 2026.
+
+### 4.1 What the law allows [Delimitation Act, 2002, bare-act text at advocatekhoj.com]
+
+- **Who draws:** a three-member Commission: a serving or retired Supreme Court judge "appointed by the Central
+  Government" as Chairperson; the Chief Election Commissioner (or an Election Commissioner he nominates); and the State
+  Election Commissioner of the state concerned (s.3).
+- **MPs and MLAs advise but cannot decide:** ten associate members per state, nominated by the Speakers "having due regard
+  to the composition of the House"; "None of the associate members shall have a right to vote or to sign any decision of
+  the Commission" (s.5(2), 5(4)).
+- **The drawing rules:** constituencies "shall, as far as practicable, be geographically compact areas", with regard "to
+  physical features, existing boundaries of administrative units, facilities of communication and public convenience";
+  "every assembly constituency shall be so delimited as to fall wholly within one parliamentary constituency"
+  (s.9(1)(a),(b)). In 2008 the Commission allowed "10 per cent plus or minus" from the average (3.4b).
+- **Drafts are public:** proposals and associate members' dissents are published and objections heard in public
+  sittings (s.9(2)).
+- **No court can undo it:** once published, an order "shall have the force of law and shall not be called in question in
+  any court" (s.10(2)).
+- **The real lever is the next Act.** Each round has had its own Act (1952, 1962, 1972, 2002). A new Delimitation Act is
+  an ordinary law, passed by simple majority, and it can change the Commission's make-up and rules; the central
+  government also picks the chair. That is where any bias would have to enter; the drawing itself is constrained.
+
+### 4.2 The test
+
+**Data (official, read 29 Nov 2026):**
+- 2024 Lok Sabha votes for each of TN's **234 assembly segments**, from the TN Chief Electoral Officer's "Form 20 Final
+  Result Sheet Part II" for all 39 seats (https://elections.tn.gov.in/GELS2024_Form20_Part2/PC01.pdf ... PC39.pdf).
+  Mayiladuthurai's Part II is by counting round, so its six segments come from the Form 20 Part I files
+  (https://www.elections.tn.gov.in/GELS2024_Form20/Form20/PC28/AC160.pdf etc., EVM total row).
+- Most sheets are scans, transcribed by hand and checked: every segment row adds to its printed total, and every
+  candidate's segment votes add to the printed EVM total, for all 39 seats. Parties come from the CEO's Form 7A candidate
+  lists (950 candidates; https://www.erolls.tn.gov.in/pcwithcandidate2024/PC_LIST_2024.aspx).
+- Electors per segment: ECI GE-2024 Statistical Report 15
+  (https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/15-Assembly-SegmentWise-Information-Electors.pdf);
+  each segment's "votes polled on EVM" there equals the Form 20 total, all 234.
+- Segment neighbours: DataMeet's post-2008 assembly map, scraped from ECI's polling-station site
+  (https://github.com/datameet/maps/tree/master/assembly-constituencies). DataMeet warns of small shifts, so neighbours
+  were taken with a ~300 m tolerance.
+
+**Alliances as they stood in 2024** (EVM votes): DMK front (DMK, INC, CPI, CPI(M), VCK, MDMK, IUML) **47.4%**; AIADMK
+front (AIADMK, DMDK) **22.8%**; BJP front (BJP, PMK, TMC(M), AMMK, and O. Panneerselvam as the BJP-backed independent in
+Ramanathapuram) **18.4%**; NTK **8.2%**; others 3.2%. Grouping the segments into the 2024 seats reproduces the result:
+DMK front 39 of 39.
+
+**Who led where:** DMK front 221 segments, AIADMK front 10, BJP front **3** (Pennagaram, Dharmapuri, Pappireddipatti, all
+in Dharmapuri seat). The BJP front's best segments elsewhere (Nagercoil 42.3%, Kanniyakumari 38.0%, Vellore 37.9%,
+Coimbatore South 37.3%) still trail the DMK front.
+
+**Method:** regroup the 234 segments into 39 seats with a standard redistricting algorithm (ReCom: repeatedly merge two
+neighbouring seats and split them again along a random spanning tree). Two rule sets:
+- **(A)** each seat = six whole, connected segments (as in 2008: 234 = 39 × 6);
+- **(B)** each seat within **±20%** of the average 2024 electors. The 2008 rule of ±10% cannot be met with whole 2024
+  segments: they now range from 1.73 lakh to 6.68 lakh electors (Sholinganallur), and today's seats already run from
+  −16% to +49%.
+Then (i) a neutral sample of lawful maps (10,000 under A, 5,000 under B), and (ii) a search for the map that maximises
+one side's seats (20,000 short bursts; three seeds under A). Votes are held fixed at 2024.
+
+### 4.3 Results
+
+| Votes counted as | Today's map | Neutral lawful maps | Best map for that side (search) |
+| --- | --- | --- | --- |
+| **BJP front alone (18.4%)** | 0 | 0 (A: 0 in all 10,000; B: 1 seat in 0.6% of maps) | **0** (A), **1** (B, around Dharmapuri) |
+| AIADMK front alone (22.8%) | 0 | 0; 1 seat in 19% of maps (A) | not searched |
+| **BJP front + AIADMK front added (41.1%, hypothetical)** | 13 | 9–13 in most maps; full range 6–17 | **22** (A), **21** (B) |
+
+**Read plainly:**
+1. **On its own, the BJP's alliance cannot be drawn into Tamil Nadu seats.** At 18% of the vote it led 3 of 234
+   segments. No lawful regrouping of whole segments gives it a seat (rule A); with looser population rules, one seat
+   around Dharmapuri is the most found.
+2. **Boundaries matter only when the race is close.** If the BJP and AIADMK fronts' 2024 votes are simply added (41.1%
+   against 47.4%), today's map gives them 13 seats and a neutral map usually 9–13. A map drawn to favour them reaches
+   **21–22 of 39**, a majority from a minority of the vote. That is the size of the danger, and it exists only together
+   with an alliance that makes the race close.
+3. **That swing is what the safeguards are for:** compactness, whole administrative units, the ±10% rule, published
+   drafts and public sittings. A 22-seat map would have to pass all of those in public. The best plan found is saved
+   (`data/tn_redraw/max_combined_plan.json`) so its shapes can be checked against those rules; that check is **not
+   done**.
+
+**Limits:**
+- Votes are held at 2024. Voters, candidates and alliances move; the combined row is arithmetic, not a forecast.
+- The building blocks are today's whole assembly segments. A real Commission also redraws the segments themselves, from
+  villages and wards, which gives more freedom. The booth-level Form 20 Part I files (per segment, same CEO site) would
+  let us test that; **not done**.
+- The neutral sample shows what an unbiased map usually gives; it is a guide, not a guarantee.
+- For Tamil Nadu, the number of seats it gets (the freeze, Parts 1–3) matters more than the lines inside it.
+
+**Files** (`docs/newsletter/data/tn_redraw/`): `tn_2024_segment_votes_by_alliance.csv` (234 rows); `form20_json/` (the
+39 transcribed sheets, with checks and Form 7A party matches); `adj.py` and `adj.json` (neighbours); `build.py`;
+`sim.py` (e.g. `COUNT=1 TOL=0 MERGE=1 python sim.py optimize 1 NDA+ADMK 20000`; it expects `ac_blocs.json` and
+`adj.json` beside it, as built by `build.py`); `max_combined_plan.json`.

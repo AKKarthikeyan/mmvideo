@@ -1,0 +1,291 @@
+{
+ "pc_no": 30,
+ "pc_name": "Thanjavur",
+ "candidates": [
+  {
+   "name": "SIVANESAN P",
+   "party": ""
+  },
+  {
+   "name": "MURASOLI S",
+   "party": ""
+  },
+  {
+   "name": "MURUGANANTHAM M",
+   "party": ""
+  },
+  {
+   "name": "JAYABALA",
+   "party": ""
+  },
+  {
+   "name": "HUMAYUN KABIR",
+   "party": ""
+  },
+  {
+   "name": "ER ARJUN S",
+   "party": ""
+  },
+  {
+   "name": "EZHILARASAN S",
+   "party": ""
+  },
+  {
+   "name": "KARIKALA CHOLAN S",
+   "party": ""
+  },
+  {
+   "name": "SANTHOSH M",
+   "party": ""
+  },
+  {
+   "name": "SARAVANAN M",
+   "party": ""
+  },
+  {
+   "name": "SENTHIL KUMAR N",
+   "party": ""
+  },
+  {
+   "name": "RENGASAMY C",
+   "party": ""
+  }
+ ],
+ "rows": [
+  {
+   "ac_no": 167,
+   "ac_name": "Mannargudi",
+   "votes": [
+    32897,
+    83679,
+    27203,
+    330,
+    19583,
+    175,
+    539,
+    155,
+    282,
+    1116,
+    681,
+    2333
+   ],
+   "nota": 1923,
+   "total_valid": 170896
+  },
+  {
+   "ac_no": 173,
+   "ac_name": "Thiruvaiyaru",
+   "votes": [
+    31287,
+    101270,
+    26759,
+    405,
+    26611,
+    346,
+    578,
+    166,
+    237,
+    1230,
+    720,
+    784
+   ],
+   "nota": 2191,
+   "total_valid": 192584
+  },
+  {
+   "ac_no": 174,
+   "ac_name": "Thanjavur",
+   "votes": [
+    23315,
+    93499,
+    26358,
+    360,
+    20560,
+    244,
+    470,
+    193,
+    239,
+    1134,
+    749,
+    559
+   ],
+   "nota": 3218,
+   "total_valid": 170898
+  },
+  {
+   "ac_no": 175,
+   "ac_name": "Orathanadu",
+   "votes": [
+    26707,
+    80095,
+    31324,
+    504,
+    20745,
+    225,
+    493,
+    253,
+    384,
+    1294,
+    926,
+    4093
+   ],
+   "nota": 1831,
+   "total_valid": 168874
+  },
+  {
+   "ac_no": 176,
+   "ac_name": "Pattukkottai",
+   "votes": [
+    31382,
+    76666,
+    30243,
+    358,
+    13936,
+    192,
+    638,
+    166,
+    421,
+    833,
+    452,
+    6960
+   ],
+   "nota": 1838,
+   "total_valid": 164085
+  },
+  {
+   "ac_no": 177,
+   "ac_name": "Peravurani",
+   "votes": [
+    36584,
+    63613,
+    27700,
+    443,
+    18248,
+    258,
+    1116,
+    276,
+    419,
+    1123,
+    605,
+    3401
+   ],
+   "nota": 1673,
+   "total_valid": 155459
+  }
+ ],
+ "evm_total": {
+  "votes": [
+   182172,
+   498822,
+   169587,
+   2400,
+   119683,
+   1440,
+   3834,
+   1209,
+   1982,
+   6730,
+   4133,
+   18130
+  ],
+  "nota": 12674,
+  "total_valid": 1022796
+ },
+ "postal": {
+  "votes": [
+   490,
+   3423,
+   1026,
+   10,
+   610,
+   6,
+   17,
+   8,
+   10,
+   65,
+   25,
+   61
+  ],
+  "nota": 159,
+  "total_valid": 5910
+ },
+ "checks": {
+  "rows_ok": true,
+  "columns_ok": true
+ },
+ "notes": "Read from PDF text layer. No party row on sheet; parties left blank. total_valid = valid votes + NOTA (sheet 'Total of Valid Votes' column excludes NOTA; sheet 'Total' adds rejected for postal). Rejected: postal 544, EVM 0; tendered 3 (Orathanadu).",
+ "candidates_f7a": [
+  {
+   "name_f20": "SIVANESAN P",
+   "name_f7a": "SIVANESAN P",
+   "party_f7a": "Desiya Murpokku Dravida Kazhagam",
+   "match": 1.0
+  },
+  {
+   "name_f20": "MURASOLI S",
+   "name_f7a": "MURASOLI S",
+   "party_f7a": "Dravida Munnetra Kazhagam",
+   "match": 1.0
+  },
+  {
+   "name_f20": "MURUGANANTHAM M",
+   "name_f7a": "MURUGANATHAM M",
+   "party_f7a": "Bharatiya Janata Party",
+   "match": 0.96
+  },
+  {
+   "name_f20": "JAYABALA",
+   "name_f7a": "JAYAPAL A",
+   "party_f7a": "Bahujan Samaj Party",
+   "match": 0.88
+  },
+  {
+   "name_f20": "HUMAYUN KABIR",
+   "name_f7a": "HUMAYUN KABIR M I",
+   "party_f7a": "Naam Tamilar Katchi",
+   "match": 1.0
+  },
+  {
+   "name_f20": "ER ARJUN S",
+   "name_f7a": "ARJUN S",
+   "party_f7a": "Independent",
+   "match": 1.0
+  },
+  {
+   "name_f20": "EZHILARASAN S",
+   "name_f7a": "EZHILARASAN S",
+   "party_f7a": "Independent",
+   "match": 1.0
+  },
+  {
+   "name_f20": "KARIKALA CHOLAN S",
+   "name_f7a": "KARIKALA CHOLAN S",
+   "party_f7a": "Independent",
+   "match": 1.0
+  },
+  {
+   "name_f20": "SANTHOSH M",
+   "name_f7a": "SANTHOSH M",
+   "party_f7a": "Independent",
+   "match": 1.0
+  },
+  {
+   "name_f20": "SARAVANAN M",
+   "name_f7a": "SARAVANAN M",
+   "party_f7a": "Independent",
+   "match": 1.0
+  },
+  {
+   "name_f20": "SENTHIL KUMAR N",
+   "name_f7a": "SENTHILKUMAR",
+   "party_f7a": "Independent",
+   "match": 0.96
+  },
+  {
+   "name_f20": "RENGASAMY C",
+   "name_f7a": "RENGASAMY C",
+   "party_f7a": "Independent",
+   "match": 1.0
+  }
+ ]
+}

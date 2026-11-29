@@ -1,6 +1,7 @@
 # Issue 1 – The delimitation bill, take two
 
-*Draft for AK, written 29 Nov 2026 for publication on the morning of Monday 30 Nov 2026, before the bill is tabled.
+*Draft for AK, written 29 Nov 2026. The bill text and the April debate record are summarised in
+[`RESEARCH_DELIMITATION.md`](RESEARCH_DELIMITATION.md); prefer it where this draft and the research file differ. for publication on the morning of Monday 30 Nov 2026, before the bill is tabled.
 Facts are checked against the sources listed at the end. Where sources disagree, the text says so. Re-check the
 status on the morning of publication: this story is moving daily.*
 
@@ -31,7 +32,10 @@ present; we use the figure the other two sources agree on.)
 
 The April bill's weak point was the south. It removed the freeze, in place since 1976, on how many seats each state
 gets. Southern states, whose populations have grown more slowly since 1971, feared losing their share to the north.
-Amit Shah promised in the debate that every state would get the same 50% increase, but that promise was not in the text.
+In the debate, Prime Minister Modi promised the ratio between states would not change ("if you want the word guarantee,
+I'll use it"), and Amit Shah offered to add the 50% in writing if the opposition committed to passing the bill. It
+wasn't in the text, and YSRCP's Midhun Reddy summed up the problem: "a mere oral commitment is not enough." (Lok Sabha
+debates, 16–17 Apr 2026; full who-said-what in `RESEARCH_DELIMITATION.md`.)
 
 **The new bill writes it in.** According to the bill's text as reported:
 
@@ -44,7 +48,8 @@ Amit Shah promised in the debate that every state would get the same 50% increas
 - A three-member delimitation commission: a serving or former Supreme Court judge, the Chief Election Commissioner or an
   Election Commissioner, and a state election commissioner. Each state gets 10 non-voting associate members (five MPs,
   five MLAs). (The Wire)
-- Women's reservation follows the new boundaries, for 15 years, with reserved seats rotating. (The Wire)
+- Women's reservation starts after this delimitation and ends 15 years after the 2023 law came into force (it was
+  notified on 16 Apr 2026, so April 2041), unless Parliament extends it. Reserved seats rotate. (Bill text, Article 334A)
 - State assembly ceilings rise from 500 to 650.
 
 The arithmetic has also moved. After 26 opposition MPs realigned, the NDA has about **320** of 540 sitting MPs. If all

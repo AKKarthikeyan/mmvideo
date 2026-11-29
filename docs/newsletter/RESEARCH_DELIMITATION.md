@@ -498,6 +498,71 @@ Sources:
 - **NOT READ:** RS 16 Dec 2003, the statutory resolution against the Delimitation (Amendment) Ordinance, 2003 (pp.301–324,
   downloaded, not yet read); the LS introduction on 2 May 2003.
 
+### 3.4b 2008: the new map that the 2009 election used
+
+The Kuldip Singh Commission redrew every constituency inside each state on the 2001 Census, but **kept each state's
+number of seats** (the 1971 freeze). The 2009 Lok Sabha election was the first general election on this map. Read in the
+originals on 29 Nov 2026 unless marked.
+
+**Steps, from the record.**
+- **14 Jan 2008:** the Delimitation (Amendment) Ordinance adds sections 10A and 10B to the Delimitation Act, 2002. 10A:
+  the President may "defer the delimitation exercise in a State" if "the unity and integrity of India is threatened or there
+  is a serious threat to the peace and public order". 10B: Jharkhand's final orders (O.N. 63(E), 30 Apr 2007, and
+  O.N. 110(E), 17 Aug 2007) "shall have no legal effect", and the old boundaries stay "until the year 2026". [Act No. 9 of
+  2008, assented 28 Mar 2008, deemed in force from 14 Jan 2008]
+- **8 Feb 2008:** four orders, S.O. 283(E) to 286(E), defer the exercise in Assam, Arunachal Pradesh, Nagaland and Manipur.
+  [LS Unstarred Q. 4641, 25 Apr 2008]
+- **19 Feb 2008:** "a Presidential Order has been issued on the 19th February, 2008 making delimitation Orders effective
+  with immediate effect in 22 States/Union territories" (Goa, Pondicherry, Mizoram, Kerala, Rajasthan, West Bengal,
+  Chhattisgarh, Punjab, Maharashtra, Sikkim, Delhi, Gujarat, Orissa, Uttar Pradesh, Uttaranchal, Himachal Pradesh,
+  Haryana, Andhra Pradesh, Madhya Pradesh, Karnataka, Tamil Nadu, Bihar). Tripura and Meghalaya from 20 Mar 2008. The
+  exercise was complete in all states "except the State of Jammu and Kashmir". [Law Minister H.R. Bhardwaj, LS Unstarred
+  Q. 4616, 25 Apr 2008]
+- **16 Apr 2008:** the Representation of the People (Amendment) Act, 2008 (10 of 2008) comes into force, letting the
+  Election Commission merge the state orders into one "Delimitation of Parliamentary and Assembly Constituencies Order,
+  2008". [same answer; Act text]
+- **26 Nov 2008:** the consolidated Order, 2008 is published for all states except Assam, Arunachal Pradesh, Manipur and
+  Nagaland. [recited in Gazette S.O. 903(E), 28 Feb 2020, which rescinds the Assam deferment]
+- In 2009, Jharkhand and the four north-eastern states still voted on the 1976 map. [MEA table, below]
+
+**What changed in the seats** [MEA, "State/UT wise seats in the Lok Sabha", 18 Mar 2009]: total 543 before and after;
+SC seats **79 → 84**, ST seats **41 → 47**. State totals unchanged. SC/ST changes: Andhra Pradesh SC 6→7, ST 2→3;
+Bihar SC 7→6; Chhattisgarh SC 2→1; Karnataka SC 4→5, ST 0→2; Madhya Pradesh ST 5→6; Maharashtra SC 3→5; Meghalaya
+ST 0→2; Punjab SC 3→4; Uttarakhand SC 0→1; Uttar Pradesh SC 18→17; West Bengal SC 8→10. Tamil Nadu: 39, 7 SC, unchanged.
+
+**The Commission's own account** [*Changing Face of Electoral India: Delimitation 2008*, Vol. I, Delimitation Commission]:
+- PDF p.2: since the 1971-census map, "the population has increased by almost 87%" and constituencies "had become
+  malapportioned".
+- PDF p.6: "the Outer Delhi Parliamentary Constituency had grown to a staggering 3.1 million people", against 0.35 million
+  in neighbouring Chandni Chowk.
+- PDF p.3: "The Commission held 130 public sittings in 24 States"; about 7,200 people addressed it.
+- PDF p.21: a deviation "of 10 per cent plus or minus" from the state or district average was allowed.
+
+**Lok Sabha debate on the two 2008 Bills** (with Prabodh Panda's resolution disapproving the ordinance; the resolution
+was "by leave, withdrawn"; both Bills passed by voice, PDF pp.25–26). Date not printed in this file; **11 Mar 2008**
+per PRS and a UNI report [Secondary].
+
+| Speaker | Seat | In their words | Where |
+| --- | --- | --- | --- |
+| **B. Mahtab** | Cuttack | the seat freeze came "because of the rise of population in the Northern States, because of control of population in the Southern States" | PDF p.8 |
+| **Suresh Prabhakar Prabhu** | Rajapur | "Are we going to put premium now on population?" | PDF p.10 |
+| **Varkala Radhakrishnan** | Chirayinkil | seats have "increased in the northern States where family planning programme was not implemented with seriousness" | PDF p.15 |
+| **H.R. Bhardwaj**, Law Minister (reply) | | "South had raised an issue that they had controlled the population and why they should suffer on that ground" | PDF p.25 |
+
+Sources:
+- LS Q. 4616 and 4641, 25 Apr 2008: https://eparlib.sansad.in/bitstream/123456789/566318/1/65365.pdf ,
+  https://eparlib.sansad.in/bitstream/123456789/566319/1/65366.pdf
+- LS debate, 2008 Bills: https://eparlib.sansad.in/bitstream/123456789/732051/1/9550.pdf
+- Delimitation (Amendment) Act, 2008: https://prsindia.org/files/bills_acts/acts_parliament/2008/the-delimitation-(amendment)-act,-2008.pdf
+- RP (Amendment) Act, 2008: https://prsindia.org/files/bills_acts/acts_parliament/2008/the-representation-of-the-people-(amendment)-act,-2008.pdf
+- Commission book, Vol. I (on the Tamil Nadu CEO site): https://www.elections.tn.gov.in/Web/forms/int1.pdf
+- MEA seat table: https://www.mea.gov.in/Uploads/PublicationDocs/19167_State_wise_seats_in_Lok_Sabha_18-03-2009.pdf
+- Gazette S.O. 903(E), 28 Feb 2020: https://egazette.gov.in/WriteReadData/2020/216453.pdf
+- Dates [Secondary]: https://prsindia.org/billtrack/the-delimitation-amendment-bill-2008 ,
+  https://www.oneindia.com/2008/03/11/delimitation-bills-passed-by-ls-1205251427.html
+- **NOT READ:** the Rajya Sabha debate on the 2008 Bills (rsdebate link returned a web page, not the PDF; 18 Mar 2008
+  per PRS); the 19 Feb 2008 Presidential Order and the 26 Nov 2008 Order in the Gazette itself.
+
 ### 3.5 April 2026: the division list by name and party
 
 The Lok Sabha's "Text of Debate" for 17 Apr 2026 is now on sansad.in, with no "uncorrected" mark, and it prints the full
@@ -540,3 +605,5 @@ split 298 to 230, and the bill fell.
 - LS 14 Dec 1972 passing; LS 2 May 2003 introduction; RS 16 Dec 2003 ordinance resolution; LS Division No. 6 of 6 May 2003.
 - The Kapur Commission's own order (522 → 542/543) and the 1976 ratifications.
 - The "SS" labels in the April 2026 Noes (see 3.5).
+- 2008: the Rajya Sabha debate on the Delimitation (Amendment) and RP (Amendment) Bills; the 19 Feb 2008 Presidential
+  Order and the 26 Nov 2008 consolidated Order in the Gazette; the printed date of the Lok Sabha debate.

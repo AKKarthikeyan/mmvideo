@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="UTF-8"/><style>
+      :root { --ink0: #05080d; --yel: #fff200; --cream: #f3ead3; --blue: #4f93e0; --red: #e0644c; --gold: #ffd27a; --green: #6fbf8e;
+        --font: "Inter", sans-serif; --cond: "Oswald", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink0); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); color: var(--cream); }
+      #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 52%, rgba(0,0,0,0.74) 100%); }
+      .anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .tag { position: absolute; transform: translate(-50%, -100%); padding: 12px 20px 11px; border-radius: 14px; white-space: nowrap;
+        background: linear-gradient(180deg, rgba(20,30,46,0.88), rgba(6,10,16,0.88)); border: 1px solid rgba(255,255,255,0.22);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+        font: 700 26px/1.12 var(--font); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cream); }
+      .tag b { color: var(--yel); margin-right: 10px; }
+      .tag small { display: block; margin-top: 7px; font: 400 19px/1.1 var(--font); letter-spacing: 0.04em; text-transform: none; color: rgba(243,234,211,0.7); }
+      .tag.y { color: #1b1712; background: linear-gradient(180deg, #fff86a, #f4e200); border-color: #fffbb0; }
+      .tag.cool { border-color: rgba(79,147,224,0.75); color: #bcd8ff; }
+      .tag.warm { border-color: rgba(255,210,122,0.75); color: #ffe2a8; }
+      .static { position: relative; transform: none; }
+      .kicker { position: absolute; left: 96px; top: 64px; padding: 9px 14px; border-radius: 8px; background: rgba(5,8,13,0.74);
+        font: 700 21px/1 var(--font); letter-spacing: 0.2em; color: rgba(243,234,211,0.82); }
+      .kicker b { color: var(--yel); }
+      .title { position: absolute; left: 96px; bottom: 104px; font: 700 100px/0.98 var(--cond); color: var(--cream); text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,0.75); }
+      .title span { display: block; } .title .y { color: var(--yel); }
+      .src { position: absolute; padding: 7px 12px; border-radius: 8px; background: rgba(5,8,13,0.78); font: 400 19px/1.2 var(--font); letter-spacing: 0.03em; color: rgba(243,234,211,0.66); }
+      .pill { display: inline-block; padding: 8px 13px; border-radius: 8px; font: 700 18px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase;
+        background: rgba(79,147,224,0.24); border: 1px solid rgba(79,147,224,0.65); color: #cfe3ff; }
+      /* ---- the Moat Check card ---- */
+      .card { position: absolute; left: 1424px; top: 108px; width: 420px; padding: 22px 24px 18px; border-radius: 18px;
+        background: linear-gradient(180deg, rgba(14,24,38,0.92), rgba(6,10,16,0.92)); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+      .card h4 { display: flex; justify-content: space-between; font: 700 16px/1 var(--font); letter-spacing: 0.2em; color: rgba(243,234,211,0.6); margin-bottom: 12px; }
+      .card h4 b { color: var(--yel); }
+      .crow { display: flex; align-items: center; gap: 12px; height: 46px; border-top: 1px solid rgba(255,255,255,0.08); font: 700 21px/1 var(--font); letter-spacing: 0.02em; color: rgba(243,234,211,0.42); }
+      .crow .n { width: 22px; font: 700 24px/1 var(--cond); color: rgba(255,242,0,0.55); }
+      .crow .nm { flex: 1; text-transform: uppercase; }
+      .crow.on { color: var(--cream); } .crow.on .n { color: var(--yel); }
+      .chip { position: relative; width: 92px; height: 30px; border-radius: 8px; border: 2px dashed rgba(243,234,211,0.22); }
+      .chip i { position: absolute; inset: -2px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 700 15px/1 var(--font); letter-spacing: 0.12em; font-style: normal; opacity: 0; }
+      .chip i.p { background: var(--green); color: #07140c; } .chip i.h { background: var(--gold); color: #1b1712; } .chip i.f { background: var(--red); color: #1d0905; } .chip i.w { background: #ffb35c; color: #1b1712; }
+      .sep { margin: 10px 0 4px; font: 700 14px/1 var(--font); letter-spacing: 0.22em; color: rgba(243,234,211,0.5); }
+      .crow.g .nm { font-size: 19px; }
+      .verd { display: flex; gap: 10px; margin-top: 12px; }
+      .verd div { flex: 1; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); font: 700 14px/1 var(--font); letter-spacing: 0.16em; color: rgba(243,234,211,0.55); }
+      .verd div span { display: block; margin-top: 8px; font: 700 30px/1 var(--cond); letter-spacing: 0.02em; color: rgba(243,234,211,0.25); }
+      /* ---- F2 margin band ---- */
+      .mband { position: absolute; left: 96px; top: 300px; width: 1180px; padding: 28px 34px 26px; border-radius: 20px; background: rgba(5,8,13,0.82); border: 1px solid rgba(255,255,255,0.14); }
+      .mband .lbl { font: 700 22px/1.25 var(--font); letter-spacing: 0.12em; color: rgba(243,234,211,0.78); text-transform: uppercase; }
+      .bars { position: relative; display: flex; align-items: flex-end; gap: 26px; height: 360px; margin-top: 26px; padding-left: 6px; }
+      .bar { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+      .bar .col { width: 100%; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #fff200, #c9a233); transform-origin: 50% 100%; }
+      .bar .v { margin-bottom: 10px; font: 700 40px/1 var(--cond); color: var(--cream); }
+      .bar .yr { margin-top: 12px; font: 700 20px/1 var(--font); letter-spacing: 0.08em; color: rgba(243,234,211,0.7); }
+      .band { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(111,191,142,0.9); border-bottom: 2px dashed rgba(111,191,142,0.9); background: rgba(111,191,142,0.10); }
+      .band span { position: absolute; right: 8px; top: -34px; font: 700 18px/1 var(--font); letter-spacing: 0.14em; color: #8fe0ad; }
+      .q { position: absolute; left: 96px; top: 140px; }
+      .q .tag { white-space: normal; max-width: 1180px; font-size: 32px; }
+    
+.card{left:1300px;top:150px;width:520px;transform:rotate(2deg) scale(1.12);transform-origin:0 0} .crow{color:#f3ead3} .crow .n{color:#fff200}
+.big{position:absolute;left:80px;top:250px;font:700 210px/0.92 var(--cond);text-transform:uppercase;color:#f3ead3;text-shadow:0 14px 50px rgba(0,0,0,0.85)} .big .y{color:#fff200}
+.bg{position:absolute;inset:0;background:url(assets/stage.png) center/cover} .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,13,0.85) 0%,rgba(5,8,13,0.35) 55%,rgba(5,8,13,0.1) 100%)}
+.brand{position:absolute;left:86px;bottom:70px;font:700 34px/1 var(--font);letter-spacing:0.28em;color:rgba(243,234,211,0.8)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+<div class="bg"></div><div class="shade"></div>
+<div class="big"><div>7 tests.</div><div class="y">1 card.</div></div>
+<div class="card"><h4><span>MOAT CHECK</span><b>HUL · OUR JUDGEMENT</b></h4><div class="crow on"><span class="n">1</span><span class="nm">The crowd</span><span class="chip"><i class="h" style="opacity:1">PARTLY</i></span></div><div class="crow on"><span class="n">2</span><span class="nm">The hassle</span><span class="chip"><i class="f" style="opacity:1">FAIL</i></span></div><div class="crow on"><span class="n">3</span><span class="nm">Cheapest kitchen</span><span class="chip"><i class="h" style="opacity:1">PARTLY</i></span></div><div class="crow on"><span class="n">4</span><span class="nm">The price test</span><span class="chip"><i class="p" style="opacity:1">PASS</i></span></div><div class="crow on"><span class="n">5</span><span class="nm">Name &amp; paper</span><span class="chip"><i class="p" style="opacity:1">PASS</i></span></div><div class="crow on"><span class="n">6</span><span class="nm">Room for one</span><span class="chip"><i class="f" style="opacity:1">FAIL</i></span></div><div class="crow on"><span class="n">7</span><span class="nm">Copy that hurts</span><span class="chip"><i class="w" style="opacity:1">WATCH</i></span></div><div class="verd"><div>MOAT<span style="color:#ffd27a">NARROW</span></div><div>MARGIN<span style="color:#8fe0ad">STEADY</span></div></div></div>
+<div class="brand">MOAT &amp; MARGIN · READ IT LIKE AN ANALYST</div></div>
+<script>window.__timelines={main:{duration:()=>1,seek(){},pause(){},time:()=>0}};</script></body></html>

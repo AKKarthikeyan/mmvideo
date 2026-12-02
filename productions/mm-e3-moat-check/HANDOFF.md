@@ -14,7 +14,12 @@ Branch `moat60-e1-e3` (from origin/main). Holds E1 (finished, approved) and E3 (
 - E3 script v2: **approved by AK 2 Dec**. G6 PASS WITH FIXES, all 9 MUST FIX applied.
 - E3 style frames v1: rendered. AK's reply: build with **Remotion, Hyperframes, Three.js, Remotion skills, ffmpeg, whatever makes it premium**.
 
-## Build plan (agreed direction, not yet coded)
+## BUILT 3 Dec 2026 on the Mini (DRAFT for AK review)
+Final: Moat and Margin/01 Videos/Moat 60 E3 Moat Check/E3-7-test-moat-check.mp4 (13:11, -14.3 LUFS) + _small. Kit: 04 YouTube Kit/Moat 60 E3 Moat Check (youtube.txt, srt, thumb).
+Pipeline: `film/build.py` -> shots.json + stage_p1..3.html; `film/render_stage.sh` (Hyperframes, ~1.5 h) -> out/stage.mp4; re-encode stage CRF 15 -g 30 (seekable); `film/mix.py` -> out/e3_mix.wav; `film/render_final.sh` (Remotion over stage via http :8797, timeout 600 s) -> out/e3_final.mp4.
+To change only graphics/card: edit remotion/src, run build.py, then render_final.sh (needs out/stage.mp4, kept on the Mini SSD).
+
+## Build plan (as designed)
 1. **Three.js world in Hyperframes (stage):** Meena's stall, rival stall, school gate, 7-segment moat, children, coins (B01), bridge (B31), scooter (B30). Camera presets: open, hero, moat, seg:n (orbit to segment n, subject kept left of the card), side, top, end. Keyframes from a generated `shots.json`: cam, segment water levels (test intro fills its segment; trap beats drain it to ~0.4, then refill; B34–B36 HUL levels 0.5/0/0.5/1/1/0/0.25; B37 empty; B40 fill in sequence), focus glow, stage tags. Render in 3 parts (internal disk is small) to `film/out/stage_p1..3.mp4`, then ffmpeg concat.
 2. **Remotion as master** (own entry `productions/mm-e3-moat-check/remotion/index.ts`, run from the MMVideo root with `--public-dir`; set TMPDIR to the SSD). Read the Remotion skills first (`.claude/skills/remotion-best-practices`, markup rules: interpolate + Easing, no CSS animations).
    - `<OffthreadVideo>` stage as background.

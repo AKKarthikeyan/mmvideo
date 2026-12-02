@@ -8,7 +8,7 @@ Branch `moat60-e1-e3` (from origin/main). Holds E1 (finished, approved) and E3 (
 - E1 code: `productions/mm-e1-annual-report/` (crop_docs.py, film/build.py + house.js + film.css + voice.py + mix.py). Final video is on the Mini only.
 - E3 code: `productions/mm-e3-moat-check/`
   - `hf_style/index.html`: the style frames (stall, 7-segment moat, Moat Check card, HUL margin band, copy-it/go-round-it bridge). Three.js 0.170 + GSAP in Hyperframes.
-  - `film/voice.py`: MiniMax voicing of E3_script_v2.md (cached by text hash). Voicing was **started on the Mini** when this branch was cut; voice mp3s are not in this commit unless they finished (see film/assets/voice/timing.json). On the Air, set `SCRIPT` to the copy in `productions/moat60-v2-docs/Docs/E3 Moat Check/E3_script_v2.md` and run in a login shell (key from `MINIMAX_API_KEY`).
+  - `film/voice.py`: MiniMax voicing of E3_script_v2.md (cached by text hash). Voicing is **done**: all beats are in film/assets/voice (mp3 + timing.json), voiced on the Mini 2 Dec. Do not re-voice unless the script changes (the cache skips unchanged beats). On the Air, set `SCRIPT` to the copy in `productions/moat60-v2-docs/Docs/E3 Moat Check/E3_script_v2.md` and run in a login shell (key from `MINIMAX_API_KEY`).
 
 ## State
 - E3 script v2: **approved by AK 2 Dec**. G6 PASS WITH FIXES, all 9 MUST FIX applied.

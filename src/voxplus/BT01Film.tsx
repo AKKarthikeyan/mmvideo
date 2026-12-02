@@ -180,7 +180,7 @@ const Circle: React.FC<SP> = ({f, d}) => { const u = fr(f, d, 0.1, 0.4); return 
 const TimeQ: React.FC<SP> = ({f, d}) => (<>
   <Stage f={f}/><Hourglass x={830} y={360} s={1.1} f={f}/>
   <Tag x={200} y={150} t="“Time is the friend of the wonderful business, the enemy of the mediocre.”" s="BUFFETT · 1989 LETTER" c={GOLD2} o={fr(f, d, 0.3, 0.42)}/>
-  <Vignette/><Kicker t="IDEA 4 · WAIT"/><Cap t="Eleven words."/>
+  <Vignette/><Kicker t="IDEA 4 · WAIT"/><Cap t="One line."/>
 </>);
 const Float: React.FC<SP> = ({f, d}) => (<>
   <Stage f={f} glow="rgba(61,121,194,0.14)"/>
@@ -202,7 +202,7 @@ const MillEnd: React.FC<SP> = ({f, d}) => { const off = fr(f, d, 0.6, 0.9); retu
   <Stage f={f} glow="rgba(107,58,42,0.16)"/><Mill x={560} y={380} s={1.5} lit={0.7 * (1 - off)}/>
   <Tag x={200} y={220} t="1965" s="BUFFETT TAKES CONTROL" o={fr(f, d, 0.2, 0.32)}/>
   <Tag x={1380} y={220} t="1985" s="THE MILL CLOSES" c={SLATE2} o={fr(f, d, 0.62, 0.74)}/>
-  <Vignette/><Kicker t="THE CALLBACK · THE TERRIBLE BUSINESS"/><Cap t="Eighteen years of trying."/>
+  <Vignette/><Kicker t="THE CALLBACK · THE TERRIBLE BUSINESS"/><Cap t="Nearly twenty years of trying."/>
 </>); };
 const MoatV: React.FC<SP> = ({f, d}) => (<>
   <Stage f={f}/>
@@ -268,7 +268,7 @@ const SCENE: Record<string, React.FC<SP>> = {
   x23: Float,
   x24: (p) => <Level {...p} cap="Twenty years, almost level."/>,
   x25: (p) => <Level {...p} cap="His ideas still work. His numbers can't be copied."/>,
-  x26: MillEnd, x27: ({f}) => <SF6 f={f}/>,
+  x26: MillEnd, x27: ({f}) => <SF6 f={f} cap="Not in the mill, but in that purchase."/>,
   x28: MoatV, x29: MarginV, x30: KUM, x31: Name, x32: EndCard,
 };
 

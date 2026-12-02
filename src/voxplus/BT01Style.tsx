@@ -118,7 +118,7 @@ export const SF3: React.FC<{f: number; cap?: string}> = ({f, cap}) => { const li
   {Array.from({length: 5}).map((_, i) => <div key={i} style={{position: "absolute", left: 820 + i * 190, top: 760 - (i % 2) * 60 - 160, width: 150, height: 120 + (i % 2) * 60 + 160 - 40,
     borderRadius: "8px 8px 0 0", background: `linear-gradient(180deg, rgba(232,182,76,${0.25 + 0.6 * lit(i)}), rgba(60,40,10,0.6))`, boxShadow: `0 0 ${40 * lit(i)}px ${GOLD}66`}}/>)}
   <Tag x={140} y={380} t="$25 million" s="BOUGHT IN 1972" o={k(f, 4, 16)}/>
-  <Tag x={820} y={330} t="$1.35 billion" s="PRE-TAX PROFIT SENT UP BY 2007" c={GOLD2} o={k(f, 18, 30)} big/>
+  <Tag x={820} y={330} t="$1.35 billion" s="PRE-TAX PROFIT BY 2007 · NEARLY ALL SENT UP" c={GOLD2} o={k(f, 18, 30)} big/>
   <Tag x={1400} y={420} t="$32 million" s="EXTRA CAPITAL IT NEEDED" c={SLATE2} o={k(f, 26, 38)}/>
   <Vignette/><Kicker t="IDEA 2 · THE MOAT · SEE'S CANDIES"/><Cap t={cap ?? "High returns on little money."}/>
 </>); };

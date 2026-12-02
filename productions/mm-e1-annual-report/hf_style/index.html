@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+    </script>
+    <!-- E1 "7 rooms" style frames v1 (2 Dec 2026). Vox Plus premium: the Alkem v2 night-stage look (lit objects, warm lamp vs cold
+         blue, frosted labels outside the art, grain, vignette) + a Three.js lit cutaway house. Numbers from E1_facts.md:
+         Pidilite FY26 consolidated profit 2,470.72 [P4.2], cash from operations 2,828.45 [P4.1], 1.14x is our arithmetic [P4.3];
+         Vedanta continuing / leaving businesses [VX.3]. -->
+    <style>
+      :root { --ink0: #05080d; --yel: #fff200; --cream: #f3ead3; --blue: #4f93e0; --red: #e0644c; --gold: #ffd27a;
+        --font: "Inter", sans-serif; --cond: "Oswald", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink0); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); color: var(--cream); }
+      #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      .grain { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0.13; mix-blend-mode: overlay; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 52%, rgba(0,0,0,0.74) 100%); }
+      .anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .tag { position: absolute; transform: translate(-50%, -100%); padding: 12px 20px 11px; border-radius: 14px; white-space: nowrap;
+        background: linear-gradient(180deg, rgba(20,30,46,0.86), rgba(6,10,16,0.86));
+        border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(14px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+        font: 700 26px/1.1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); }
+      .tag b { color: var(--yel); margin-right: 10px; }
+      .tag small { display: block; margin-top: 6px; font: 400 18px/1 var(--font); letter-spacing: 0.08em; text-transform: none; color: rgba(243,234,211,0.62); }
+      .tag.y { color: #1b1712; background: linear-gradient(180deg, #fff86a, #f4e200); border-color: #fffbb0; }
+      .tag.cool { border-color: rgba(79,147,224,0.7); color: #bcd8ff; }
+      .tag.warm { border-color: rgba(255,210,122,0.7); color: #ffe2a8; }
+      .kicker { position: absolute; left: 96px; top: 70px; padding: 9px 14px; border-radius: 8px; background: rgba(5,8,13,0.72); font: 700 20px/1 var(--font); letter-spacing: 0.22em; color: rgba(243,234,211,0.8); }
+      .kicker b { color: var(--yel); }
+      .title { position: absolute; left: 96px; bottom: 96px; font: 700 96px/0.95 var(--cond); letter-spacing: 0.005em; color: var(--cream);
+        text-shadow: 0 10px 40px rgba(0,0,0,0.7); text-transform: uppercase; }
+      .title span { display: block; }
+      .title .y { color: var(--yel); }
+      /* checklist card */
+      .check { position: absolute; left: 1494px; top: 120px; width: 330px; padding: 22px 24px; border-radius: 18px;
+        background: linear-gradient(180deg, rgba(14,24,38,0.82), rgba(6,10,16,0.82)); border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 24px 60px rgba(0,0,0,0.55); backdrop-filter: blur(10px); }
+      .check h4 { font: 700 15px/1 var(--font); letter-spacing: 0.2em; color: rgba(243,234,211,0.55); margin-bottom: 14px; }
+      .row { display: flex; align-items: center; gap: 14px; height: 40px; font: 700 22px/1 var(--font); letter-spacing: 0.03em; color: rgba(243,234,211,0.38); }
+      .box { position: relative; width: 24px; height: 24px; border-radius: 6px; border: 2px solid rgba(243,234,211,0.35); flex: none; }
+      .tick { position: absolute; inset: -2px; border-radius: 6px; background: var(--yel); }
+      .tick::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid #1b1712; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+      .lit { position: absolute; left: 0; color: var(--cream); }
+      .rowtxt { position: relative; }
+      /* filing card */
+      .paper { position: absolute; left: 960px; top: 300px; width: 900px; border-radius: 6px; overflow: hidden; background: #fff;
+        box-shadow: 0 40px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.2); }
+      .paper img { display: block; width: 900px; }
+      .hl { position: absolute; left: 56px; top: 236px; width: 788px; height: 32px; background: var(--yel); mix-blend-mode: multiply; transform-origin: 0 50%; }
+      .src { position: absolute; font: 400 19px/1 var(--font); letter-spacing: 0.04em; color: rgba(243,234,211,0.55); }
+      .num { position: absolute; font: 700 30px/1 var(--font); letter-spacing: 0.12em; color: rgba(243,234,211,0.6); text-transform: uppercase; }
+      .num .v { display: block; margin-top: 12px; font: 700 104px/1 var(--cond); letter-spacing: 0; color: var(--cream); text-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+      .num .v i { font-style: normal; font-family: var(--font); font-weight: 700; font-size: 76px; margin-right: 6px; }
+      .num .v u { text-decoration: none; font-size: 56px; color: rgba(243,234,211,0.7); margin-left: 10px; }
+      .num.gold .v { color: var(--gold); }
+      .ratio { position: absolute; left: 1030px; top: 800px; display: flex; align-items: baseline; gap: 22px; }
+      .ratio .v { font: 700 120px/1 var(--cond); color: var(--yel); text-shadow: 0 0 40px rgba(255,242,0,0.35); }
+      .lbl { font: 700 22px/1.2 var(--font); letter-spacing: 0.14em; color: rgba(243,234,211,0.7); text-transform: uppercase; }
+      .pill { display: inline-block; margin-top: 10px; padding: 7px 12px; border-radius: 8px; font: 700 17px/1 var(--font); letter-spacing: 0.14em;
+        background: rgba(79,147,224,0.22); border: 1px solid rgba(79,147,224,0.6); color: #bcd8ff; }
+      .legend { position: absolute; left: 96px; bottom: 92px; display: flex; gap: 18px; }
+      .big-card { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080"
+      data-layout-allow-overflow data-layout-allow-overlap>
+      <canvas id="gl" class="clip" data-start="0" data-duration="24" data-track-index="0" width="1920" height="1080"></canvas>
+
+      <!-- ===== F1 · the house and the 7 rooms (0–8 s) ===== -->
+      <div id="f1" class="layer clip" data-start="0" data-duration="8.2" data-track-index="1">
+        <div id="f1kick" class="kicker">READ IT LIKE AN ANALYST · <b>E1</b> · THE ANNUAL REPORT</div>
+        <div id="f1title" class="title"><span>300+ pages.</span><span class="y">Read 7 rooms.</span></div>
+        <div class="anchor" id="a1"><div class="tag" id="t1"><b>1</b>Shop window</div></div>
+        <div class="anchor" id="a2"><div class="tag" id="t2"><b>2</b>Boss's office</div></div>
+        <div class="anchor" id="a3"><div class="tag" id="t3"><b>3</b>Money map</div></div>
+        <div class="anchor" id="a4"><div class="tag" id="t4"><b>4</b>Cash drawer</div></div>
+        <div class="anchor" id="a5"><div class="tag" id="t5"><b>5</b>Family table</div></div>
+        <div class="anchor" id="a6"><div class="tag" id="t6"><b>6</b>Letterbox</div></div>
+        <div class="anchor" id="a7"><div class="tag" id="t7"><b>7</b>Referee's note</div></div>
+      </div>
+
+      <!-- checklist: F1 + F2 (0–16 s) -->
+      <div id="checkwrap" class="layer clip" data-start="0" data-duration="16" data-track-index="2">
+        <div class="check" id="check">
+          <h4>YOUR 7-ROOM CHECK</h4>
+          <div class="row"><div class="box"><div class="tick" id="k1"></div></div><span>Shop window</span></div>
+          <div class="row"><div class="box"><div class="tick" id="k2"></div></div><span>Boss's office</span></div>
+          <div class="row"><div class="box"><div class="tick" id="k3"></div></div><span>Money map</span></div>
+          <div class="row" id="r4"><div class="box"><div class="tick" id="k4"></div></div><span id="r4t">Cash drawer</span></div>
+          <div class="row"><div class="box"><div class="tick" id="k5"></div></div><span>Family table</span></div>
+          <div class="row"><div class="box"><div class="tick" id="k6"></div></div><span>Letterbox</span></div>
+          <div class="row"><div class="box"><div class="tick" id="k7"></div></div><span>Referee's note</span></div>
+        </div>
+      </div>
+
+      <!-- ===== F2 · room 4, the cash drawer (8–16 s) ===== -->
+      <div id="f2" class="layer clip" data-start="8" data-duration="8" data-track-index="3">
+        <div id="f2kick" class="kicker">ROOM <b>4</b> · THE CASH DRAWER &nbsp;·&nbsp; PIDILITE, FY26</div>
+        <div id="f2q" class="tag warm" style="left: 96px; top: 150px; transform: none;">Did real cash come in?<small>Cash flow statement</small></div>
+        <div id="paper" class="paper"><img src="assets/pid_cashflow.png" alt="" /><div class="hl" id="hl"></div></div>
+        <div id="paperSrc" class="src" style="left: 960px; top: 672px;">Pidilite Annual Report 2025-26 · consolidated cash flow · printed p. 254</div>
+        <div id="nProfit" class="num" style="left: 120px; top: 760px;">Profit<span class="v"><i>₹</i>2,471<u>cr</u></span></div>
+        <div id="nCash" class="num gold" style="left: 520px; top: 760px;">Cash in<span class="v"><i>₹</i>2,828<u>cr</u></span></div>
+        <div id="ratio" class="ratio"><span class="v">1.14×</span><span><span class="lbl">cash for every<br />₹1 of profit</span><br /><span class="pill">OUR ARITHMETIC</span></span></div>
+      </div>
+
+      <!-- ===== F3 · the big house, Vedanta (16–24 s) ===== -->
+      <div id="f3" class="layer clip" data-start="16" data-duration="8" data-track-index="4">
+        <div id="f3kick" class="kicker">THE BIG HOUSE &nbsp;·&nbsp; <b>VEDANTA</b>, FY26</div>
+        <div class="anchor" id="w1"><div class="tag warm" id="wt1">Zinc<small>staying</small></div></div>
+        <div class="anchor" id="w2"><div class="tag warm" id="wt2">Copper<small>staying</small></div></div>
+        <div class="anchor" id="w3"><div class="tag cool" id="wt3">Aluminium<small>leaving</small></div></div>
+        <div class="anchor" id="w4"><div class="tag cool" id="wt4">Oil &amp; gas<small>leaving</small></div></div>
+        <div class="anchor" id="w5"><div class="tag cool" id="wt5">Iron &amp; steel<small>leaving</small></div></div>
+        <div id="complex" class="big-card"><div class="tag y" style="position: relative; transform: none; font-size: 30px;">A busy house isn't a bad house</div></div>
+        <div id="legend" class="legend">
+          <div class="tag warm" style="position: relative; transform: none;">Staying<small>continuing businesses</small></div>
+          <div class="tag cool" style="position: relative; transform: none;">Leaving<small>being split off (demerger)</small></div>
+        </div>
+        <div id="f3src" class="src" style="right: 96px; bottom: 60px;">Vedanta Annual Report 2025-26 · segment note and demerger note</div>
+      </div>
+
+      <div class="layer" style="z-index: 50">
+        <div class="vig"></div>
+      </div>
+    </div>
+
+    <script>
+      // ---- build-ready + seek bridge (classic script so it exists before the module runs) ----
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      let __res; const __ready = new Promise((r) => (__res = r));
+      window.__hf.buildReady.e1three = __ready; window.__e1ready = __res; window.__e1t = 0;
+      window.addEventListener("hf-seek", (e) => {
+        window.__e1t = e.detail.time;
+        if (window.__e1render) window.__e1render(e.detail.time);
+        else e.detail.waitUntil(__ready.then(() => window.__e1render(window.__e1t)));
+      });
+
+      // ---- HTML overlays: one paused GSAP timeline at absolute seconds ----
+      const tl = gsap.timeline({ paused: true });
+      const E = "power2.out", I = "power2.inOut";
+      // F1
+      tl.fromTo("#f1kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 0.3);
+      tl.fromTo("#f1title span", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: E, stagger: 0.35 }, 0.6);
+      tl.to("#f1title", { opacity: 0, y: 20, duration: 0.5, ease: I }, 3.6);
+      const ON = [1.6, 2.15, 2.7, 3.25, 3.8, 4.35, 4.9];
+      ON.forEach((t, i) => {
+        tl.fromTo("#t" + (i + 1), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, t + 0.15);
+        tl.fromTo("#k" + (i + 1), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.25);
+      });
+      tl.to("#f1kick, #f1 .tag", { opacity: 0, duration: 0.5, ease: I }, 7.5);
+      tl.fromTo("#check", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 1.2);
+      tl.to("#r4t", { color: "#fff200", duration: 0.4 }, 8.6);
+      tl.to("#check", { opacity: 0, x: 30, duration: 0.5, ease: I }, 10.0);
+      // F2
+      tl.fromTo("#f2kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 9.6);
+      tl.fromTo("#f2q", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 10.0);
+      tl.fromTo("#paper", { opacity: 0, y: 60, rotation: 2.5 }, { opacity: 1, y: 0, rotation: -1.2, duration: 0.9, ease: "power3.out" }, 10.4);
+      tl.fromTo("#paperSrc", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 10.9);
+      tl.fromTo("#hl", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power1.inOut" }, 11.5);
+      tl.fromTo("#nProfit", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 12.2);
+      tl.fromTo("#nCash", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 12.9);
+      tl.fromTo("#ratio", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 13.1);
+      tl.to("#f2 > *", { opacity: 0, duration: 0.35, ease: I }, 15.6);
+      // F3
+      tl.fromTo("#f3kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 16.4);
+      [17.4, 17.7, 19.2, 19.5, 19.8].forEach((t, i) => tl.fromTo("#wt" + (i + 1), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, t));
+      tl.fromTo("#legend", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 20.6);
+      tl.fromTo("#complex", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 21.4);
+      tl.fromTo("#f3src", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 20.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { FilmPass } from "three/addons/postprocessing/FilmPass.js";
+
+      // seeded PRNG
+      let s = 7; const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+      const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(1920, 1080, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x05080d);
+      scene.fog = new THREE.Fog(0x05080d, 30, 95);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.22;
+
+      const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.1, 300);
+
+      // ---------- materials ----------
+      const M = (c, r = 0.85, m = 0, extra = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...extra });
+      const shellMat = M(0x18283f, 0.7);
+      const shellEdge = M(0x2a4468, 0.55);
+      const roofMat = M(0x101b2b, 0.6);
+      const plaster = M(0xcdbf9f, 0.95);
+      const wood = M(0x5c3b22, 0.7);
+      const woodDark = M(0x2c1a0d, 0.65);
+      const brass = M(0xd9a441, 0.38, 0.85);
+      const paperM = M(0xf3ead3, 0.9);
+      const greenNote = M(0x5f8f63, 0.8);
+      const navyCloth = M(0x22324a, 0.9);
+      const floorM = M(0x0a121d, 0.92);
+
+      const box = (w, h, d, mat, r = 0.04) => { const g = new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m; };
+      const cyl = (rt, rb, h, mat, seg = 32) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+      const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+
+      // ---------- stage ----------
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(140, 64), floorM);
+      ground.rotation.x = -Math.PI / 2; ground.position.y = -2.62; ground.receiveShadow = true; scene.add(ground);
+
+      // soft stage pools under the houses (canvas radial texture, additive)
+      { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d");
+        const gr = x.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, "rgba(255,196,120,0.55)"); gr.addColorStop(0.45, "rgba(120,140,190,0.16)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+        x.fillStyle = gr; x.fillRect(0, 0, 512, 512); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+        [[0, 0, 34], [90, -8, 70]].forEach(([px, pz, sz]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+          m.rotation.x = -Math.PI / 2; m.position.set(px, -2.6, pz); scene.add(m); }); }
+
+      // key + fill + rim
+      const hemi = new THREE.HemisphereLight(0x4f7fbf, 0x05080d, 0.35); scene.add(hemi);
+      const moon = new THREE.DirectionalLight(0x9fc4ff, 0.9);
+      moon.position.set(-18, 26, 22); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
+      Object.assign(moon.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 120 }); moon.shadow.bias = -0.0004; moon.shadow.radius = 6;
+      scene.add(moon); scene.add(moon.target);
+      const rim = new THREE.DirectionalLight(0xffc98a, 0.45); rim.position.set(20, 10, -18); scene.add(rim);
+
+      // ---------- the 7-room house ----------
+      // Rooms: first floor R2 office, R3 money map, R7 referee · ground R1 shop, R4 cash drawer, R5 family table · basement R6 letterbox
+      const ROOMS = {
+        1: { x: -4, y: 0, w: 4 }, 2: { x: -4, y: 3, w: 4 }, 3: { x: 0, y: 3, w: 4 }, 4: { x: 0, y: 0, w: 4 },
+        5: { x: 4, y: 0, w: 4 }, 6: { x: 0, y: -2.6, w: 12, h: 2.6 }, 7: { x: 4, y: 3, w: 4 },
+      };
+      function makeHouse(ox, oz, opts = {}) {
+        const g = new THREE.Group(); g.position.set(ox, 0, oz);
+        const D = 4.2;
+        // shell: slabs, side walls, back wall exterior, roof
+        [-2.75, 0, 3, 6].forEach((y, i) => g.add(at(box(12.6, i === 0 ? 0.3 : 0.26, D + 0.3, shellEdge, 0.08), 0, y - 0.13, 0)));
+        [-6.2, 6.2].forEach((x) => g.add(at(box(0.36, 8.9, D + 0.3, shellMat, 0.08), x, 1.6, 0)));
+        g.add(at(box(12.6, 8.9, 0.3, shellMat, 0.06), 0, 1.6, -D / 2 - 0.12));
+        [-2, 2].forEach((x) => { g.add(at(box(0.2, 2.74, D, shellMat), x, 1.5, 0)); g.add(at(box(0.2, 2.74, D, shellMat), x, 4.5, 0)); });
+        const roofShape = new THREE.Shape(); roofShape.moveTo(-6.9, 0); roofShape.lineTo(0, 2.9); roofShape.lineTo(6.9, 0); roofShape.lineTo(-6.9, 0);
+        const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(roofShape, { depth: D + 0.7, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }), roofMat);
+        roof.position.set(0, 6, -D / 2 - 0.35); roof.castShadow = true; g.add(roof);
+        const roofIn = new THREE.Mesh(new THREE.ExtrudeGeometry((() => { const s = new THREE.Shape(); s.moveTo(-6.1, 0.05); s.lineTo(0, 2.45); s.lineTo(6.1, 0.05); s.lineTo(-6.1, 0.05); return s; })(), { depth: 0.2, bevelEnabled: false }), M(0x0b1320, 0.9));
+        roofIn.position.set(0, 6, D / 2 + 0.36); g.add(roofIn);
+        // chimney
+        g.add(at(box(0.8, 1.6, 0.8, shellMat), 3.6, 7.6, -0.6));
+
+        const rooms = {};
+        for (const [id, r] of Object.entries(ROOMS)) {
+          const h = r.h || 3, cy = r.y + h / 2;
+          const room = new THREE.Group(); room.position.set(r.x, r.y, 0);
+          // back wall (plaster, inner)
+          const wallMat = plaster.clone(); wallMat.emissive = new THREE.Color(0xffb35c); wallMat.emissiveIntensity = 0;
+          room.add(at(box(r.w - 0.24, h - 0.3, 0.08, wallMat, 0.02), 0, h / 2, -D / 2 + 0.06));
+          // floor boards
+          room.add(at(box(r.w - 0.24, 0.06, D - 0.1, wood, 0.02), 0, 0.03, 0));
+          // warm lamp light
+          const L = new THREE.PointLight(0xffc27a, 0, 7.5, 1.6); L.position.set(0, h - 0.55, 0.4); room.add(L);
+          const bulbMat = new THREE.MeshStandardMaterial({ color: 0x221a10, emissive: 0xffd58a, emissiveIntensity: 0 });
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 14), bulbMat); bulb.position.copy(L.position); room.add(bulb);
+          const cord = cyl(0.012, 0.012, 0.5, M(0x111111)); cord.position.set(0, h - 0.28, 0.4); room.add(cord);
+          rooms[id] = { group: room, light: L, wallMat, bulbMat, h };
+          g.add(room);
+        }
+        // ---- props ----
+        // R1 shop window: shelves of jars + window frame on back wall
+        { const r = rooms[1].group;
+          for (let k = 0; k < 3; k++) { r.add(at(box(2.9, 0.07, 0.55, woodDark), 0, 0.75 + k * 0.62, -1.7));
+            for (let j = 0; j < 7; j++) { const c = [0xe0644c, 0xfff200, 0x4f93e0, 0xf3ead3, 0x6fbf8e][(j + k) % 5];
+              const jar = cyl(0.13, 0.13, 0.32 + ((j * 7 + k) % 3) * 0.06, M(c, 0.45)); jar.position.set(-1.2 + j * 0.4, 0.95 + k * 0.62, -1.68); r.add(jar); } }
+          r.add(at(box(2.2, 0.14, 0.9, wood), 0.2, 0.9, 0.7)); r.add(at(box(2.2, 0.85, 0.8, woodDark), 0.2, 0.43, 0.7)); }
+        // R2 office: desk, chair, lamp, letter
+        { const r = rooms[2].group;
+          r.add(at(box(2.1, 0.1, 1.0, wood), 0, 0.95, -0.6)); [-0.95, 0.95].forEach((x) => r.add(at(box(0.1, 0.9, 0.9, woodDark), x, 0.45, -0.6)));
+          r.add(at(box(0.7, 0.1, 0.7, navyCloth), 0, 0.55, 0.35)); r.add(at(box(0.7, 0.8, 0.1, navyCloth), 0, 0.95, 0.68));
+          const lamp = cyl(0.02, 0.02, 0.55, brass); lamp.position.set(0.7, 1.27, -0.8); r.add(lamp);
+          const shade = cyl(0.08, 0.22, 0.22, brass); shade.position.set(0.7, 1.55, -0.8); r.add(shade);
+          const lt = box(0.42, 0.012, 0.56, paperM, 0.004); lt.position.set(-0.2, 1.01, -0.5); lt.rotation.y = 0.15; r.add(lt); }
+        // R3 money map: big map on wall (canvas texture) + easel
+        { const r = rooms[3].group; const c = document.createElement("canvas"); c.width = 1024; c.height = 640; const x = c.getContext("2d");
+          x.fillStyle = "#e8dcbc"; x.fillRect(0, 0, 1024, 640);
+          const blobs = [[300, 320, 230, 0.55, "#f2c94c"], [700, 260, 150, 0.35, "#4f93e0"], [640, 470, 90, 0.2, "#e0644c"]];
+          blobs.forEach(([bx, by, br, _, col]) => { x.fillStyle = col; x.beginPath(); for (let a = 0; a <= 64; a++) { const t = (a / 64) * Math.PI * 2; const rr = br * (0.82 + 0.18 * Math.sin(t * 5 + bx)); x.lineTo(bx + Math.cos(t) * rr, by + Math.sin(t) * rr * 0.8); } x.fill(); });
+          x.strokeStyle = "rgba(60,40,20,0.35)"; x.lineWidth = 3; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(0, i * 80); x.lineTo(1024, i * 80); x.stroke(); }
+          const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+          const map = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 1.95), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
+          map.position.set(0, 1.65, -D / 2 + 0.13); map.receiveShadow = true; r.add(map);
+          r.add(at(box(3.3, 0.12, 0.1, woodDark), 0, 0.63, -D / 2 + 0.17)); }
+        // R4 cash drawer: counter, drawer that slides, notes + coins
+        const drawer = new THREE.Group();
+        { const r = rooms[4].group;
+          r.add(at(box(2.8, 1.05, 1.0, wood), 0, 0.53, -0.9)); r.add(at(box(2.95, 0.1, 1.12, woodDark), 0, 1.1, -0.9));
+          drawer.add(at(box(1.2, 0.32, 0.9, woodDark), 0, 0, 0)); drawer.add(at(box(0.3, 0.06, 0.06, brass), 0, 0.02, 0.47));
+          for (let i = 0; i < 4; i++) { const n = box(0.5, 0.05 + i * 0.0, 0.25, greenNote, 0.01); n.position.set(-0.3 + (i % 2) * 0.55, 0.12 + Math.floor(i / 2) * 0.06, -0.15); drawer.add(n); }
+          drawer.position.set(0, 0.62, -0.45); r.add(drawer);
+          for (let i = 0; i < 6; i++) { const cn = cyl(0.12, 0.12, 0.035, brass); cn.position.set(0.85 + (i % 2) * 0.05, 1.17 + i * 0.037, -0.85); r.add(cn); }
+          const slip = box(0.34, 0.01, 0.46, paperM, 0.003); slip.position.set(-0.8, 1.16, -0.95); slip.rotation.y = -0.25; r.add(slip); }
+        // R5 family table
+        { const r = rooms[5].group;
+          r.add(at(box(2.9, 0.1, 1.1, wood), 0, 0.85, -0.4)); [[-1.3, -0.8], [1.3, -0.8], [-1.3, 0.05], [1.3, 0.05]].forEach(([x, z]) => r.add(at(box(0.08, 0.8, 0.08, woodDark), x, 0.42, z)));
+          [-0.95, 0, 0.95].forEach((x) => { r.add(at(box(0.5, 0.08, 0.5, navyCloth), x, 0.5, 0.45)); r.add(at(box(0.5, 0.7, 0.08, navyCloth), x, 0.85, 0.68)); r.add(at(box(0.5, 0.08, 0.5, navyCloth), x, 0.5, -1.25)); r.add(at(box(0.5, 0.7, 0.08, navyCloth), x, 0.85, -1.48)); });
+          [-0.9, 0, 0.9].forEach((x) => { const p = cyl(0.2, 0.2, 0.02, paperM); p.position.set(x, 0.91, -0.4); r.add(p); }); }
+        // R6 letterbox (basement): letterbox stand + envelopes
+        { const r = rooms[6].group;
+          const lb = box(1.1, 1.3, 0.6, M(0x8e2f22, 0.5)); lb.position.set(-3.4, 1.0, -1.2); r.add(lb); r.add(at(box(0.7, 0.06, 0.08, M(0x1b1712)), -3.4, 1.35, -0.88));
+          for (let i = 0; i < 26; i++) { const e = box(0.42, 0.012, 0.28, paperM, 0.003); e.position.set(-1.8 + rnd() * 6.2, 0.07 + (i % 3) * 0.013, -1.4 + rnd() * 2.4); e.rotation.y = (rnd() - 0.5) * 1.4; r.add(e); }
+          for (let i = 0; i < 5; i++) r.add(at(box(0.9, 0.5, 0.6, woodDark), 2.4 + (i % 3) * 1.0, 0.25 + Math.floor(i / 3) * 0.5, -1.4)); }
+        // R7 referee: lectern + sealed envelope + whistle
+        { const r = rooms[7].group;
+          r.add(at(box(1.0, 1.2, 0.7, wood), 0, 0.6, -0.8)); const top = box(1.2, 0.08, 0.9, woodDark); top.position.set(0, 1.25, -0.75); top.rotation.x = -0.25; r.add(top);
+          const env = box(0.5, 0.012, 0.34, paperM, 0.003); env.position.set(0, 1.32, -0.7); env.rotation.x = -0.25; r.add(env);
+          const seal = cyl(0.06, 0.06, 0.02, M(0xe0644c, 0.4)); seal.position.set(0, 1.335, -0.7); seal.rotation.x = -0.25; r.add(seal);
+          const wh = cyl(0.05, 0.05, 0.2, brass); wh.rotation.z = Math.PI / 2; wh.position.set(0.4, 1.35, -0.55); r.add(wh); }
+        scene.add(g);
+        return { g, rooms, drawer };
+      }
+
+      const A = makeHouse(0, 0);
+
+      // ---------- Vedanta: the big house with wings ----------
+      const VX = 90;
+      const B = makeHouse(VX, 0);
+      const wings = [];
+      const windowMat = (col) => new THREE.MeshStandardMaterial({ color: 0x0b1320, emissive: col, emissiveIntensity: 1.4, roughness: 0.6 });
+      const WING = [ // [x, z, w, h, d, staying]
+        [VX - 16, -4, 9, 6.5, 6, true], [VX + 16, -4, 8, 5.2, 6, true],
+        [VX - 15, -20, 11, 8, 7, false], [VX + 1, -24, 12, 6, 7, false], [VX + 17, -20, 10, 9.5, 7, false],
+      ];
+      WING.forEach(([x, z, w, h, d, stay], i) => {
+        const grp = new THREE.Group(); grp.position.set(x, -2.6, z);
+        grp.add(at(box(w, h, d, shellMat, 0.12), 0, h / 2, 0));
+        grp.add(at(box(w + 0.3, 0.25, d + 0.3, shellEdge, 0.08), 0, h + 0.1, 0));
+        const wm = windowMat(stay ? 0xffb35c : 0x4f93e0);
+        const cols = Math.floor(w / 1.1), rows = Math.floor((h - 1) / 1.2);
+        const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.55, 0.7), wm, cols * rows);
+        let k = 0; const m4 = new THREE.Matrix4();
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { m4.makeTranslation(-w / 2 + 0.8 + c * ((w - 1.6) / Math.max(1, cols - 1)), 1.0 + r * 1.2, d / 2 + 0.01); inst.setMatrixAt(k++, m4); }
+        grp.add(inst);
+        // corridor back to the main house
+        const cx = (VX - x) * 0.5, cz = (0 - z) * 0.5; const len = Math.hypot(VX - x, -z) - 9;
+        const cor = box(1.4, 1.3, Math.max(2, len), M(0x22324a, 0.7), 0.1); cor.position.set(cx * 1.0, 0.65, cz * 1.0); cor.lookAt(new THREE.Vector3(VX - x, 0.65, -z).add(new THREE.Vector3(0, 0, 0))); cor.position.set(cx, 0.65, cz);
+        cor.rotation.set(0, Math.atan2(VX - x, -z), 0);
+        grp.add(cor);
+        scene.add(grp);
+        wings.push({ grp, wm, stay, x, z, h, base: new THREE.Vector3(x, -2.6, z) });
+      });
+
+      // ---------- composer ----------
+      const composer = new EffectComposer(renderer);
+      composer.setPixelRatio(1); composer.setSize(1920, 1080);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(1920, 1080), 0.42, 0.55, 0.82); composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+      const film = new FilmPass(0.22, false); composer.addPass(film);
+
+      // ---------- anchors for HTML tags ----------
+      const v = new THREE.Vector3();
+      const ROOM_TOP = (h, id) => { const r = ROOMS[id]; return new THREE.Vector3(h.g.position.x + r.x, r.y + (r.h || 3) - 0.05, 2.6); };
+      const roomAnchors = [1, 2, 3, 4, 5, 6, 7].map((id) => ({ el: document.getElementById("a" + id), p: ROOM_TOP(A, id) }));
+      roomAnchors[5].p.x -= 3.2; // basement tag left of centre (clear of the room 4 tag)
+      const wingAnchors = wings.map((w, i) => ({ el: document.getElementById("w" + (i + 1)), w }));
+      function place(el, p) { v.copy(p).project(camera); const x = (v.x * 0.5 + 0.5) * 1920, y = (-v.y * 0.5 + 0.5) * 1080; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; el.style.opacity = v.z < 1 ? "1" : "0"; }
+
+      // ---------- time → state ----------
+      const ON = [1.6, 2.15, 2.7, 3.25, 3.8, 4.35, 4.9];
+      const K = (a, b, t) => a + (b - a) * t;
+      const lerpV = (a, b, t) => new THREE.Vector3(K(a[0], b[0], t), K(a[1], b[1], t), K(a[2], b[2], t));
+      function camAt(t) {
+        if (t < 8) { const u = eio(clamp(t / 8)); return [lerpV([3, 5.6, 30], [0.6, 3.4, 21], u), lerpV([0, 2.0, 0], [0, 1.9, 0], u)]; }
+        if (t < 16) { const u = eio(clamp((t - 8) / 2.6)); const d = clamp((t - 10.6) / 5.4);
+          const p = lerpV([0.6, 3.4, 21], [0.2, 2.15, 6.9], u).add(new THREE.Vector3(-d * 0.25, -d * 0.12, -d * 0.6));
+          const l = lerpV([0, 1.9, 0], [1.15, 0.8, -0.6], u); return [p, l]; }
+        const u = eio(clamp((t - 16) / 7.5));
+        return [lerpV([VX + 4, 6, 26], [VX - 3, 15, 46], u), lerpV([VX, 2.2, 0], [VX + 0.5, 0.5, -9], u)];
+      }
+      function renderAt(t) {
+        // room lights
+        for (let i = 1; i <= 7; i++) {
+          const on = sm(ON[i - 1], ON[i - 1] + 0.5, t);
+          let lv = on * (t < 8 ? 1 : 0.7);
+          if (t >= 8 && t < 16) lv = i === 4 ? 0.85 : 0.22;
+          const r = A.rooms[i]; r.light.intensity = lv * 8; r.bulbMat.emissiveIntensity = lv * 5; r.wallMat.emissiveIntensity = lv * 0.025;
+          const rb = B.rooms[i]; rb.light.intensity = 6; rb.bulbMat.emissiveIntensity = 4; rb.wallMat.emissiveIntensity = 0.02;
+        }
+        // drawer slides open in F2
+        A.drawer.position.z = -0.45 + 0.7 * eio(sm(11.2, 12.6, t));
+        // wings: leaving wings drift outward from 20 s
+        wings.forEach((w) => { const sep = w.stay ? 0 : eio(sm(19.8, 21.6, t)); const dir = new THREE.Vector3(w.x - VX, 0, w.z).normalize();
+          w.grp.position.copy(w.base).addScaledVector(dir, sep * 4.5); w.wm.emissiveIntensity = (w.stay ? 1.5 : 1.25) + (w.stay ? 0 : -0.35 * sep); });
+        const [p, l] = camAt(t); camera.position.copy(p); camera.lookAt(l); camera.updateMatrixWorld();
+        moon.target.position.set(t < 16 ? 0 : VX, 0, 0); moon.position.set((t < 16 ? 0 : VX) - 18, 26, 22);
+        // tags
+        roomAnchors.forEach((a) => place(a.el, a.p));
+        wingAnchors.forEach((a) => place(a.el, new THREE.Vector3(a.w.grp.position.x, a.w.grp.position.y + a.w.h + 1.6, a.w.grp.position.z)));
+        film.uniforms.time.value = (Math.floor(t * 24) % 97) * 1.37; // seeded per frame, never the clock
+        composer.render();
+      }
+
+      window.__e1render = renderAt;
+      await renderer.compileAsync(scene, camera);
+      renderAt(window.__e1t || 0);
+      const px = new Uint8Array(4); const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      window.__e1ready();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+    </script>
+    <!-- E3 "7-Test Moat Check" style frames v1 (2 Dec 2026). Same night-stage look as E1 (approved): a Three.js lit
+         school-gate snack stall (made-up example) with a 7-segment moat that fills with water as tests pass, and the
+         Moat Check card on the right. Numbers: HUL profit before tax per ₹100 of sales FY2021–FY2026 [E3_facts F09];
+         copy-it / go-round-it reading for Asian Paints [F15] (our reading). No text inside the 3D art. -->
+    <style>
+      :root { --ink0: #05080d; --yel: #fff200; --cream: #f3ead3; --blue: #4f93e0; --red: #e0644c; --gold: #ffd27a; --green: #6fbf8e;
+        --font: "Inter", sans-serif; --cond: "Oswald", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink0); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); color: var(--cream); }
+      #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 52%, rgba(0,0,0,0.74) 100%); }
+      .anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .tag { position: absolute; transform: translate(-50%, -100%); padding: 12px 20px 11px; border-radius: 14px; white-space: nowrap;
+        background: linear-gradient(180deg, rgba(20,30,46,0.88), rgba(6,10,16,0.88)); border: 1px solid rgba(255,255,255,0.22);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+        font: 700 26px/1.12 var(--font); letter-spacing: 0.05em; text-transform: uppercase; color: var(--cream); }
+      .tag b { color: var(--yel); margin-right: 10px; }
+      .tag small { display: block; margin-top: 7px; font: 400 19px/1.1 var(--font); letter-spacing: 0.04em; text-transform: none; color: rgba(243,234,211,0.7); }
+      .tag.y { color: #1b1712; background: linear-gradient(180deg, #fff86a, #f4e200); border-color: #fffbb0; }
+      .tag.cool { border-color: rgba(79,147,224,0.75); color: #bcd8ff; }
+      .tag.warm { border-color: rgba(255,210,122,0.75); color: #ffe2a8; }
+      .static { position: relative; transform: none; }
+      .kicker { position: absolute; left: 96px; top: 64px; padding: 9px 14px; border-radius: 8px; background: rgba(5,8,13,0.74);
+        font: 700 21px/1 var(--font); letter-spacing: 0.2em; color: rgba(243,234,211,0.82); }
+      .kicker b { color: var(--yel); }
+      .title { position: absolute; left: 96px; bottom: 104px; font: 700 100px/0.98 var(--cond); color: var(--cream); text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,0.75); }
+      .title span { display: block; } .title .y { color: var(--yel); }
+      .src { position: absolute; padding: 7px 12px; border-radius: 8px; background: rgba(5,8,13,0.78); font: 400 19px/1.2 var(--font); letter-spacing: 0.03em; color: rgba(243,234,211,0.66); }
+      .pill { display: inline-block; padding: 8px 13px; border-radius: 8px; font: 700 18px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase;
+        background: rgba(79,147,224,0.24); border: 1px solid rgba(79,147,224,0.65); color: #cfe3ff; }
+      /* ---- the Moat Check card ---- */
+      .card { position: absolute; left: 1424px; top: 108px; width: 420px; padding: 22px 24px 18px; border-radius: 18px;
+        background: linear-gradient(180deg, rgba(14,24,38,0.92), rgba(6,10,16,0.92)); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+      .card h4 { display: flex; justify-content: space-between; font: 700 16px/1 var(--font); letter-spacing: 0.2em; color: rgba(243,234,211,0.6); margin-bottom: 12px; }
+      .card h4 b { color: var(--yel); }
+      .crow { display: flex; align-items: center; gap: 12px; height: 46px; border-top: 1px solid rgba(255,255,255,0.08); font: 700 21px/1 var(--font); letter-spacing: 0.02em; color: rgba(243,234,211,0.42); }
+      .crow .n { width: 22px; font: 700 24px/1 var(--cond); color: rgba(255,242,0,0.55); }
+      .crow .nm { flex: 1; text-transform: uppercase; }
+      .crow.on { color: var(--cream); } .crow.on .n { color: var(--yel); }
+      .chip { position: relative; width: 92px; height: 30px; border-radius: 8px; border: 2px dashed rgba(243,234,211,0.22); }
+      .chip i { position: absolute; inset: -2px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 700 15px/1 var(--font); letter-spacing: 0.12em; font-style: normal; opacity: 0; }
+      .chip i.p { background: var(--green); color: #07140c; } .chip i.h { background: var(--gold); color: #1b1712; } .chip i.f { background: var(--red); color: #1d0905; } .chip i.w { background: #ffb35c; color: #1b1712; }
+      .sep { margin: 10px 0 4px; font: 700 14px/1 var(--font); letter-spacing: 0.22em; color: rgba(243,234,211,0.5); }
+      .crow.g .nm { font-size: 19px; }
+      .verd { display: flex; gap: 10px; margin-top: 12px; }
+      .verd div { flex: 1; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); font: 700 14px/1 var(--font); letter-spacing: 0.16em; color: rgba(243,234,211,0.55); }
+      .verd div span { display: block; margin-top: 8px; font: 700 30px/1 var(--cond); letter-spacing: 0.02em; color: rgba(243,234,211,0.25); }
+      /* ---- F2 margin band ---- */
+      .mband { position: absolute; left: 96px; top: 300px; width: 1180px; padding: 28px 34px 26px; border-radius: 20px; background: rgba(5,8,13,0.82); border: 1px solid rgba(255,255,255,0.14); }
+      .mband .lbl { font: 700 22px/1.25 var(--font); letter-spacing: 0.12em; color: rgba(243,234,211,0.78); text-transform: uppercase; }
+      .bars { position: relative; display: flex; align-items: flex-end; gap: 26px; height: 360px; margin-top: 26px; padding-left: 6px; }
+      .bar { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+      .bar .col { width: 100%; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #fff200, #c9a233); transform-origin: 50% 100%; }
+      .bar .v { margin-bottom: 10px; font: 700 40px/1 var(--cond); color: var(--cream); }
+      .bar .yr { margin-top: 12px; font: 700 20px/1 var(--font); letter-spacing: 0.08em; color: rgba(243,234,211,0.7); }
+      .band { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(111,191,142,0.9); border-bottom: 2px dashed rgba(111,191,142,0.9); background: rgba(111,191,142,0.10); }
+      .band span { position: absolute; right: 8px; top: -34px; font: 700 18px/1 var(--font); letter-spacing: 0.14em; color: #8fe0ad; }
+      .q { position: absolute; left: 96px; top: 140px; }
+      .q .tag { white-space: normal; max-width: 1180px; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080"
+      data-layout-allow-overflow data-layout-allow-overlap>
+      <canvas id="gl" class="clip" data-start="0" data-duration="24" data-track-index="0" width="1920" height="1080"></canvas>
+      <div class="layer"><div class="vig"></div></div>
+
+      <!-- ===== F1 · the stall, the rival, the 7-segment moat (0–8 s) ===== -->
+      <div id="f1" class="layer clip" data-start="0" data-duration="8.2" data-track-index="1">
+        <div id="f1kick" class="kicker">READ IT LIKE AN ANALYST · <b>E3</b> · THE MOAT CHECK</div>
+        <div id="f1title" class="title"><span>7 tests.</span><span class="y">1 card.</span></div>
+        <div class="anchor" id="aM"><div class="tag warm" id="tM">Meena's stall<small>made-up example</small></div></div>
+        <div class="anchor" id="aR"><div class="tag cool" id="tR">The rich rival<small>bigger sign, more money</small></div></div>
+      </div>
+
+      <!-- ===== the Moat Check card (0–24 s) ===== -->
+      <div id="cardwrap" class="layer clip" data-start="0" data-duration="24" data-track-index="2">
+        <div class="card" id="card">
+          <h4><span>MOAT CHECK</span><b id="cardWho">HUL · OUR JUDGEMENT</b></h4>
+          <div class="crow" id="c1"><span class="n">1</span><span class="nm">The crowd</span><span class="chip"><i class="h" id="s1">PARTLY</i></span></div>
+          <div class="crow" id="c2"><span class="n">2</span><span class="nm">The hassle</span><span class="chip"><i class="f" id="s2">FAIL</i></span></div>
+          <div class="crow" id="c3"><span class="n">3</span><span class="nm">Cheapest kitchen</span><span class="chip"><i class="h" id="s3">PARTLY</i></span></div>
+          <div class="crow" id="c4"><span class="n">4</span><span class="nm">The price test</span><span class="chip"><i class="p" id="s4">PASS</i></span></div>
+          <div class="crow" id="c5"><span class="n">5</span><span class="nm">Name &amp; paper</span><span class="chip"><i class="p" id="s5">PASS</i></span></div>
+          <div class="crow" id="c6"><span class="n">6</span><span class="nm">Room for one</span><span class="chip"><i class="f" id="s6">FAIL</i></span></div>
+          <div class="crow" id="c7"><span class="n">7</span><span class="nm">Copy that hurts</span><span class="chip"><i class="w" id="s7">WATCH</i></span></div>
+          <div class="sep">TWO BIG QUESTIONS</div>
+          <div class="crow g" id="g1"><span class="n">?</span><span class="nm">Copy it?</span><span class="chip"><i class="p" id="sg1">PASS</i></span></div>
+          <div class="crow g" id="g2"><span class="n">?</span><span class="nm">Go round it?</span><span class="chip"><i class="w" id="sg2">TESTED</i></span></div>
+          <div class="verd"><div>MOAT<span id="vm">—</span></div><div>MARGIN<span id="vg">—</span></div></div>
+        </div>
+      </div>
+
+      <!-- ===== F2 · test 4, the price test: HUL's margin band (8–16 s) ===== -->
+      <div id="f2" class="layer clip" data-start="8" data-duration="8" data-track-index="3">
+        <div id="f2kick" class="kicker">TEST <b>4</b> · THE PRICE TEST &nbsp;·&nbsp; HINDUSTAN UNILEVER</div>
+        <div id="f2q" class="q"><div class="tag warm static">It cut some prices. Did profit melt?<small>Profit before tax for every ₹100 of sales, six years</small></div></div>
+        <div id="mband" class="mband">
+          <div class="lbl">₹ of profit before tax per ₹100 of sales · <span style="color:#8fe0ad">a tight band: ₹21.4 to ₹22.8</span></div>
+          <div class="bars" id="bars">
+            <div class="band" id="band" style="top: 34px; height: 18px;"></div>
+            <div class="bar"><span class="v">22.6</span><div class="col" style="height: 290px"></div><span class="yr">FY21</span></div>
+            <div class="bar"><span class="v">22.6</span><div class="col" style="height: 291px"></div><span class="yr">FY22</span></div>
+            <div class="bar"><span class="v">22.0</span><div class="col" style="height: 283px"></div><span class="yr">FY23</span></div>
+            <div class="bar"><span class="v">22.5</span><div class="col" style="height: 289px"></div><span class="yr">FY24</span></div>
+            <div class="bar"><span class="v">22.8</span><div class="col" style="height: 294px"></div><span class="yr">FY25</span></div>
+            <div class="bar"><span class="v">21.4</span><div class="col" style="height: 276px"></div><span class="yr">FY26</span></div>
+          </div>
+        </div>
+        <div id="f2src" class="src" style="left: 96px; top: 880px;">HUL annual reports FY2021–FY2026 · profit before tax ÷ revenue · our arithmetic</div>
+        <div id="f2read" class="tag y static" style="position: absolute; left: 96px; top: 940px; font-size: 26px;">Our reading: steady through a cost storm</div>
+      </div>
+
+      <!-- ===== F3 · copy it or go round it (16–24 s) ===== -->
+      <div id="f3" class="layer clip" data-start="16" data-duration="8" data-track-index="4">
+        <div id="f3kick" class="kicker">THE TWO BIG QUESTIONS &nbsp;·&nbsp; <b>COPY IT, OR GO ROUND IT?</b></div>
+        <div class="anchor" id="aC"><div class="tag cool" id="tC">Can't swim the moat<small>copy it? hard</small></div></div>
+        <div class="anchor" id="aB"><div class="tag y" id="tB">So it builds a way round</div></div>
+        <div id="f3src" class="src" style="left: 96px; bottom: 64px;">Like Asian Paints and Birla Opus · our reading (Moat 60 D01)</div>
+      </div>
+
+    </div>
+
+    <script>
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      let __res; const __ready = new Promise((r) => (__res = r));
+      window.__hf.buildReady.e3three = __ready; window.__e3ready = __res; window.__e3t = 0;
+      window.addEventListener("hf-seek", (e) => {
+        window.__e3t = e.detail.time;
+        if (window.__e3render) window.__e3render(e.detail.time);
+        else e.detail.waitUntil(__ready.then(() => window.__e3render(window.__e3t)));
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const E = "power2.out", I = "power2.inOut";
+      // F1
+      tl.fromTo("#f1kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 0.3);
+      tl.fromTo("#f1title span", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: E, stagger: 0.35 }, 0.6);
+      tl.to("#f1title", { opacity: 0, y: 20, duration: 0.5, ease: I }, 3.4);
+      tl.fromTo("#tM", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 1.0);
+      tl.fromTo("#tR", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 2.2);
+      tl.to("#f1kick, #f1 .tag", { opacity: 0, duration: 0.5, ease: I }, 7.5);
+      tl.fromTo("#card", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 1.4);
+      // tests light and stamp in F1 (the filled card, as in the HUL worked example)
+      const ON = [3.6, 4.1, 4.6, 5.1, 5.6, 6.1, 6.6];
+      ON.forEach((t, i) => {
+        tl.to("#c" + (i + 1), { color: "#f3ead3", duration: 0.2 }, t);
+        tl.fromTo("#s" + (i + 1), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+      });
+      // F2: highlight row 4
+      tl.to("#c4", { backgroundColor: "rgba(255,242,0,0.10)", duration: 0.4 }, 8.4);
+      tl.fromTo("#f2kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 8.6);
+      tl.fromTo("#f2q", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 9.0);
+      tl.fromTo("#mband", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 9.4);
+      tl.fromTo("#bars .col", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: E, stagger: 0.18 }, 9.9);
+      tl.fromTo("#bars .v", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.18 }, 10.4);
+      tl.fromTo("#band", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: E }, 11.6);
+      tl.fromTo("#f2src", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 12.2);
+      tl.fromTo("#f2read", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 13.0);
+      tl.to("#f2 > *", { opacity: 0, duration: 0.35, ease: I }, 15.6);
+      tl.to("#c4", { backgroundColor: "rgba(255,242,0,0)", duration: 0.4 }, 15.6);
+      // F3
+      tl.fromTo("#f3kick", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 16.4);
+      tl.fromTo("#tC", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 17.2);
+      tl.to("#g1", { color: "#f3ead3", duration: 0.2 }, 17.6);
+      tl.fromTo("#sg1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 17.7);
+      tl.fromTo("#tB", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 19.4);
+      tl.to("#g2", { color: "#f3ead3", duration: 0.2 }, 20.6);
+      tl.fromTo("#sg2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 20.7);
+      tl.fromTo("#vm", { opacity: 0 }, { opacity: 1, color: "#ffd27a", duration: 0.4 }, 21.0);
+      tl.fromTo("#vg", { opacity: 0 }, { opacity: 1, color: "#8fe0ad", duration: 0.4 }, 21.4);
+      tl.fromTo("#f3src", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 18.0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { FilmPass } from "three/addons/postprocessing/FilmPass.js";
+
+      // verdict text (static, set once; GSAP fades them in)
+      document.getElementById("vm").textContent = "NARROW";
+      document.getElementById("vg").textContent = "STEADY";
+
+      let s = 11; const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+      const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(1920, 1080, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x05080d); scene.fog = new THREE.Fog(0x05080d, 34, 90);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.22;
+      const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.1, 300);
+
+      const M = (c, r = 0.85, m = 0, extra = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...extra });
+      const box = (w, h, d, mat, r = 0.04) => { const g = new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m; };
+      const cyl = (rt, rb, h, mat, seg = 32) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+      const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+      const wood = M(0x6a4428, 0.7), woodDark = M(0x2c1a0d, 0.65), brass = M(0xd9a441, 0.38, 0.85), shell = M(0x18283f, 0.7), edge = M(0x2a4468, 0.55);
+      const Y0 = 0; // ground level
+
+      // ---------- stage ----------
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(140, 64), M(0x0a121d, 0.92));
+      ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+      { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d");
+        const gr = x.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, "rgba(255,196,120,0.5)"); gr.addColorStop(0.45, "rgba(120,140,190,0.15)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+        x.fillStyle = gr; x.fillRect(0, 0, 512, 512); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        m.rotation.x = -Math.PI / 2; m.position.set(0, 0.02, 0); scene.add(m); }
+      const hemi = new THREE.HemisphereLight(0x4f7fbf, 0x05080d, 0.35); scene.add(hemi);
+      const moon = new THREE.DirectionalLight(0x9fc4ff, 0.85); moon.position.set(-16, 24, 20); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
+      Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 }); moon.shadow.bias = -0.0004; moon.shadow.radius = 6; scene.add(moon);
+      const rim = new THREE.DirectionalLight(0xffc98a, 0.4); rim.position.set(18, 10, -16); scene.add(rim);
+
+      // ---------- school gate (behind) ----------
+      { const g = new THREE.Group(); g.position.set(-1, 0, -9);
+        [-5, 5].forEach((x) => { g.add(at(box(1.1, 5.2, 1.1, shell, 0.08), x, 2.6, 0)); g.add(at(box(1.4, 0.3, 1.4, edge), x, 5.35, 0)); });
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(5, 0.22, 12, 48, Math.PI), edge); arch.position.set(0, 5.2, 0); arch.castShadow = true; g.add(arch);
+        for (let i = -9; i <= 9; i++) if (Math.abs(i) > 5) { const b = cyl(0.06, 0.06, 2.4, shell, 8); b.position.set(i * 0.9, 1.2, 0); g.add(b); }
+        [-9, 9].forEach((x) => g.add(at(box(8, 0.12, 0.12, shell), x > 0 ? 9.4 : -9.4, 2.2, 0)));
+        scene.add(g); }
+
+      // ---------- a stall ----------
+      function stripes(c1, c2) { const c = document.createElement("canvas"); c.width = 256; c.height = 64; const x = c.getContext("2d");
+        for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? c1 : c2; x.fillRect(i * 32, 0, 32, 64); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+      function makeStall(ox, oz, sc, warm) {
+        const g = new THREE.Group(); g.position.set(ox, 0, oz); g.scale.setScalar(sc);
+        g.add(at(box(3.2, 1.1, 1.3, warm ? wood : M(0x30445e, 0.6), 0.06), 0, 0.55, 0));
+        g.add(at(box(3.4, 0.1, 1.45, woodDark), 0, 1.15, 0));
+        [-1.5, 1.5].forEach((x) => { const p = cyl(0.06, 0.06, 2.0, woodDark, 10); p.position.set(x, 2.2, -0.55); g.add(p); const q = cyl(0.06, 0.06, 1.6, woodDark, 10); q.position.set(x, 2.0, 0.6); g.add(q); });
+        const aw = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.08, 1.8), new THREE.MeshStandardMaterial({ map: stripes(warm ? "#e0644c" : "#4f93e0", "#f3ead3"), roughness: 0.8 }));
+        aw.position.set(0, 3.05, 0.05); aw.rotation.x = 0.22; aw.castShadow = true; g.add(aw);
+        // blank sign board (lit) – no text in art
+        const signMat = new THREE.MeshStandardMaterial({ color: 0x1b1712, emissive: warm ? 0xffc27a : 0x6fa8ff, emissiveIntensity: 0.0 });
+        const sign = box(2.4, 0.5, 0.08, signMat, 0.04); sign.position.set(0, 3.5, -0.3); g.add(sign);
+        // goods: jars, a tray of snacks
+        for (let j = 0; j < 6; j++) { const jar = cyl(0.13, 0.13, 0.32, M([0xfff200, 0xe0644c, 0xf3ead3, 0x6fbf8e][j % 4], 0.45)); jar.position.set(-1.25 + j * 0.5, 1.36, -0.3); g.add(jar); }
+        g.add(at(box(1.2, 0.06, 0.6, brass), 0.4, 1.24, 0.3));
+        for (let j = 0; j < 7; j++) { const sn = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.16, 3), M(0xd99a3a, 0.6)); sn.rotation.x = Math.PI / 2; sn.position.set(-0.1 + (j % 4) * 0.25, 1.32, 0.18 + Math.floor(j / 4) * 0.22); g.add(sn); }
+        const L = new THREE.PointLight(warm ? 0xffc27a : 0x9fc4ff, 0, 9, 1.6); L.position.set(0, 2.6, 0.6); g.add(L);
+        const bulbMat = new THREE.MeshStandardMaterial({ color: 0x221a10, emissive: warm ? 0xffd58a : 0xcfe3ff, emissiveIntensity: 0 });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), bulbMat); bulb.position.copy(L.position); g.add(bulb);
+        scene.add(g); return { g, L, bulbMat, signMat };
+      }
+      const meena = makeStall(0, 0, 1, true);
+      const rival = makeStall(-12, -1.5, 1.35, false);
+
+      // ---------- the moat: dry channel + 7 water segments ----------
+      const R0 = 4.3, R1 = 5.9, GAP = 0.035;
+      const channel = new THREE.Mesh(new THREE.RingGeometry(R0 - 0.25, R1 + 0.25, 96), M(0x03060a, 0.95));
+      channel.rotation.x = -Math.PI / 2; channel.position.y = 0.01; channel.receiveShadow = true; scene.add(channel);
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(R1 + 0.3, 0.09, 8, 96), M(0x3b4c63, 0.6)); lip.rotation.x = Math.PI / 2; lip.position.y = 0.06; scene.add(lip);
+      const lip2 = new THREE.Mesh(new THREE.TorusGeometry(R0 - 0.3, 0.09, 8, 96), M(0x3b4c63, 0.6)); lip2.rotation.x = Math.PI / 2; lip2.position.y = 0.06; scene.add(lip2);
+      // pass level per test for the worked example (1 full, 0.5 partly, 0 dry, 0.25 watch)
+      const LEVEL = [0.5, 0, 0.5, 1, 1, 0, 0.25];
+      const segs = [];
+      for (let i = 0; i < 7; i++) {
+        const th = Math.PI / 2 + (i / 7) * Math.PI * 2 + GAP, len = (Math.PI * 2) / 7 - 2 * GAP;
+        const mat = new THREE.MeshPhysicalMaterial({ color: 0x1d5fa8, emissive: 0x2f7fe0, emissiveIntensity: 0, roughness: 0.08, metalness: 0.1, transmission: 0, transparent: true, opacity: 0, clearcoat: 1 });
+        const m = new THREE.Mesh(new THREE.RingGeometry(R0, R1, 24, 1, th, len), mat); m.rotation.x = -Math.PI / 2; m.position.y = 0.04; scene.add(m);
+        // segment number marker stone at the outer rim
+        const a = th + len / 2; const st = box(0.36, 0.22, 0.36, M(0x2a3445, 0.7), 0.06); st.position.set(Math.cos(a) * (R1 + 0.75), 0.11, -Math.sin(a) * (R1 + 0.75)); scene.add(st);
+        const stMat = st.material = new THREE.MeshStandardMaterial({ color: 0x2a3445, emissive: 0xfff200, emissiveIntensity: 0, roughness: 0.6 });
+        segs.push({ m, mat, stMat, a });
+      }
+
+      // ---------- children (capsules) ----------
+      const kids = [];
+      const kidCols = [0xe0644c, 0xfff200, 0x6fbf8e, 0xf3ead3, 0x4f93e0, 0xffb35c];
+      for (let i = 0; i < 9; i++) {
+        const g = new THREE.Group(); const c = kidCols[i % kidCols.length];
+        g.add(at(new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.45, 6, 12), M(c, 0.6)), 0, 0.45, 0));
+        g.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), M(0xa8774f, 0.7)), 0, 1.0, 0));
+        g.children.forEach((k) => (k.castShadow = true));
+        // start at the gate, end in front of Meena's counter (inside the ring, via a footbridge at the front)
+        const a = -1.15 + (i / 8) * 2.3; const rr = 2.4 + (i % 3) * 0.45; const end = new THREE.Vector3(Math.sin(a) * rr, 0, 0.9 + Math.cos(a) * rr * 0.75);
+        const start = new THREE.Vector3(-4 + rnd() * 6, 0, -8 + rnd() * 1.5);
+        g.scale.setScalar(0.85 + (i % 4) * 0.08); g.rotation.y = Math.PI + a * 0.6; g.position.copy(start); scene.add(g); kids.push({ g, start, end, t0: 0.6 + i * 0.18 });
+      }
+      // Meena's own footbridge (front)
+      const fb = box(1.3, 0.12, 2.1, wood, 0.03); fb.position.set(0, 0.16, 5.1); scene.add(fb);
+
+      // ---------- F3: rival's bridge round the side + rival kids ----------
+      const bridge = new THREE.Group(); bridge.position.set(-(R0 + 0.8), 0, -0.4); bridge.rotation.y = -0.1;
+      for (let i = 0; i < 9; i++) { const p = box(0.32, 0.1, 1.5, M(0x8a6a45, 0.7), 0.02); p.position.set(-1.3 + i * 0.34, 0.5, 0); bridge.add(p); }
+      [-0.7, 0.7].forEach((z) => bridge.add(at(box(3.2, 0.08, 0.08, woodDark), 0, 0.85, z)));
+      [-1.5, 1.5].forEach((x) => [-0.7, 0.7].forEach((z) => { const p = cyl(0.05, 0.05, 0.9, woodDark, 8); p.position.set(x, 0.45, z); bridge.add(p); }));
+      bridge.scale.set(1, 0.001, 1); scene.add(bridge);
+      const rkids = [];
+      for (let i = 0; i < 5; i++) { const g = new THREE.Group(); g.add(at(new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.45, 6, 12), M(0x4f93e0, 0.55)), 0, 0.45, 0)); g.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), M(0xa8774f, 0.7)), 0, 1.0, 0));
+        g.position.set(-10.5 + (i % 2) * 0.6, 0, 1 + i * 0.55); g.rotation.y = Math.PI / 2; scene.add(g); rkids.push(g); }
+
+      // ---------- composer ----------
+      const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(1920, 1080);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(1920, 1080), 0.45, 0.55, 0.8); composer.addPass(bloom);
+      composer.addPass(new OutputPass()); const film = new FilmPass(0.22, false); composer.addPass(film);
+
+      const v = new THREE.Vector3();
+      function place(el, p) { v.copy(p).project(camera); const x = (v.x * 0.5 + 0.5) * 1920, y = (-v.y * 0.5 + 0.5) * 1080; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
+      const aM = document.getElementById("aM"), aR = document.getElementById("aR"), aC = document.getElementById("aC"), aB = document.getElementById("aB");
+
+      const ON = [3.6, 4.1, 4.6, 5.1, 5.6, 6.1, 6.6];
+      const K = (a, b, t) => a + (b - a) * t;
+      const lerpV = (a, b, t) => new THREE.Vector3(K(a[0], b[0], t), K(a[1], b[1], t), K(a[2], b[2], t));
+      function camAt(t) {
+        if (t < 8) { const u = eio(clamp(t / 8)); return [lerpV([-4, 9, 27], [-3, 12.5, 20], u), lerpV([-4, 0.8, -1], [-2.5, 0, 0], u)]; }
+        if (t < 16) { const u = eio(clamp((t - 8) / 8)); return [lerpV([-3, 12.5, 20], [8, 6.5, 14], u), lerpV([-2.5, 0, 0], [4.5, 1.2, 0], u)]; }
+        const u = eio(clamp((t - 16) / 7.5)); return [lerpV([-9, 8, 20], [-5, 11.5, 18.5], u), lerpV([-5, 0.6, 0], [-2.2, 0.4, 0], u)];
+      }
+      function renderAt(t) {
+        // stalls light up
+        const mOn = sm(0.4, 1.2, t), rOn = sm(1.6, 2.4, t);
+        meena.L.intensity = mOn * 9; meena.bulbMat.emissiveIntensity = mOn * 5; meena.signMat.emissiveIntensity = mOn * 1.1;
+        rival.L.intensity = rOn * 8; rival.bulbMat.emissiveIntensity = rOn * 4; rival.signMat.emissiveIntensity = rOn * 1.3;
+        rival.g.position.y = (1 - eio(sm(1.4, 2.2, t))) * 6;
+        // moat segments fill as tests stamp (F1), stay through F2/F3; segment 4 pulses in F2
+        segs.forEach((sg, i) => { const f = sm(ON[i] + 0.1, ON[i] + 0.7, t) * LEVEL[i];
+          const pulse = i === 3 && t > 8.4 && t < 15.8 ? 0.35 + 0.25 * Math.sin(t * 4) : 0;
+          sg.mat.opacity = 0.2 + 0.75 * f; sg.mat.emissiveIntensity = 0.15 + f * 0.9 + pulse; sg.m.position.y = 0.02 + 0.05 * f;
+          sg.mat.color.setHex(f > 0.01 ? 0x1d5fa8 : 0x0e1622); sg.stMat.emissiveIntensity = sm(ON[i], ON[i] + 0.3, t) * (i === 3 && t > 8.4 && t < 15.8 ? 0.9 : 0.35); });
+        // kids walk to Meena's counter
+        kids.forEach((k) => { const u = eio(sm(k.t0, k.t0 + 2.4, t)); const mid = new THREE.Vector3(k.end.x * 0.3, 0, 6.8);
+          const p = u < 0.5 ? k.start.clone().lerp(mid, u * 2) : mid.clone().lerp(k.end, (u - 0.5) * 2); k.g.position.set(p.x, Math.abs(Math.sin(t * 9 + k.t0)) * 0.06 * (u > 0 && u < 1 ? 1 : 0), p.z); });
+        // F3: bridge rises across segment at the right, rival kids cross it
+        const bu = eio(sm(18.4, 19.6, t)); bridge.scale.y = 0.001 + bu;
+        rkids.forEach((g, i) => { const u = sm(19.8 + i * 0.35, 21.8 + i * 0.35, t); const p = new THREE.Vector3(-10.5, 0, 1 + i * 0.5).lerp(new THREE.Vector3(-(R0 - 1.0), 0, -0.4 + (i - 2) * 0.35), u);
+          const onB = Math.abs(p.x + (R0 + 0.8)) < 1.5 ? 0.55 : 0; g.position.set(p.x, onB + (u > 0 && u < 1 ? Math.abs(Math.sin(t * 9 + i)) * 0.06 : 0), p.z); });
+        const [p, l] = camAt(t); camera.position.copy(p); camera.lookAt(l); camera.updateMatrixWorld();
+        place(aM, new THREE.Vector3(0, 4.3, 0)); place(aR, new THREE.Vector3(-12, 5.6, -1.5));
+        place(aC, new THREE.Vector3(-3.2, 1.4, 4.6)); place(aB, new THREE.Vector3(-(R0 + 0.8), 2.2, -0.4));
+        film.uniforms.time.value = (Math.floor(t * 24) % 97) * 1.37;
+        composer.render();
+      }
+      window.__e3render = renderAt;
+      await renderer.compileAsync(scene, camera);
+      renderAt(window.__e3t || 0);
+      window.__e3ready();
+    </script>
+  </body>
+</html>

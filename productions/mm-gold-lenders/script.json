@@ -1,0 +1,750 @@
+{
+ "id": "mm-gold-lenders",
+ "product": "MOAT & MARGIN",
+ "research": "productions/mm-gold-lenders/research",
+ "status": "DRAFT 3, 24 Nov 2026. Script writer (role 4): Draft 2 with the director's number cuts, lecture rewrites and Amma lines (DIRECTOR_LOG 24 Nov). Facts and claim IDs unchanged. Narration NOT locked until AK approves the animatic. Not voiced.",
+ "version": "Long ~8:51 (1323 spoken words, 60 beats, 12 spoken numbers)",
+ "format": "F10 The Paradox (one filing: +43% loans, -2% gold)",
+ "target_seconds": 531,
+ "disclaimer": "Educational research, not investment advice · not SEBI-registered",
+ "screen_by_chapter": {
+  "01": "`THE CHAIN: SAME` · `−14.5% since 19 Oct` · `THE LOAN: SAME` · `×2`",
+  "02": "`LTV = loan ÷ gold value` · `CUSHION` · `EVERY DAY`",
+  "03": "`30 SEP · BEFORE THE FALL` · `+43% loans` · `209 t → 204 t`",
+  "04": "`GOLD · PRICE · LENT PER GRAM` · `+½ per gram (our calculation)` · `CUSHION THINNER` · `×2`",
+  "05": "`70% · gold −30% · cushion gone` · `+ interest` · `LOWER PRICE WINS`",
+  "06": "`OVER THE LIMIT ≠ DEFAULT` · `NOTICE · RESERVE PRICE · SURPLUS BACK`",
+  "07": "`1 · 2 · 3` · `BANKS slower · NBFCs faster` · `1 → 9 in 1,000` · full-frame: `WHAT THE GOLD PRICE GAVE, IT CAN TAKE BACK`",
+  "08": "`SAME RULES` · `SBI ×2` · `3 IN 100`",
+  "09": "`−29% by weight` · `GRAMS ↓ ₹ ↑`",
+  "10": "`GOLD ≠ MOAT` · `TRUST · REACH · CHEAP MONEY · DISCIPLINE`"
+ },
+ "beats": [
+  {
+   "key": "c01a",
+   "chapter": "01",
+   "say": "Imagine Amma pledged her gold chain for a loan in October.",
+   "claims": [],
+   "label": "illustration",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "PHOTO (to find): close-up of a gold chain in a palm, collage print; MOTION: Amma cut-out slides it across the counter",
+   "no_fact": true
+  },
+  {
+   "key": "c01b",
+   "chapter": "01",
+   "say": "The chain hasn't changed. Same weight. Same purity. Same box.",
+   "claims": [],
+   "label": "illustration",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "MOTION: scale reads, stamp \"SAME\" ×3 (no figures)",
+   "no_fact": true
+  },
+  {
+   "key": "c01c",
+   "chapter": "01",
+   "say": "But since the nineteenth of October, gold has fallen about fourteen and a half percent. So on paper, Amma's chain is now worth less.",
+   "claims": [
+    "F1"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: brass value tag drops a notch, BigNumber `−14.5%`; DOC (rebuilt): IBJA card, source chip"
+  },
+  {
+   "key": "c01d",
+   "chapter": "01",
+   "say": "Her loan hasn't changed at all.",
+   "claims": [],
+   "label": "illustration",
+   "link": "THEREFORE",
+   "pause": 1.2,
+   "see": "MOTION: her loan slip does not move; hold 1.2 s",
+   "no_fact": true
+  },
+  {
+   "key": "c01e",
+   "chapter": "01",
+   "say": "Now picture that at every gold-loan counter in India. And gold lending has been booming. Some lenders say their gold-loan books nearly doubled in a year.",
+   "claims": [
+    "C6",
+    "C9",
+    "C10"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "VIDEO (to find, CC0/PD): street of jewellery/gold-loan shopfronts, no logos; MOTION: counters recede, three cards stack ×2"
+  },
+  {
+   "key": "c01f",
+   "chapter": "01",
+   "say": "So what happens to the companies that lent all that money? To the banks? And to the jewellers who sell the gold in the first place?",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: three doors: lender, bank, jeweller (labelled)",
+   "no_fact": true
+  },
+  {
+   "key": "c01g",
+   "chapter": "01",
+   "say": "I went through the companies' own filings. And one table in one press release stopped me.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "DOC: Muthoot p.9 slides in, fully defocused, one highlighter stroke starts (teaser, no figure legible)",
+   "no_fact": true
+  },
+  {
+   "key": "c02a",
+   "chapter": "02",
+   "say": "At the counter, the lender tests Amma's chain, weighs it and works out what the gold is worth. Then it lends her part of that value, never all of it.",
+   "claims": [
+    "R1"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "PHOTO (to find): appraiser's touchstone/scale; MOTION: Amma's chain on the scale"
+  },
+  {
+   "key": "c02b",
+   "chapter": "02",
+   "say": "That part has a name: loan-to-value, or LTV. The gap between the loan and the gold's value is the lender's safety cushion.",
+   "claims": [
+    "A1"
+   ],
+   "label": "illustration",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: cushion bar, LOAN in navy, CUSHION glowing"
+  },
+  {
+   "key": "c02c",
+   "chapter": "02",
+   "say": "The Reserve Bank caps it. Small personal-use loans can go higher, bigger ones lower.",
+   "claims": [
+    "R1"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "DOC: RBI para 19 rebuilt quote card, caps shown as three steps of a ladder **without figures**"
+  },
+  {
+   "key": "c02d",
+   "chapter": "02",
+   "say": "And here's the rule that matters for this video. The loan must stay within that limit for its whole life, not just on the day you take it. Remember that. We'll need it when the price falls.",
+   "claims": [
+    "R2"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "MOTION: calendar strip, bar under the line every day; \"REMEMBER\" sticker"
+  },
+  {
+   "key": "c03a",
+   "chapter": "03",
+   "say": "This is Muthoot Finance, India's largest gold-loan company by its own description. These are its own figures for the quarter that ended on the thirtieth of September. That's before the fall we just saw.",
+   "claims": [
+    "C13",
+    "C1",
+    "F1"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "DOC: Muthoot press release cover crop, `Muthoot says · standalone · 30 Sep` chip"
+  },
+  {
+   "key": "c03b",
+   "chapter": "03",
+   "say": "In one year, the gold-loan book of Muthoot Finance itself grew forty-three percent. That's huge.",
+   "claims": [
+    "C1"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: loan stack of notes rises, BigNumber `+43%`; DOC row 1 highlighted (crore cells defocused)"
+  },
+  {
+   "key": "c03c",
+   "chapter": "03",
+   "say": "Now, before I show the next line, a quick guess. When a gold-loan book grows forty-three percent, how much more gold should be sitting in the lockers?",
+   "claims": [
+    "C1"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 1.5,
+   "see": "MOTION: empty locker shelf, question mark; **1.5 s hold**"
+  },
+  {
+   "key": "c03d",
+   "chapter": "03",
+   "say": "Here's what the company reported. A year ago, its customers had pledged two hundred and nine tonnes of jewellery. This September: two hundred and four.",
+   "claims": [
+    "C2"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.6,
+   "see": "MOTION: shelf of trays, one tray slides out; DOC row 2 highlighted"
+  },
+  {
+   "key": "c03e",
+   "chapter": "03",
+   "say": "The loans went up. The gold went down. Same company. Same year. Both numbers in the same table. How?",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 1.0,
+   "see": "MOTION: stack and shelf side by side; **silence 1 s** (planned silence 1)"
+  },
+  {
+   "key": "c04a",
+   "chapter": "04",
+   "say": "A gold-loan book can grow only three ways: more gold, dearer gold, or more lent on each gram.",
+   "claims": [
+    "C1",
+    "C2",
+    "C7"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: three jars GOLD · PRICE · LENT PER GRAM"
+  },
+  {
+   "key": "c04b",
+   "chapter": "04",
+   "say": "At Muthoot, the first one went slightly backwards. So all of the growth came from the other two.",
+   "claims": [
+    "C2",
+    "C1"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: GOLD jar dips"
+  },
+  {
+   "key": "c04c",
+   "chapter": "04",
+   "say": "By our calculation, each gram of pledged gold now carries almost half as much again in loan as it did a year ago.",
+   "claims": [
+    "C1+C2"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: one gram bead, Amma-style slip on it swells; tag `our calculation`"
+  },
+  {
+   "key": "c04d",
+   "chapter": "04",
+   "say": "Where did that come from? Muthoot's own presentation splits it for us. Part of it is the price: Muthoot valued each gram much higher than a year ago.",
+   "claims": [
+    "C7"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "DOC: Muthoot deck p.30, row label highlighted, figures defocused; MOTION: price tag on the bead climbs"
+  },
+  {
+   "key": "c04e",
+   "chapter": "04",
+   "say": "The rest is lending more against the same gold. Muthoot's own safety cushion got thinner.",
+   "claims": [
+    "C7"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.6,
+   "see": "MOTION: ch.02 cushion bar thins, label `Muthoot's \"margin of safety\"`"
+  },
+  {
+   "key": "c04f",
+   "chapter": "04",
+   "say": "Amma looks at her own slip. To be clear, none of this is wrongdoing. On average, Muthoot still lends well inside the Reserve Bank's limits.",
+   "claims": [
+    "C7",
+    "R1"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: bar still under the RBI line; **re-engagement ~3:00**: Amma looks at her slip"
+  },
+  {
+   "key": "c04g",
+   "chapter": "04",
+   "say": "And Muthoot says it also added more active customers.",
+   "claims": [
+    "C4"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "MOTION: a few new cut-out customers join the queue"
+  },
+  {
+   "key": "c04h",
+   "chapter": "04",
+   "say": "And it isn't just Muthoot. Manappuram and IIFL say their gold-loan books nearly doubled too.",
+   "claims": [
+    "C6",
+    "C9"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: card face-off, fast (quick-cut run 1); `<company> says` chips, group/standalone never on one card"
+  },
+  {
+   "key": "c04k",
+   "chapter": "04",
+   "say": "At Muthoot, the boom was dearer gold and more lent per gram, not more gold.",
+   "claims": [
+    "C1",
+    "C2",
+    "C7"
+   ],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.8,
+   "see": "MOTION: three jars settle: GOLD flat, other two full"
+  },
+  {
+   "key": "c05a",
+   "chapter": "05",
+   "say": "That works in both directions. When gold rises, the same jewellery supports a bigger loan. When gold falls, it supports a smaller one. And loans already given, like Amma's, don't shrink.",
+   "claims": [
+    "A1"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: price tag falls on the bead; slip stays (same move, reversed small: foreshadows signature without spending it)"
+  },
+  {
+   "key": "c05b",
+   "chapter": "05",
+   "say": "Take a loan at seventy percent. If gold falls thirty percent, the loan now equals all of the gold's value. The cushion is gone.",
+   "claims": [
+    "A1"
+   ],
+   "label": "illustration",
+   "link": "BUT",
+   "pause": 0.6,
+   "see": "MOTION: LTV gauge, Amma's slip as needle, 70 → end stop; `our arithmetic`"
+  },
+  {
+   "key": "c05d",
+   "chapter": "05",
+   "say": "And interest makes it worse. If Amma's loan is a bullet loan, repaid all at the end, the Reserve Bank says her interest counts against the limit too.",
+   "claims": [
+    "R3"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: interest coins drop on the loan side"
+  },
+  {
+   "key": "c05e",
+   "chapter": "05",
+   "say": "And her chain must be valued at the lower of yesterday's price or its recent average. In a falling market, the lower number wins.",
+   "claims": [
+    "R4"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "DOC: RBI para 17 rebuilt; two price cards, lower lights"
+  },
+  {
+   "key": "c06a",
+   "chapter": "06",
+   "say": "Say a letter arrives: Amma's loan has crossed the limit. What happens next? The Reserve Bank doesn't set one fixed step. Each lender's own policy must spell it out.",
+   "claims": [
+    "R2"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: **Amma receives a letter** (re-engagement / hook ~4:40); policy binder opens"
+  },
+  {
+   "key": "c06b",
+   "chapter": "06",
+   "say": "She can pay part of the loan back, or add more gold. Either one brings it back inside the limit. Crossing the limit is not a default.",
+   "claims": [
+    "A1",
+    "R2"
+   ],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: two cards pull the needle back"
+  },
+  {
+   "key": "c06c",
+   "chapter": "06",
+   "say": "But if a borrower can't or won't pay, the lender can sell the gold at auction. The rules say: adequate notice first, a reserve price close to the gold's current value, and any extra from the sale goes back to the borrower.",
+   "claims": [
+    "R5"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: envelope, gavel, return arrow; DOC: RBI paras 40/43 rebuilt, no figures"
+  },
+  {
+   "key": "c06d",
+   "chapter": "06",
+   "say": "So the system has guard rails. But if gold keeps falling, every week makes the gap harder to close.",
+   "claims": [
+    "A1",
+    "R4"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "MOTION: gauge needle twitches; music drops out"
+  },
+  {
+   "key": "c07a",
+   "chapter": "07",
+   "say": "So, are gold-loan companies in trouble? Not necessarily. Trouble arrives in stages, and the stages come in order.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: staircase into shadow appears (long held shot, 6 s, slow pull)",
+   "no_fact": true
+  },
+  {
+   "key": "c07b",
+   "chapter": "07",
+   "say": "Stage one: growth slows. Each gram now supports a smaller loan. Fewer top-ups. Growth like that becomes very hard to repeat.",
+   "claims": [
+    "C1",
+    "C6",
+    "C9"
+   ],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "MOTION: step 1 lights"
+  },
+  {
+   "key": "c07c",
+   "chapter": "07",
+   "say": "The Reserve Bank's September data shows gold-loan growth slowing at banks, though still strong, while at the bigger non-bank lenders it actually sped up.",
+   "claims": [
+    "R6",
+    "R6b"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "DOC: RBI press-release sentence rebuilt, split card"
+  },
+  {
+   "key": "c07d",
+   "chapter": "07",
+   "say": "Stage two: profits get squeezed. Branches, staff and rent cost the same whether the book grows or not.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MOTION: step 2; a branch cut-out, rent/staff stickers",
+   "no_fact": true
+  },
+  {
+   "key": "c07e",
+   "chapter": "07",
+   "say": "Stage three: real losses. These only appear if borrowers can't repay and the gold isn't enough to cover the loan.",
+   "claims": [
+    "A1",
+    "R5"
+   ],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: step 3 dark"
+  },
+  {
+   "key": "c07f",
+   "chapter": "07",
+   "say": "IIFL Finance has already said it out loud. Its results release says: \"As gold loan growth moderates\", it expects home loans and secured small-business loans to pick up.",
+   "claims": [
+    "C9"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "DOC: IIFL p.2, Jain sentence highlighted whole; **re-engagement ~6:00**"
+  },
+  {
+   "key": "c07g",
+   "chapter": "07",
+   "say": "Look at Muthoot again. Muthoot says its credit losses went up. But they're still tiny.",
+   "claims": [
+    "C5"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: a sliver on a huge bar, no label"
+  },
+  {
+   "key": "c07h",
+   "chapter": "07",
+   "say": "At IIFL, the share of gold loans gone bad rose from about one rupee in a thousand to about nine. Still small, but moving in the wrong direction. And those are September figures, from before the fall.",
+   "claims": [
+    "C9",
+    "F1"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: jar of 1,000 beads, 1 → 9 turn red; DOC: IIFL p.16 gold row; `30 SEP` stamp"
+  },
+  {
+   "key": "c07i",
+   "chapter": "07",
+   "say": "So for now, this is mostly a story about stage one, with a few early signs worth watching.",
+   "claims": [
+    "C5",
+    "C9"
+   ],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: `WE ARE HERE` pin on step 1"
+  },
+  {
+   "key": "c07j",
+   "chapter": "07",
+   "say": "But here's what the boom years hid. When gold was rising, every gold lender looked brilliant. Bigger loans, and almost no losses.",
+   "claims": [
+    "C7",
+    "C5"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "**SIGNATURE SHOT** begins: the boom replays; music rises"
+  },
+  {
+   "key": "c07k",
+   "chapter": "07",
+   "say": "What the gold price gave, the gold price can take back.",
+   "claims": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 1.2,
+   "see": "The rewind; music peak then **silence** (planned silence 2); line full-frame, hold ≥ 1.2 s",
+   "no_fact": true
+  },
+  {
+   "key": "c08a",
+   "chapter": "08",
+   "say": "Could Amma have gone to a bank instead? Banks lend against gold too. Since the April deadline, banks play by the same rulebook for new loans.",
+   "claims": [
+    "R7"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: bank and gold-loan branch cut-outs under one rulebook; Amma at a bank counter now (re-engagement)"
+  },
+  {
+   "key": "c08b",
+   "chapter": "08",
+   "say": "And banks have been racing too. State Bank of India says its personal gold loans nearly doubled, and almost none have gone bad so far.",
+   "claims": [
+    "C10"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "DOC: SBI p.11 row label, figures defocused, auto row cropped; MOTION: ×2 bundle"
+  },
+  {
+   "key": "c08c",
+   "chapter": "08",
+   "say": "But banks start from a different place. At SBI, gold is a small slice of a much bigger loan book: by our calculation, about three rupees in every hundred it lends in India.",
+   "claims": [
+    "C11"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: 100-coin grid, 3 gold"
+  },
+  {
+   "key": "c08d",
+   "chapter": "08",
+   "say": "And a lower gold price on its own doesn't turn a good loan bad. What decides it is whether the borrower can repay.",
+   "claims": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.8,
+   "see": "MOTION: coin grid holds; slow drift",
+   "no_fact": true
+  },
+  {
+   "key": "c09a",
+   "chapter": "09",
+   "say": "Now, a twist. For jewellers, falling gold isn't all bad news.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "PHOTO (to find): jewellery shop window, no brand; whip transition",
+   "no_fact": true
+  },
+  {
+   "key": "c09b",
+   "chapter": "09",
+   "say": "From July to September, gold in India cost far more than a year earlier, the World Gold Council says.",
+   "claims": [
+    "W3"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MOTION: price tag swells"
+  },
+  {
+   "key": "c09c",
+   "chapter": "09",
+   "say": "And India bought twenty-nine percent less gold by weight.",
+   "claims": [
+    "W2"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: scale tips up (separate frame from c09b); rebuilt WGC chip"
+  },
+  {
+   "key": "c09d",
+   "chapter": "09",
+   "say": "And yet Titan says its India business income grew, and Kalyan says its revenue grew.",
+   "claims": [
+    "J1",
+    "J2"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "DOC: row-label crops, figures defocused, `<company> says`"
+  },
+  {
+   "key": "c09e",
+   "chapter": "09",
+   "say": "Less gold, more money. How? People spent more, but bought less gold. The World Gold Council calls it entirely price-led. Jewellers sold fewer grams at higher prices.",
+   "claims": [
+    "W3"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.6,
+   "see": "MOTION: see-saw GRAMS ↓ / ₹ ↑"
+  },
+  {
+   "key": "c09f",
+   "chapter": "09",
+   "say": "Now flip it. If gold gets cheaper, more customers may walk back in. But a jeweller can sell more gold and still report less revenue, because every gram is cheaper.",
+   "claims": [
+    "W3"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: see-saw flips"
+  },
+  {
+   "key": "c09h",
+   "chapter": "09",
+   "say": "So with jewellers, count the grams, not just the rupees.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "MOTION: grams counter beside a rupee counter",
+   "no_fact": true
+  },
+  {
+   "key": "c10a",
+   "chapter": "10",
+   "say": "So here's the lesson. For a gold-loan company, gold itself is not the moat. Any lender can take gold.",
+   "claims": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: gold tray outside a drawn moat",
+   "no_fact": true
+  },
+  {
+   "key": "c10b",
+   "chapter": "10",
+   "say": "The real moat is trust: families handing over their most precious jewellery. It's branches close to home, cheap money to lend, accurate valuation, and discipline when the price turns.",
+   "claims": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.5,
+   "see": "MOTION: moat draws round the branch, four labels",
+   "no_fact": true
+  },
+  {
+   "key": "c10c",
+   "chapter": "10",
+   "say": "When gold was rising, it was hard to tell who had those things. Now we'll find out.",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.5,
+   "see": "MOTION: lamp shifts; music returns (thin)",
+   "no_fact": true
+  },
+  {
+   "key": "c10d",
+   "chapter": "10",
+   "say": "The question I'll be tracking is simple. If gold stops rising for the next few years, how fast can these companies grow with new customers and new gold?",
+   "claims": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.6,
+   "see": "MOTION: a notebook page, question handwritten",
+   "no_fact": true
+  },
+  {
+   "key": "c10e",
+   "chapter": "10",
+   "say": "As for Amma's chain: it's still the same chain. Same weight. Same purity. The only thing that changed is the price. And as we've seen, the price was doing more of the work than the growth numbers showed.",
+   "claims": [],
+   "label": "our reading",
+   "link": "",
+   "pause": 1.5,
+   "see": "MOTION: back to 0:00 framing, value tag settles, hold on the chain; music out",
+   "no_fact": true
+  }
+ ]
+}

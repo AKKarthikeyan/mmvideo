@@ -1,0 +1,3628 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 368 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"f1\"> is a timeline element that contains nested <div id=\"f1kick\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#f1",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"f1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"checkwrap\"> is a timeline element that contains nested <div id=\"check\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#checkwrap",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"checkwrap\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"f2\"> is a timeline element that contains nested <div id=\"f2kick\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#f2",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"f2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"f3\"> is a timeline element that contains nested <div id=\"f3kick\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#f3",
+        "dataAttributes": {},
+        "sourceFile": "/Volumes/DarwinSSD/MMVideo/productions/mm-e1-annual-report/hf_style/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"f3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 38,
+    "warningCount": 0,
+    "infoCount": 23,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#f1kick",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 96,
+          "top": 72,
+          "right": 838.58,
+          "bottom": 96,
+          "width": 742.58,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "READ IT LIKE AN ANALYST · · THE ANNUAL REPORT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 72,
+          "width": 742.58,
+          "height": 24
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 6.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#f1kick > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 488.36,
+          "top": 72,
+          "right": 518.47,
+          "bottom": 96,
+          "width": 30.11,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "E1",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 488.36,
+          "y": 72,
+          "width": 30.11,
+          "height": 24
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 6.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > h4:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1536.36,
+          "top": 141,
+          "right": 1753.16,
+          "bottom": 160,
+          "width": 216.8,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "YOUR 7-ROOM CHECK",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1536.36,
+          "y": 141,
+          "width": 216.8,
+          "height": 19
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 179.5,
+          "right": 1705.69,
+          "bottom": 202.5,
+          "width": 131.33,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Shop window",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 179.5,
+          "width": 131.33,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 217.5,
+          "right": 1702.36,
+          "bottom": 240.5,
+          "width": 128,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Boss's office",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 217.5,
+          "width": 128,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(3) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 255.5,
+          "right": 1687.94,
+          "bottom": 278.5,
+          "width": 113.58,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Money map",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 255.5,
+          "width": 113.58,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#r4t",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 293.5,
+          "right": 1698.13,
+          "bottom": 316.5,
+          "width": 123.77,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Cash drawer",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 293.5,
+          "width": 123.77,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(5) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 331.5,
+          "right": 1693.38,
+          "bottom": 354.5,
+          "width": 119.02,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Family table",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 331.5,
+          "width": 119.02,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(6) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 369.5,
+          "right": 1668.7,
+          "bottom": 392.5,
+          "width": 94.34,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Letterbox",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 369.5,
+          "width": 94.34,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#check > div:nth-of-type(7) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1574.36,
+          "top": 407.5,
+          "right": 1716.92,
+          "bottom": 430.5,
+          "width": 142.56,
+          "height": 23
+        },
+        "containerSelector": "div.vig",
+        "text": "Referee's note",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1574.36,
+          "y": 407.5,
+          "width": 142.56,
+          "height": 23
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 14.667,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "error",
+        "time": 1.333,
+        "selector": "#gl",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "24",
+          "data-track-index": "0",
+          "data-engine": "three.js r170"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 22.667,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.333,
+          4,
+          6.667,
+          9.333,
+          12,
+          14.667,
+          17.333,
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t1",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 568.81,
+          "top": 514.8,
+          "right": 751.5,
+          "bottom": 540.8,
+          "width": 182.69,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Shop window",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 568.81,
+          "y": 514.8,
+          "width": 182.69,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t1 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 547.53,
+          "top": 514.8,
+          "right": 558.81,
+          "bottom": 540.8,
+          "width": 11.28,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "1",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 547.53,
+          "y": 514.8,
+          "width": 11.28,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 566.7,
+          "top": 288.3,
+          "right": 749.84,
+          "bottom": 314.3,
+          "width": 183.14,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Boss's office",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 566.7,
+          "y": 288.3,
+          "width": 183.14,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t2 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 541.16,
+          "top": 288.3,
+          "right": 556.7,
+          "bottom": 314.3,
+          "width": 15.55,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "2",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 541.16,
+          "y": 288.3,
+          "width": 15.55,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t3",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 884.66,
+          "top": 287.2,
+          "right": 1036.6,
+          "bottom": 313.2,
+          "width": 151.94,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Money map",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 884.66,
+          "y": 287.2,
+          "width": 151.94,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t3 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 858.62,
+          "top": 287.2,
+          "right": 874.66,
+          "bottom": 313.2,
+          "width": 16.05,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "3",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 858.62,
+          "y": 287.2,
+          "width": 16.05,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t4",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 872.01,
+          "top": 516.5,
+          "right": 1050.17,
+          "bottom": 542.5,
+          "width": 178.16,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Cash drawer",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 872.01,
+          "y": 516.5,
+          "width": 178.16,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t4 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 845.23,
+          "top": 516.5,
+          "right": 862.01,
+          "bottom": 542.5,
+          "width": 16.78,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "4",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 845.23,
+          "y": 516.5,
+          "width": 16.78,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t5",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1180.38,
+          "top": 528.03,
+          "right": 1351.57,
+          "bottom": 554.03,
+          "width": 171.19,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Family table",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180.38,
+          "y": 528.03,
+          "width": 171.19,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4,
+        "selector": "#t5 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1154.83,
+          "top": 528.03,
+          "right": 1170.38,
+          "bottom": 554.03,
+          "width": 15.55,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "5",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1154.83,
+          "y": 528.03,
+          "width": 15.55,
+          "height": 26
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12,
+        "selector": "#f2kick",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 96,
+          "top": 72,
+          "right": 746.09,
+          "bottom": 96,
+          "width": 650.09,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "ROOM · THE CASH DRAWER · PIDILITE, FY26",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 72,
+          "width": 650.09,
+          "height": 24
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12,
+        "selector": "#f2kick > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 185.33,
+          "top": 72,
+          "right": 203.78,
+          "bottom": 96,
+          "width": 18.45,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "4",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 185.33,
+          "y": 72,
+          "width": 18.45,
+          "height": 24
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12,
+        "selector": "#f2q",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 117,
+          "top": 162,
+          "right": 426.47,
+          "bottom": 188,
+          "width": 309.47,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Did real cash come in?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 162,
+          "width": 309.47,
+          "height": 26
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12,
+        "selector": "#f2q > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 117,
+          "top": 191.19,
+          "right": 285.08,
+          "bottom": 210.19,
+          "width": 168.08,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "Cash flow statement",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 191.19,
+          "width": 168.08,
+          "height": 19
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 12,
+        "selector": "#paperSrc",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 960,
+          "top": 670,
+          "right": 1545.73,
+          "bottom": 690,
+          "width": 585.73,
+          "height": 20
+        },
+        "containerSelector": "div.vig",
+        "text": "Pidilite Annual Report 2025-26 · consolidated cash flow · printed p. 254",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 960,
+          "y": 670,
+          "width": 585.73,
+          "height": 20
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 17.333,
+        "selector": "#f3kick",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 96,
+          "top": 72,
+          "right": 575.52,
+          "bottom": 96,
+          "width": 479.52,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "THE BIG HOUSE · , FY26",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 72,
+          "width": 479.52,
+          "height": 24
+        },
+        "firstSeen": 17.333,
+        "lastSeen": 22.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.333,
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 17.333,
+        "selector": "#f3kick > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 354.84,
+          "top": 72,
+          "right": 486.36,
+          "bottom": 96,
+          "width": 131.52,
+          "height": 24
+        },
+        "containerSelector": "div.vig",
+        "text": "VEDANTA",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 354.84,
+          "y": 72,
+          "width": 131.52,
+          "height": 24
+        },
+        "firstSeen": 17.333,
+        "lastSeen": 22.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.333,
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt1",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 402.26,
+          "top": 448,
+          "right": 461.37,
+          "bottom": 474,
+          "width": 59.11,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Zinc",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 402.26,
+          "y": 448,
+          "width": 59.11,
+          "height": 26
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt1 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 402.26,
+          "top": 477.19,
+          "right": 461.9,
+          "bottom": 496.19,
+          "width": 59.64,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "staying",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 402.26,
+          "y": 477.19,
+          "width": 59.64,
+          "height": 19
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1410.33,
+          "top": 480,
+          "right": 1507.8,
+          "bottom": 506,
+          "width": 97.47,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Copper",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1410.33,
+          "y": 480,
+          "width": 97.47,
+          "height": 26
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt2 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1410.33,
+          "top": 509.19,
+          "right": 1469.97,
+          "bottom": 528.19,
+          "width": 59.64,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "staying",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1410.33,
+          "y": 509.19,
+          "width": 59.64,
+          "height": 19
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt3",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 484.32,
+          "top": 326.2,
+          "right": 627.4,
+          "bottom": 352.2,
+          "width": 143.08,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Aluminium",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 484.32,
+          "y": 326.2,
+          "width": 143.08,
+          "height": 26
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt3 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 484.32,
+          "top": 355.39,
+          "right": 543.59,
+          "bottom": 374.39,
+          "width": 59.27,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "leaving",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 484.32,
+          "y": 355.39,
+          "width": 59.27,
+          "height": 19
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt4",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 900.01,
+          "top": 358.3,
+          "right": 1018.99,
+          "bottom": 384.3,
+          "width": 118.98,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Oil & gas",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 900.01,
+          "y": 358.3,
+          "width": 118.98,
+          "height": 26
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt4 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 900.01,
+          "top": 387.49,
+          "right": 959.27,
+          "bottom": 406.49,
+          "width": 59.27,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "leaving",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 900.01,
+          "y": 387.49,
+          "width": 59.27,
+          "height": 19
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt5",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1284.32,
+          "top": 286.4,
+          "right": 1447.8,
+          "bottom": 312.4,
+          "width": 163.48,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Iron & steel",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1284.32,
+          "y": 286.4,
+          "width": 163.48,
+          "height": 26
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20,
+        "selector": "#wt5 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1284.32,
+          "top": 315.59,
+          "right": 1343.58,
+          "bottom": 334.59,
+          "width": 59.27,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "leaving",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1284.32,
+          "y": 315.59,
+          "width": 59.27,
+          "height": 19
+        },
+        "firstSeen": 20,
+        "lastSeen": 22.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20,
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 1.333,
+        "selector": "#f1title > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 96,
+          "top": 775.63,
+          "right": 553.73,
+          "bottom": 918.63,
+          "width": 457.73,
+          "height": 143
+        },
+        "containerSelector": "div.vig",
+        "text": "300 pages.",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 775.63,
+          "width": 457.73,
+          "height": 143
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 1.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.333
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 1.333,
+        "selector": "span.y",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 96,
+          "top": 870.56,
+          "right": 711.66,
+          "bottom": 1013.56,
+          "width": 615.66,
+          "height": 143
+        },
+        "containerSelector": "div.vig",
+        "text": "Read 7 rooms.",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 870.56,
+          "width": 615.66,
+          "height": 143
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 1.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.333
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.667,
+        "selector": "#t6",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 601.85,
+          "top": 773.3,
+          "right": 743.3,
+          "bottom": 799.3,
+          "width": 141.45,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Letterbox",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 601.85,
+          "y": 773.3,
+          "width": 141.45,
+          "height": 26
+        },
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.667,
+        "selector": "#t6 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 575.68,
+          "top": 773.3,
+          "right": 591.85,
+          "bottom": 799.3,
+          "width": 16.17,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "6",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 575.68,
+          "y": 773.3,
+          "width": 16.17,
+          "height": 26
+        },
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.667,
+        "selector": "#t7",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1245.21,
+          "top": 212.7,
+          "right": 1447.1,
+          "bottom": 238.7,
+          "width": 201.89,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Referee's note",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1245.21,
+          "y": 212.7,
+          "width": 201.89,
+          "height": 26
+        },
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.667,
+        "selector": "#t7 > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1220.8,
+          "top": 212.7,
+          "right": 1235.21,
+          "bottom": 238.7,
+          "width": 14.41,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "7",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 8.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1220.8,
+          "y": 212.7,
+          "width": 14.41,
+          "height": 26
+        },
+        "firstSeen": 6.667,
+        "lastSeen": 6.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nProfit",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 120,
+          "top": 637,
+          "right": 249.92,
+          "bottom": 673,
+          "width": 129.92,
+          "height": 36
+        },
+        "containerSelector": "div.vig",
+        "text": "Profit",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 637,
+          "width": 129.92,
+          "height": 36
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nProfit > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 169.42,
+          "top": 657,
+          "right": 386.58,
+          "bottom": 811,
+          "width": 217.16,
+          "height": 154
+        },
+        "containerSelector": "div.vig",
+        "text": "2,471",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 169.42,
+          "y": 657,
+          "width": 217.16,
+          "height": 154
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nProfit > span:nth-of-type(1) > i:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 120,
+          "top": 707,
+          "right": 163.42,
+          "bottom": 799,
+          "width": 43.42,
+          "height": 92
+        },
+        "containerSelector": "div.vig",
+        "text": "₹",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 707,
+          "width": 43.42,
+          "height": 92
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nProfit > span:nth-of-type(1) > u:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 396.58,
+          "top": 714,
+          "right": 461.72,
+          "bottom": 797,
+          "width": 65.14,
+          "height": 83
+        },
+        "containerSelector": "div.vig",
+        "text": "cr",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 396.58,
+          "y": 714,
+          "width": 65.14,
+          "height": 83
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nCash",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 520,
+          "top": 637,
+          "right": 668.97,
+          "bottom": 673,
+          "width": 148.97,
+          "height": 36
+        },
+        "containerSelector": "div.vig",
+        "text": "Cash in",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 520,
+          "y": 637,
+          "width": 148.97,
+          "height": 36
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nCash > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 569.42,
+          "top": 657,
+          "right": 809.47,
+          "bottom": 811,
+          "width": 240.05,
+          "height": 154
+        },
+        "containerSelector": "div.vig",
+        "text": "2,828",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 569.42,
+          "y": 657,
+          "width": 240.05,
+          "height": 154
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nCash > span:nth-of-type(1) > i:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 520,
+          "top": 707,
+          "right": 563.42,
+          "bottom": 799,
+          "width": 43.42,
+          "height": 92
+        },
+        "containerSelector": "div.vig",
+        "text": "₹",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 520,
+          "y": 707,
+          "width": 43.42,
+          "height": 92
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#nCash > span:nth-of-type(1) > u:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 819.47,
+          "top": 714,
+          "right": 884.61,
+          "bottom": 797,
+          "width": 65.14,
+          "height": 83
+        },
+        "containerSelector": "div.vig",
+        "text": "cr",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 819.47,
+          "y": 714,
+          "width": 65.14,
+          "height": 83
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "#ratio > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1030,
+          "top": 731,
+          "right": 1272.89,
+          "bottom": 909,
+          "width": 242.89,
+          "height": 178
+        },
+        "containerSelector": "div.vig",
+        "text": "1.14×",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1030,
+          "y": 731,
+          "width": 242.89,
+          "height": 178
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "span.lbl",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1294.89,
+          "top": 857,
+          "right": 1485.94,
+          "bottom": 899.59,
+          "width": 191.05,
+          "height": 42.59
+        },
+        "containerSelector": "div.vig",
+        "text": "cash for every₹1 of profit",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1294.89,
+          "y": 857,
+          "width": 191.05,
+          "height": 42.59
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 14.667,
+        "selector": "span.pill",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1307.89,
+          "top": 916.19,
+          "right": 1457.44,
+          "bottom": 933.19,
+          "width": 149.55,
+          "height": 17
+        },
+        "containerSelector": "div.vig",
+        "text": "OUR ARITHMETIC",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 8,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1307.89,
+          "y": 916.19,
+          "width": 149.55,
+          "height": 17
+        },
+        "firstSeen": 14.667,
+        "lastSeen": 14.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "div.tag.y",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 669.73,
+          "top": 161,
+          "right": 1250.27,
+          "bottom": 197,
+          "width": 580.55,
+          "height": 36
+        },
+        "containerSelector": "div.vig",
+        "text": "A busy house isn't a bad house",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 669.73,
+          "y": 161,
+          "width": 580.55,
+          "height": 36
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "#legend > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 117,
+          "top": 929.81,
+          "right": 223.45,
+          "bottom": 955.81,
+          "width": 106.45,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Staying",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 929.81,
+          "width": 106.45,
+          "height": 26
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "#legend > div:nth-of-type(1) > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 117,
+          "top": 959,
+          "right": 300.53,
+          "bottom": 978,
+          "width": 183.53,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "continuing businesses",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 959,
+          "width": 183.53,
+          "height": 19
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "#legend > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 360.53,
+          "top": 929.81,
+          "right": 466.14,
+          "bottom": 955.81,
+          "width": 105.61,
+          "height": 26
+        },
+        "containerSelector": "div.vig",
+        "text": "Leaving",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 360.53,
+          "y": 929.81,
+          "width": 105.61,
+          "height": 26
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "#legend > div:nth-of-type(2) > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 360.53,
+          "top": 959,
+          "right": 572.39,
+          "bottom": 978,
+          "width": 211.86,
+          "height": 19
+        },
+        "containerSelector": "div.vig",
+        "text": "being split off (demerger)",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 360.53,
+          "y": 959,
+          "width": 211.86,
+          "height": 19
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 22.667,
+        "selector": "#f3src",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1274.81,
+          "top": 1002,
+          "right": 1824,
+          "bottom": 1022,
+          "width": 549.19,
+          "height": 20
+        },
+        "containerSelector": "div.vig",
+        "text": "Vedanta Annual Report 2025-26 · segment note and demerger note",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 16,
+          "end": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1274.81,
+          "y": 1002,
+          "width": 549.19,
+          "height": 20
+        },
+        "firstSeen": 22.667,
+        "lastSeen": 22.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.667
+        ]
+      }
+    ],
+    "duration": 24,
+    "samples": [
+      1.333,
+      4,
+      6.667,
+      9.333,
+      12,
+      14.667,
+      17.333,
+      20,
+      22.667
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 61,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 20,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.39:1; WCAG AA requires 3:1.",
+        "text": "1Shop window",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(219,198,160)",
+        "ratio": 1.39,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(115,111,100)",
+        "large": true,
+        "selector": "#t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 459.0316162109375,
+          "y": 485.29998779296875,
+          "width": 245.96875,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.87:1; WCAG AA requires 3:1.",
+        "text": "2Boss's office",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(187,171,146)",
+        "ratio": 1.87,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(94,91,82)",
+        "large": true,
+        "selector": "#t2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 452.2559814453125,
+          "y": 203.39999389648438,
+          "width": 250.6875,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.22:1; WCAG AA requires 3:1.",
+        "text": "3Money map",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(228,212,184)",
+        "ratio": 1.22,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(125,120,108)",
+        "large": true,
+        "selector": "#t3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 843.4158325195312,
+          "y": 202.10000610351562,
+          "width": 219.98443603515625,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.51:1; WCAG AA requires 3:1.",
+        "text": "3",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(213,192,162)",
+        "ratio": 1.51,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(115,109,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(5) > div > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 864.4158325195312,
+          "y": 214.10000610351562,
+          "width": 16.046875,
+          "height": 26
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.06:1; WCAG AA requires 3:1.",
+        "text": "4Cash drawer",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(250,240,220)",
+        "ratio": 1.06,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(144,139,125)",
+        "large": true,
+        "selector": "#t4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 830.031005859375,
+          "y": 485.79998779296875,
+          "width": 246.9375,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.03:1; WCAG AA requires 3:1.",
+        "text": "4",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(246,233,205)",
+        "ratio": 1.03,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(144,137,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(6) > div > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 851.031005859375,
+          "y": 497.79998779296875,
+          "width": 16.78125,
+          "height": 26
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.14:1; WCAG AA requires 3:1.",
+        "text": "5Family table",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(238,218,181)",
+        "ratio": 1.14,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(129,124,112)",
+        "large": true,
+        "selector": "#t5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1210.43310546875,
+          "y": 486.29998779296875,
+          "width": 238.734375,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.13:1; WCAG AA requires 3:1.",
+        "text": "5",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(241,222,185)",
+        "ratio": 1.13,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(137,130,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(7) > div > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1231.43310546875,
+          "y": 498.29998779296875,
+          "width": 15.546875,
+          "height": 26
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.14:1; WCAG AA requires 3:1.",
+        "text": "6Letterbox",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(190,155,126)",
+        "ratio": 2.14,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(85,82,74)",
+        "large": true,
+        "selector": "#t6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 554.6754760742188,
+          "y": 761.2999877929688,
+          "width": 209.625,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.81:1; WCAG AA requires 3:1.",
+        "text": "6",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(198,175,142)",
+        "ratio": 1.81,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(102,97,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(8) > div > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 575.6754760742188,
+          "y": 773.2999877929688,
+          "width": 16.171875,
+          "height": 26
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.94:1; WCAG AA requires 3:1.",
+        "text": "7Referee's note",
+        "fg": "rgb(243,234,211)",
+        "bg": "rgb(183,168,144)",
+        "ratio": 1.94,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(92,89,80)",
+        "large": true,
+        "selector": "#t7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1199.8035888671875,
+          "y": 200.6999969482422,
+          "width": 268.296875,
+          "height": 49.1875
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.08:1; WCAG AA requires 3:1.",
+        "text": "7",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(179,164,141)",
+        "ratio": 2.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(93,88,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(9) > div > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1220.8035888671875,
+          "y": 212.6999969482422,
+          "width": 14.40625,
+          "height": 26
+        },
+        "time": 6.667,
+        "times": [
+          6.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
+        "text": "Shop window",
+        "fg": "rgb(121,120,112)",
+        "bg": "rgb(47,50,52)",
+        "ratio": 2.91,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(124,123,115)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 181.5,
+          "width": 131.328125,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
+        "text": "Boss's office",
+        "fg": "rgb(122,120,113)",
+        "bg": "rgb(48,50,53)",
+        "ratio": 2.91,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(125,123,116)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 219.5,
+          "width": 128,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.83:1; WCAG AA requires 3:1.",
+        "text": "Money map",
+        "fg": "rgb(125,122,114)",
+        "bg": "rgb(52,54,55)",
+        "ratio": 2.83,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(130,127,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(3) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 257.5,
+          "width": 113.578125,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 3:1.",
+        "text": "Cash drawer",
+        "fg": "rgb(255,242,0)",
+        "bg": "rgb(254,254,254)",
+        "ratio": 1.16,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(159,151,0)",
+        "large": true,
+        "selector": "#r4t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 295.5,
+          "width": 123.765625,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.07:1; WCAG AA requires 3:1.",
+        "text": "Family table",
+        "fg": "rgb(250,247,238)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.07,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(150,148,143)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(5) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 333.5,
+          "width": 119.015625,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.07:1; WCAG AA requires 3:1.",
+        "text": "Letterbox",
+        "fg": "rgb(250,247,238)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.07,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(150,148,143)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(6) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 371.5,
+          "width": 94.34375,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.07:1; WCAG AA requires 3:1.",
+        "text": "Referee's note",
+        "fg": "rgb(250,247,238)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.07,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(150,148,143)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(7) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1557,
+          "y": 409.5,
+          "width": 142.5625,
+          "height": 19
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.92:1; WCAG AA requires 4.5:1.",
+        "text": "Cash flow statement",
+        "fg": "rgb(196,182,157)",
+        "bg": "rgb(118,98,69)",
+        "ratio": 2.92,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(231,226,215)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div:nth-of-type(2) > small",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117,
+          "y": 193.1875,
+          "width": 309.46875,
+          "height": 15
+        },
+        "time": 12,
+        "times": [
+          12
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.333,
+      6.667,
+      12,
+      17.333,
+      22.667
+    ],
+    "checked": 69,
+    "passed": 49
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 24 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"CASH FOR EVERY ₹1 OF PROFIT OUR ARITHMETIC\" (8 words) is on screen 1.77 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "CASH FOR EVERY ₹1 OF PROFIT OUR ARITHMETIC",
+        "selector": "#ratio > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1288.96,
+          "y": 857,
+          "width": 191.04999999999995,
+          "height": 76.19000000000005
+        },
+        "time": 13.938,
+        "words": 8,
+        "seconds": 1.766,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 13.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.875,
+            "opacity": 0.3,
+            "heightPx": 76
+          },
+          {
+            "time": 14,
+            "opacity": 0.7,
+            "heightPx": 76
+          },
+          {
+            "time": 14.125,
+            "opacity": 0.88,
+            "heightPx": 76
+          },
+          {
+            "time": 14.25,
+            "opacity": 0.98,
+            "heightPx": 76
+          },
+          {
+            "time": 14.375,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 15.25,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 15.375,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 15.5,
+            "opacity": 0.99,
+            "heightPx": 76
+          },
+          {
+            "time": 15.625,
+            "opacity": 0.85,
+            "heightPx": 76
+          },
+          {
+            "time": 15.75,
+            "opacity": 0.2,
+            "heightPx": 76
+          },
+          {
+            "time": 15.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 48 text elements stay under it for 0.5 s or more, the smallest \"OUR ARITHMETIC\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "OUR ARITHMETIC",
+        "selector": "span.pill",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1301.96,
+          "y": 916.19,
+          "width": 149.55,
+          "height": 17
+        },
+        "time": 14,
+        "times": [
+          0.5,
+          0.5,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.875,
+          1.875,
+          2.5,
+          2.5,
+          3,
+          3,
+          3.5,
+          3.5,
+          4.125,
+          4.125,
+          4.625,
+          4.625,
+          5.25,
+          5.25,
+          9.75,
+          9.75,
+          10.25,
+          10.25,
+          11.125,
+          14,
+          14,
+          16.625,
+          16.625,
+          17.5,
+          17.5,
+          17.875,
+          17.875,
+          19.375,
+          19.375,
+          19.625,
+          19.625,
+          20,
+          20,
+          20.75,
+          20.75,
+          20.75,
+          20.75,
+          20.875
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 1.75,
+        "elements": [
+          {
+            "selector": "span.pill",
+            "text": "OUR ARITHMETIC",
+            "fontPx": 14,
+            "time": 14,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#check > h4:nth-of-type(1)",
+            "text": "YOUR 7-ROOM CHECK",
+            "fontPx": 15,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#f2q > small:nth-of-type(1)",
+            "text": "Cash flow statement",
+            "fontPx": 15,
+            "time": 10.25,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#wt1 > small:nth-of-type(1)",
+            "text": "staying",
+            "fontPx": 15,
+            "time": 17.5,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#wt2 > small:nth-of-type(1)",
+            "text": "staying",
+            "fontPx": 15,
+            "time": 17.875,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#wt3 > small:nth-of-type(1)",
+            "text": "leaving",
+            "fontPx": 15,
+            "time": 19.375,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#wt4 > small:nth-of-type(1)",
+            "text": "leaving",
+            "fontPx": 15,
+            "time": 19.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#wt5 > small:nth-of-type(1)",
+            "text": "leaving",
+            "fontPx": 15,
+            "time": 20,
+            "seconds": 4
+          },
+          {
+            "selector": "#legend > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "continuing businesses",
+            "fontPx": 15,
+            "time": 20.75,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#legend > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "being split off (demerger)",
+            "fontPx": 15,
+            "time": 20.75,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#paperSrc",
+            "text": "Pidilite Annual Report 2025-26 · consolidated cash flow · printed p. 254",
+            "fontPx": 16,
+            "time": 11.125,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#f3src",
+            "text": "Vedanta Annual Report 2025-26 · segment note and demerger note",
+            "fontPx": 16,
+            "time": 20.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "span.lbl",
+            "text": "cash for every₹1 of profit",
+            "fontPx": 18,
+            "time": 14,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#check > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Shop window",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#check > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Boss's office",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#check > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Money map",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#r4t",
+            "text": "Cash drawer",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#check > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Family table",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#check > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "Letterbox",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#check > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Referee's note",
+            "fontPx": 19,
+            "time": 1.375,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#f1kick",
+            "text": "READ IT LIKE AN ANALYST · · THE ANNUAL REPORT",
+            "fontPx": 20,
+            "time": 0.5,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#f1kick > b:nth-of-type(1)",
+            "text": "E1",
+            "fontPx": 20,
+            "time": 0.5,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#f2kick",
+            "text": "ROOM · THE CASH DRAWER · PIDILITE, FY26",
+            "fontPx": 20,
+            "time": 9.75,
+            "seconds": 6
+          },
+          {
+            "selector": "#f2kick > b:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 20,
+            "time": 9.75,
+            "seconds": 6
+          },
+          {
+            "selector": "#f3kick",
+            "text": "THE BIG HOUSE · , FY26",
+            "fontPx": 20,
+            "time": 16.625,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#f3kick > b:nth-of-type(1)",
+            "text": "VEDANTA",
+            "fontPx": 20,
+            "time": 16.625,
+            "seconds": 7.375
+          },
+          {
+            "selector": "#t1",
+            "text": "Shop window",
+            "fontPx": 22,
+            "time": 1.875,
+            "seconds": 6
+          },
+          {
+            "selector": "#t1 > b:nth-of-type(1)",
+            "text": "1",
+            "fontPx": 22,
+            "time": 1.875,
+            "seconds": 6
+          },
+          {
+            "selector": "#t2",
+            "text": "Boss's office",
+            "fontPx": 22,
+            "time": 2.5,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#t2 > b:nth-of-type(1)",
+            "text": "2",
+            "fontPx": 22,
+            "time": 2.5,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#t3",
+            "text": "Money map",
+            "fontPx": 22,
+            "time": 3,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#t3 > b:nth-of-type(1)",
+            "text": "3",
+            "fontPx": 22,
+            "time": 3,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#t4",
+            "text": "Cash drawer",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#t4 > b:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#t5",
+            "text": "Family table",
+            "fontPx": 22,
+            "time": 4.125,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#t5 > b:nth-of-type(1)",
+            "text": "5",
+            "fontPx": 22,
+            "time": 4.125,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#t6",
+            "text": "Letterbox",
+            "fontPx": 22,
+            "time": 4.625,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#t6 > b:nth-of-type(1)",
+            "text": "6",
+            "fontPx": 22,
+            "time": 4.625,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#t7",
+            "text": "Referee's note",
+            "fontPx": 22,
+            "time": 5.25,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#t7 > b:nth-of-type(1)",
+            "text": "7",
+            "fontPx": 22,
+            "time": 5.25,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#f2q",
+            "text": "Did real cash come in?",
+            "fontPx": 22,
+            "time": 10.25,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#wt1",
+            "text": "Zinc",
+            "fontPx": 22,
+            "time": 17.5,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#wt2",
+            "text": "Copper",
+            "fontPx": 22,
+            "time": 17.875,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#wt3",
+            "text": "Aluminium",
+            "fontPx": 22,
+            "time": 19.375,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#wt4",
+            "text": "Oil & gas",
+            "fontPx": 22,
+            "time": 19.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#wt5",
+            "text": "Iron & steel",
+            "fontPx": 22,
+            "time": 20,
+            "seconds": 4
+          },
+          {
+            "selector": "#legend > div:nth-of-type(1)",
+            "text": "Staying",
+            "fontPx": 22,
+            "time": 20.75,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#legend > div:nth-of-type(2)",
+            "text": "Leaving",
+            "fontPx": 22,
+            "time": 20.75,
+            "seconds": 3.25
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 192
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

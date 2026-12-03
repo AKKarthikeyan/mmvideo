@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<!-- Thumbnail for mm-alkem-forensic (TREATMENT §9: ₹15.8 CR drawn in code + WHO PAID WHOM?). Background: the tender-room style frame (illustration). -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#05080d}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Inter",sans-serif}
+#bg{position:absolute;inset:0;width:1920px;height:1080px;transform:none}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,10,0.97) 0%,rgba(3,6,10,0.75) 40%,rgba(3,6,10,0) 68%)}
+#num{position:absolute;left:90px;top:250px;font:900 250px/0.9 "Inter",sans-serif;letter-spacing:-0.04em;color:#fff200;text-shadow:0 16px 60px rgba(0,0,0,0.7)}
+#num span{font-size:130px;letter-spacing:0;margin-left:18px}
+#q{position:absolute;left:96px;top:560px;font:900 120px/1 "Inter",sans-serif;letter-spacing:-0.02em;color:#f3ead3;text-shadow:0 12px 40px rgba(0,0,0,0.7)}
+#who{position:absolute;left:100px;top:110px;font:800 40px/1 "Inter",sans-serif;letter-spacing:0.18em;color:rgba(243,234,211,0.85)}
+#cover{position:absolute;left:0;top:0;width:760px;height:150px;background:linear-gradient(180deg,#04070c 70%,rgba(4,7,12,0))}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1920" data-height="1080">
+<img id="bg" class="clip" src="assets/bg.png" data-start="0" data-duration="2" data-track-index="0" />
+<div id="shade" class="clip" data-start="0" data-duration="2" data-track-index="1"></div>
+<div id="cover" class="clip" data-start="0" data-duration="2" data-track-index="5"></div>
+<div id="who" class="clip" data-start="0" data-duration="2" data-track-index="2">ALKEM · FORENSIC AUDIT</div>
+<div id="num" class="clip" data-start="0" data-duration="2" data-track-index="3">₹15.8<span>CR</span></div>
+<div id="q" class="clip" data-start="0" data-duration="2" data-track-index="4">WHO PAID<br/>WHOM?</div>
+</div>
+<script>const tl=gsap.timeline({paused:true});tl.to({},{duration:2});window.__timelines["main"]=tl;tl.seek(0);</script>
+</body></html>

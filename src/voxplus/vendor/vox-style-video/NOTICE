@@ -1,0 +1,10 @@
+Vendored from SousekiL/vox-style-video (MIT licence, see LICENSE in this folder)
+https://github.com/SousekiL/vox-style-video
+Commit: 302bc8dae33069b8fad80c6bbee23978db8f8e01 (302bc8d)
+Copied 24 Nov 2026 for the mm-gold-lenders animatic (approved by AK). Read-only source clone: /Volumes/DarwinSSD/vendor/vox-style-video
+
+Files copied unchanged from src/collage/: camera.tsx, collagekit.tsx, editorial.tsx, filters.tsx, materials.tsx, motion.ts, tokens.ts, voxbold.tsx
+Not copied: fonts.ts (needs @remotion/google-fonts, not installed here; MMVideo fonts used instead), map.tsx (needs topojson-client
+and world-atlas; the India map is drawn with d3-geo, already installed, from public/voxplus/map/south_asia_ind.geojson),
+audio, placeholders, shapes, text, time, transitions, stories.
+Remotion: upstream pins 4.0.537; MMVideo stays on ^4.0.529 (no upgrade). The copied files only use APIs present in 4.0.529.

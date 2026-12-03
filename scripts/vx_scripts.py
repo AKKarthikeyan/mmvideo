@@ -3345,7 +3345,7 @@ D01 = dict(id="d01paint", title="Why Is It So Hard to Beat Asian Paints?", voice
     added="Rs 9,902 crore capex on Birla Opus by 31 Mar 2026 (Grasim's own figure); 5,000 to 8,000 new shops a year planned (Jul 2022); 1.4 lakh (Jan 2022) and about 1.65 lakh (Jul 2024) shops reached; nearly 6,000 added in 2025-26, about 16 a day (our arithmetic); 5 in 100 may drop out (Jul 2023); 10 ways to give a discount; Birla Opus towns 6,679 (Mar 2025) and 12,100 (Aug 2026), 55,000+ dealers billed; Birla Opus sales +17% on Jan-Mar 2026; prices up 10%+ in Apr-Jun 2026 (Grasim); 1.75 lakh painting-service customers, 3,900 dealers; Rs 3,250 crore planned for the Dahej factory; VAE started 17 Sep 2026, 1,50,000 tonnes a year; Apr-Jun 2026 sales Rs 9,156.5 crore (Asian Paints standalone) vs Rs 1,661 crore (Birla Opus), more than 5 times (our arithmetic); growth in sales from a year before: Birla Opus +64%, Asian Paints decorative India +16.6% (about Rs 164 and Rs 117 for every Rs 100, our picture).",
     invalidate="Our reading, not fact: the counter is the moat; not quickly; trust explains Birla Opus's stocking gap; Birla Opus went round the moat rather than copying it; rivals can now move fast. All Birla Opus figures are its owner's own. No share number is shown (Birla Opus's own 10% claim is left out on purpose; w60 says only that it gives an estimate we have not checked). Asian Paints' size figure is its standalone company (paints and decor, includes some home decor), set against Birla Opus's paint revenue, so only 'more than 5 times' is said. Growth is compared in rupees for both (Birla Opus +64% revenue; Asian Paints decorative India +16.6% value), not in volume.",
     monitor="Recheck on recording day: Asian Paints Q2 FY27 results and call (29 Oct 2026) and Grasim Q2 FY27 (Birla Opus towns, dealers, growth); VAE ramp-up and the VAM part of the Dahej plant; any share number Asian Paints puts in writing; Asian Paints still calls itself India's leading paint company."),
-  next_video="How Does Visa Make Money If It Lends You Nothing?",
+  next_video="How to Analyse a Company Before Investing: The 7-Test Moat Check",
   chapters=["Why is Asian Paints so hard to beat?", "How does a paint shop work?", "How many shops sell Asian Paints?", "Why do dealers stay with Asian Paints?",
             "Can anyone beat Asian Paints?", "How is Asian Paints fighting back?", "Who is winning the paint war?", "What could weaken Asian Paints' moat?", "Sources"],
   beats=[
@@ -3533,9 +3533,9 @@ D01 = dict(id="d01paint", title="Why Is It So Hard to Beat Asian Paints?", voice
           dict(type="dealercounter", note="MADE-UP EXAMPLE", owner=dict(label="RAJU", at=0), machine=dict(at=0), painter=dict(at=0), moatAt=0,
                items=[dict(icon="tub", label="BY THE KILO", at="a tub sold by the kilo"), dict(icon="job", label="PAINTING JOB", at="a painting job"), dict(icon="pipe", label="OWN CHEMICAL", at="a pipe from a faraway factory")],
                stamps=[dict(text="LOOK AT THE COUNTER", at="At the counter")]))),
-  T(7,"k75","Next in this series: how does Visa make money if it lends you nothing? New here? Our first video explains what a moat is.",
-    "Next in this series: How Does Visa Make Money If It Lends You Nothing? New here? Our first video explains what a moat is.",
-    dict(type="cards", cards=[dict(top="NEXT", big="VISA", at="Next in this series"), dict(top="NEW HERE?", big="WHAT IS A MOAT?", at="Our first video")])),
+  T(7,"k75","Next in this series: a seven-test moat check you can run on any company. New here? Our first video explains what a moat is.",
+    "Next in this series: a seven-test moat check you can run on any company. New here? Our first video explains what a moat is.",
+    dict(type="cards", cards=[dict(top="NEXT", big="7-TEST MOAT CHECK", at="Next in this series"), dict(top="NEW HERE?", big="WHAT IS A MOAT?", at="Our first video")])),
   # ---- 8 · Sources
   T(8,"z80","Every source is listed on moatmarginresearch dot com. Raju is made up.",
     "Every source is listed on moatmarginresearch.com. Raju is made up.",

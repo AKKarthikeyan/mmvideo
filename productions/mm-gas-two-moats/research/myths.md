@@ -1,0 +1,30 @@
+# mm-gas-two-moats: popular takes and the script's own claims, checked
+
+Popular takes are listed only to be tested; none is evidence. M1-M9 come from the IGL folder, M10-M19 from Petronet, M20-M23 from policy (all 19 Nov 2026); M24 is added by the conversion (24 Nov 2026) from the script's blocked line s01b. Verdict words are the gate's; the original numbered lists are in the originals, not copied.
+
+| # | Take | Verdict | Claims | Why |
+|---|---|---|---|---|
+| M1 | IGL has a monopoly in Delhi. | Embellished | IGL-091, IGL-094, IGL-100, POL-070, POL-076 | The three-year marketing exclusivity ended 1 Jan 2012; third-party access is then mandatory. The 25-year infrastructure exclusivity has no disclosed end date (open_questions). IGL is the only retail supplier in practice; absence of a rival is not proven. |
+| M2 | IGL made a loss / profit before tax was -43 cr in Q2 FY27. | Embellished | IGL-008, IGL-015, IGL-017, IGL-019 | -43.20 is consolidated PBT before associates; standalone PBT +9.59; consolidated PBT +9.03; PAT positive. |
+| M3 | Net profit was positive, so the business held up. | Contradicted | IGL-011, IGL-022 | Positive PAT came from associates (52.23) and a tax credit (14.72); the operating group lost about 28.5 cr; EBITDA was negative. |
+| M4 | Record revenue means a record business. | Contradicted | IGL-031 | Revenue +26% because gas cost rose; volume +8%; unit gross margin about halved. |
+| M5 | IGL passed the gas cost on to customers. | Embellished | IGL-028, IGL-029, IGL-081 | Delhi CNG +Rs 9.89/kg (+12.8%) but net CNG revenue per scm +8% against gas cost +37%; PNG per scm +47%. |
+| M6 | IGL's loss is because the cheap domestic (APM) gas was cut. | Contradicted | IGL-068, IGL-069, IGL-116 | Not in Q2 FY27: domestic share stayed about 48-50%; management blames spot LNG after term-LNG force majeure. APM cuts of Oct 2024 to Apr 2025 explain the earlier margin slide. |
+| M7 | Electric vehicles will kill CNG in Delhi. | Unverifiable | IGL-110, IGL-111, IGL-112 | Management's own estimate is about 2 lakh kg/day lost by 2030 (about 4% of volume); no independent check. |
+| M8 | IGL's Delhi infrastructure exclusivity has expired and IGL applied for a 10-year extension (news summary). | Unverifiable | IGL-095, POL-078 | No PNGRB document either way; PNGRB's 4 Mar 2024 expiry list does not include Delhi. The claim is not used. |
+| M9 | IGL's whole retail network is its own. | Contradicted | IGL-102 | About a fifth of CNG stations are IGL-owned (184 of 954 in Mar 2025). |
+| M10 | Petronet is a toll road: it just charges per unit of gas. | Embellished | PLNG-064, PLNG-065 | Tolling is 52.5% of FY26 volume but 7.0% of revenue; 92.6% of revenue is RLNG bought and resold back-to-back to GAIL, IOC and BPCL. |
+| M11 | Petronet's revenue fell 35% because LNG got cheaper. | Contradicted | PLNG-029, PLNG-038, PLNG-129 | It is a volume event: Qatar's force majeure cut term deliveries to 6 of 28 cargoes (Petronet says); spot ran at $20-25. |
+| M12 | Petronet's profit rose because customers paid use-or-pay penalties. | Contradicted | PLNG-036, PLNG-111 | No new UoP income in Q2 FY27; Rs 252.80 cr of old dues were waived through the P&L. The big UoP reversal (Rs 495.79 cr) was Q4 FY26. |
+| M13 | Tax or other income lifted Petronet's profit. | Contradicted | PLNG-008, PLNG-012 | Tax rate 25.5% vs 25.6%; other income Rs 232 cr vs Rs 237 cr. |
+| M14 | Dahej utilisation collapsed from 92% to 73%: the moat is cracking. | Contradicted | PLNG-043, PLNG-044, PLNG-102 | The denominator moved (17.5 to 22.5 MMTPA); Dahej processed 216 TBTU vs 211. The real caveat: no committed customer for the new 5 MMTPA. |
+| M15 | Petronet has a monopoly of west-coast gas imports. | Contradicted | PLNG-095, PLNG-098, PLNG-103 | Our derived share of India's LNG imports is 67-74% (down about 7 points since FY24); 47.7% of nameplate regas capacity; management cites growing competition. |
+| M16 | Take-or-pay means guaranteed cash for Petronet. | Embellished | PLNG-034, PLNG-109, PLNG-113 | UoP income fell from Rs 849 cr (FY23) to Rs 49 cr (FY26); customers (the owners) settle by bringing cargoes; a Rs 283.72 cr GST demand sits on top. |
+| M17 | Petronet's EBITDA margin more than doubled, 10.1% to 23.1%. | Embellished | PLNG-015, PLNG-016, PLNG-019 | Right only when the impairment/UoP line is counted as a cost; the filing gives no EBITDA; Rs 658 cr of the gain is an un-itemised management figure. |
+| M18 | Kochi is the southern moat. | Contradicted | PLNG-116, PLNG-118 | 26.3% utilisation in FY26, its best ever; the missing pipeline link is GAIL's and its date keeps slipping. |
+| M19 | Petronet gains from LNG price spikes by trading. | Unverifiable | PLNG-031, PLNG-032 | Management says it gains from trading when spot is high and also says it takes no volume or price exposure; the filings do not reconcile the two. |
+| M20 | IGL pays the market price for its gas. | Embellished | POL-033, POL-036, POL-096 | Part of IGL's gas is ONGC/OIL nomination gas capped at $7.00 while the formula price was $12.00 (Nov 2026); imported LNG averaged about $13 in Jul-Sep 2026 (derived). |
+| M21 | The city-gas licence is a 25-year monopoly. | Embellished | POL-066, POL-070, POL-076 | Infrastructure exclusivity is 25 years; the part that stops rivals using the pipes (marketing exclusivity) was three years for IGL Delhi, ended 1 Jan 2012. |
+| M22 | Petronet's terminal is a toll with guaranteed volume. | Embellished | POL-101, POL-107, POL-111 | PNGRB shows Dahej at 91.9% in FY26 but 70.1% Apr-Oct 2026 on the larger base; newer terminals gain share; the regas tariff is criticised by PNGRB staff. |
+| M23 | The government fixes CNG prices. | Contradicted | POL-082 | The Supreme Court held PNGRB cannot fix CNG/PNG retail prices. |
+| M24 | Petronet made record money this summer (script s01b as drafted). | Embellished | PLNG-014, PLNG-135, PLNG-136 | True only as 'best-ever second quarter, Petronet says': Q4 FY26 profit (1,338.05 standalone) was higher than Q2 FY27 (1,235.40). |

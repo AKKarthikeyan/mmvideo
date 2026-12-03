@@ -1,0 +1,1031 @@
+{
+ "b1-sees": {
+  "id": "b1-sees",
+  "series": "BUFFETT'S LESSONS",
+  "src": "SOURCE: BERKSHIRE HATHAWAY 2007 SHAREHOLDER LETTER",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Buffett called this chocolate shop a dream business. It barely grew. Why?",
+    "cap": "A DREAM business that barely grew. Why?",
+    "sc": {
+     "t": "glyph",
+     "g": "candy",
+     "n": 1
+    },
+    "sec": 4.62
+   },
+   {
+    "key": "s02",
+    "say": "In nineteen seventy-two, he bought See's Candies.",
+    "cap": "1972: he bought See's Candies",
+    "sc": {
+     "t": "glyph",
+     "g": "shop"
+    },
+    "sec": 3.4
+   },
+   {
+    "key": "s03",
+    "say": "Sales grew about two percent a year.",
+    "cap": "Sales: ~2% a year",
+    "sc": {
+     "t": "line",
+     "pts": [
+      16.0,
+      17.09,
+      18.26,
+      19.51,
+      20.85,
+      22.27,
+      23.79,
+      25.42,
+      27.16,
+      29.02,
+      31.0
+     ],
+     "label": "POUNDS OF CHOCOLATE SOLD · 1972 → 2007",
+     "color": "slate"
+    },
+    "sec": 2.17
+   },
+   {
+    "key": "s04",
+    "say": "But it needed almost no new money to run.",
+    "cap": "But it needed almost no new money",
+    "sc": {
+     "t": "glyph",
+     "g": "candy",
+     "n": 0
+    },
+    "sec": 2.32
+   },
+   {
+    "key": "s05",
+    "say": "So the profit flowed out. One point three five billion dollars by two thousand seven.",
+    "cap": "Profit out: $1.35 billion by 2007",
+    "sc": {
+     "t": "num",
+     "to": 1.35,
+     "dec": 2,
+     "pre": "$",
+     "suf": " billion",
+     "label": "PRE-TAX PROFIT · 1972–2007",
+     "color": "gold"
+    },
+    "sec": 4.94
+   },
+   {
+    "key": "s06",
+    "say": "Buffett used it to buy other businesses.",
+    "cap": "It bought other businesses",
+    "sc": {
+     "t": "glyph",
+     "g": "pipe"
+    },
+    "sec": 2.53
+   },
+   {
+    "key": "s07",
+    "say": "That's a moat: earn a lot on very little, where rivals can't follow.",
+    "cap": "MOAT: earn a lot on very little",
+    "sc": {
+     "t": "castle",
+     "mode": "rise"
+    },
+    "sec": 4.31
+   },
+   {
+    "key": "s08",
+    "say": "So a shop that barely grew was his dream business.",
+    "cap": "Barely grew. Still his DREAM business.",
+    "sc": {
+     "t": "kin",
+     "words": "BARELY GREW.|STILL HIS|DREAM BUSINESS."
+    },
+    "sec": 3.87
+   }
+  ]
+ },
+ "b2-dexter": {
+  "id": "b2-dexter",
+  "series": "BUFFETT'S LESSONS",
+  "src": "SOURCE: BERKSHIRE HATHAWAY 2007 SHAREHOLDER LETTER",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Buffett paid four hundred and thirty-three million dollars for a shoe company. It really cost him three and a half billion.",
+    "cap": "Paid $433 million. Real cost: $3.5 billion",
+    "sc": {
+     "t": "glyph",
+     "g": "shoe"
+    },
+    "sec": 6.14
+   },
+   {
+    "key": "s02",
+    "say": "In nineteen ninety-three he bought Dexter Shoe, and paid in Berkshire shares.",
+    "cap": "1993: Dexter Shoe, paid in Berkshire shares",
+    "sc": {
+     "t": "glyph",
+     "g": "shares"
+    },
+    "sec": 4.47
+   },
+   {
+    "key": "s03",
+    "say": "He thought it had a lasting advantage.",
+    "cap": "He thought it had a lasting advantage",
+    "sc": {
+     "t": "castle",
+     "mode": "rise"
+    },
+    "sec": 2.32
+   },
+   {
+    "key": "s04",
+    "say": "In his own words, it vanished within a few years.",
+    "cap": "“vanished within a few years”",
+    "sc": {
+     "t": "castle",
+     "mode": "fade",
+     "quote": "“vanished within a few years”"
+    },
+    "sec": 3.16
+   },
+   {
+    "key": "s05",
+    "say": "And the shares he gave away kept growing in value.",
+    "cap": "The shares he gave away kept growing",
+    "sc": {
+     "t": "line",
+     "pts": [
+      1,
+      1.3,
+      1.8,
+      2.2,
+      3,
+      3.6,
+      4.4,
+      5.5,
+      6.4,
+      8
+     ],
+     "label": "WHAT THOSE SHARES BECAME",
+     "color": "gold"
+    },
+    "sec": 3.16
+   },
+   {
+    "key": "s06",
+    "say": "So the real cost wasn't four hundred million. It was three and a half billion.",
+    "cap": "Not $400 million. $3.5 billion.",
+    "sc": {
+     "t": "bars",
+     "items": [
+      {
+       "label": "WHAT IT LOOKED LIKE",
+       "v": 400,
+       "show": "$400M",
+       "c": "slate"
+      },
+      {
+       "label": "REAL COST",
+       "v": 3500,
+       "show": "$3.5B",
+       "c": "red"
+      }
+     ]
+    },
+    "sec": 4.94
+   },
+   {
+    "key": "s07",
+    "say": "So don't just ask, is there a moat? Ask, will it still be there in ten years?",
+    "cap": "Will the moat still be there in 10 years?",
+    "sc": {
+     "t": "kin",
+     "words": "NOT “IS THERE A MOAT?”|“WILL IT BE THERE|IN 10 YEARS?”"
+    },
+    "sec": 4.94
+   },
+   {
+    "key": "s08",
+    "say": "Which moat in India looks safest for the next ten years?",
+    "cap": "Which Indian moat is safest for 10 years?",
+    "sc": {
+     "t": "kin",
+     "words": "WHICH INDIAN MOAT|IS SAFEST FOR|10 YEARS?"
+    },
+    "sec": 4.26
+   }
+  ]
+ },
+ "b3-mrmarket": {
+  "id": "b3-mrmarket",
+  "series": "BUFFETT'S LESSONS",
+  "src": "SOURCE: BERKSHIRE HATHAWAY 1987 SHAREHOLDER LETTER",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Every day, a man shouts a price for your shop. Buffett says: ignore him.",
+    "cap": "Every day a man shouts a price for your shop",
+    "sc": {
+     "t": "glyph",
+     "g": "market",
+     "mood": 0
+    },
+    "sec": 4.62
+   },
+   {
+    "key": "s02",
+    "say": "Buffett's teacher, Ben Graham, called him Mr. Market.",
+    "cap": "Ben Graham called him MR. MARKET",
+    "sc": {
+     "t": "kin",
+     "words": "MR. MARKET|(BEN GRAHAM'S IDEA)"
+    },
+    "sec": 3.73
+   },
+   {
+    "key": "s03",
+    "say": "You own half a shop. Each day, he offers to buy your half, or sell you his.",
+    "cap": "Each day: buy your half, or sell you his",
+    "sc": {
+     "t": "glyph",
+     "g": "shop"
+    },
+    "sec": 5.46
+   },
+   {
+    "key": "s04",
+    "say": "Some days he's thrilled, and shouts a silly high price.",
+    "cap": "Thrilled → silly high price",
+    "sc": {
+     "t": "tag",
+     "frm": 100,
+     "to": 180,
+     "label": "TODAY'S PRICE",
+     "mood": 1,
+     "show": "SILLY HIGH"
+    },
+    "sec": 4.26
+   },
+   {
+    "key": "s05",
+    "say": "Other days he's scared, and shouts a silly low one.",
+    "cap": "Scared → silly low price",
+    "sc": {
+     "t": "tag",
+     "frm": 180,
+     "to": 55,
+     "label": "TODAY'S PRICE",
+     "mood": -1,
+     "show": "SILLY LOW"
+    },
+    "sec": 3.27
+   },
+   {
+    "key": "s06",
+    "say": "And he doesn't mind being ignored. He comes back tomorrow.",
+    "cap": "He doesn't mind being ignored",
+    "sc": {
+     "t": "glyph",
+     "g": "market",
+     "mood": 0
+    },
+    "sec": 3.73
+   },
+   {
+    "key": "s07",
+    "say": "The price shows his mood. The shop is what you own.",
+    "cap": "Price = his mood. The shop = what you own.",
+    "sc": {
+     "t": "split",
+     "left": {
+      "g": "market",
+      "label": "HIS MOOD"
+     },
+     "right": {
+      "g": "shop",
+      "label": "WHAT YOU OWN"
+     }
+    },
+    "sec": 3.45
+   },
+   {
+    "key": "s08",
+    "say": "So, what's Mr. Market shouting at you today?",
+    "cap": "What's Mr. Market shouting at you today?",
+    "sc": {
+     "t": "kin",
+     "words": "WHAT IS MR. MARKET|SHOUTING AT YOU|TODAY?"
+    },
+    "sec": 3.16
+   }
+  ]
+ },
+ "b4-mill": {
+  "id": "b4-mill",
+  "series": "BUFFETT'S LESSONS",
+  "src": "SOURCE: BERKSHIRE HATHAWAY 2014 SHAREHOLDER LETTER",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Berkshire Hathaway started as a business Buffett called terrible.",
+    "cap": "Berkshire began as a “terrible business”",
+    "sc": {
+     "t": "glyph",
+     "g": "mill"
+    },
+    "sec": 3.16
+   },
+   {
+    "key": "s02",
+    "say": "In nineteen sixty-five, Buffett took control of Berkshire Hathaway, a textile mill.",
+    "cap": "1965: control of a textile mill",
+    "sc": {
+     "t": "glyph",
+     "g": "mill"
+    },
+    "sec": 5.28
+   },
+   {
+    "key": "s03",
+    "say": "A business he admitted he knew very little about.",
+    "cap": "“a terrible business about which I knew very little”",
+    "sc": {
+     "t": "quote",
+     "q": "“I had invested in a terrible business about which I knew very little.”",
+     "src": "Warren Buffett, 2014 letter"
+    },
+    "sec": 2.64
+   },
+   {
+    "key": "s04",
+    "say": "He kept it running for years, and closed it in nineteen eighty-five.",
+    "cap": "1985: the mill closed",
+    "sc": {
+     "t": "glyph",
+     "g": "mill",
+     "off": true
+    },
+    "sec": 3.97
+   },
+   {
+    "key": "s05",
+    "say": "But early in nineteen sixty-seven, he had Berkshire pay eight point six million dollars for a small insurer.",
+    "cap": "1967: $8.6 million for a small insurer",
+    "sc": {
+     "t": "num",
+     "to": 8.6,
+     "dec": 1,
+     "pre": "$",
+     "suf": " million",
+     "label": "NATIONAL INDEMNITY · 1967",
+     "color": "gold"
+    },
+    "sec": 6.27
+   },
+   {
+    "key": "s06",
+    "say": "National Indemnity. That's where Berkshire's insurance engine began.",
+    "cap": "Where Berkshire's insurance engine began",
+    "sc": {
+     "t": "glyph",
+     "g": "engine"
+    },
+    "sec": 4.34
+   },
+   {
+    "key": "s07",
+    "say": "The mill died. The idea it paid for lived on.",
+    "cap": "The mill died. The idea lived on.",
+    "sc": {
+     "t": "split",
+     "left": {
+      "g": "mill",
+      "label": "1985: CLOSED"
+     },
+     "right": {
+      "g": "engine",
+      "label": "THE ENGINE"
+     }
+    },
+    "sec": 3.87
+   },
+   {
+    "key": "s08",
+    "say": "What's the biggest mistake that taught you something?",
+    "cap": "Your biggest mistake that taught you something?",
+    "sc": {
+     "t": "kin",
+     "words": "YOUR BIGGEST MISTAKE|THAT TAUGHT YOU|SOMETHING?"
+    },
+    "sec": 2.46
+   }
+  ]
+ },
+ "b5-slowed": {
+  "id": "b5-slowed",
+  "series": "BUFFETT'S LESSONS",
+  "src": "SOURCE: BERKSHIRE HATHAWAY 2025 LETTER · OUR ARITHMETIC",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "For twenty years, Buffett barely beat the market.",
+    "cap": "For 20 years, Buffett barely beat the market",
+    "sc": {
+     "t": "bars",
+     "items": [
+      {
+       "label": "BERKSHIRE",
+       "v": 11.3,
+       "show": "?",
+       "c": "gold"
+      },
+      {
+       "label": "US MARKET",
+       "v": 11.0,
+       "show": "?",
+       "c": "slate"
+      }
+     ]
+    },
+    "sec": 3.97
+   },
+   {
+    "key": "s02",
+    "say": "From two thousand six to twenty twenty-five, Berkshire's share price grew about eleven point three percent a year.",
+    "cap": "2006–2025: Berkshire 11.3% a year",
+    "sc": {
+     "t": "num",
+     "to": 11.3,
+     "dec": 1,
+     "suf": "%",
+     "label": "BERKSHIRE · A YEAR · 2006–2025",
+     "color": "gold"
+    },
+    "sec": 6.27
+   },
+   {
+    "key": "s03",
+    "say": "The American market, with dividends, grew about eleven percent.",
+    "cap": "US market, dividends in: 11.0% a year",
+    "sc": {
+     "t": "num",
+     "to": 11.0,
+     "dec": 1,
+     "suf": "%",
+     "label": "S&P 500 · A YEAR · 2006–2025",
+     "color": "slate"
+    },
+    "sec": 4.18
+   },
+   {
+    "key": "s04",
+    "say": "Twenty years. Almost level.",
+    "cap": "20 years. Almost level.",
+    "sc": {
+     "t": "bars",
+     "items": [
+      {
+       "label": "BERKSHIRE",
+       "v": 11.3,
+       "show": "11.3%",
+       "c": "gold"
+      },
+      {
+       "label": "US MARKET",
+       "v": 11.0,
+       "show": "11.0%",
+       "c": "slate"
+      }
+     ],
+     "ruler": true
+    },
+    "sec": 2.85
+   },
+   {
+    "key": "s05",
+    "say": "Our view: size. It's hard to find moats big enough for that much money.",
+    "cap": "Our view: size slowed him down",
+    "sc": {
+     "t": "glyph",
+     "g": "giant"
+    },
+    "sec": 5.49
+   },
+   {
+    "key": "s06",
+    "say": "His ideas still work. His numbers probably can't be copied.",
+    "cap": "The ideas work. The numbers can't be copied.",
+    "sc": {
+     "t": "split",
+     "left": {
+      "g": "bulb",
+      "label": "IDEAS: STILL WORK"
+     },
+     "right": {
+      "g": "chart",
+      "label": "NUMBERS: HARD TO COPY"
+     }
+    },
+    "sec": 3.97
+   },
+   {
+    "key": "s07",
+    "say": "Is size the enemy of great investing?",
+    "cap": "Is size the enemy of great investing?",
+    "sc": {
+     "t": "kin",
+     "words": "IS SIZE|THE ENEMY OF|GREAT INVESTING?"
+    },
+    "sec": 2.53
+   }
+  ]
+ },
+ "m3-pricing": {
+  "id": "m3-pricing",
+  "series": "MOAT IN 30 SECONDS",
+  "src": "SOURCE: VOLTAS Q1 FY27 CALL (20 AUG 2026) · RUPA CALL (18 AUG 2026)",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Two companies raised prices. One kept the money. One gave it back.",
+    "cap": "Two price rises. One kept. One given back.",
+    "sc": {
+     "t": "split",
+     "left": {
+      "g": "ac",
+      "label": "VOLTAS"
+     },
+     "right": {
+      "g": "vest",
+      "label": "RUPA"
+     }
+    },
+    "sec": 3.66
+   },
+   {
+    "key": "s02",
+    "say": "Voltas, the A C maker: its costs rose ten to twelve percent.",
+    "cap": "Voltas: costs up 10–12%",
+    "sc": {
+     "t": "tag",
+     "frm": 100,
+     "to": 111,
+     "label": "VOLTAS COSTS",
+     "color": "red",
+     "show": "+10–12%"
+    },
+    "sec": 4.54
+   },
+   {
+    "key": "s03",
+    "say": "It passed that on very close to fully, and its volumes still grew.",
+    "cap": "Passed on “very close to” fully. Volumes grew.",
+    "sc": {
+     "t": "tag",
+     "frm": 100,
+     "to": 111,
+     "label": "VOLTAS PRICES",
+     "color": "gold",
+     "show": "≈ PASSED ON"
+    },
+    "sec": 4.26
+   },
+   {
+    "key": "s04",
+    "say": "Rupa, the innerwear maker, raised prices four to five percent.",
+    "cap": "Rupa: prices up 4–5%",
+    "sc": {
+     "t": "tag",
+     "frm": 100,
+     "to": 104.5,
+     "label": "RUPA PRICES",
+     "color": "gold",
+     "show": "+4–5%"
+    },
+    "sec": 4.47
+   },
+   {
+    "key": "s05",
+    "say": "Then it gradually gave that back to the trade, because of intensive competition.",
+    "cap": "Given back “because of intensive competition”",
+    "sc": {
+     "t": "tag",
+     "frm": 104.5,
+     "to": 100,
+     "label": "RUPA PRICES",
+     "color": "red",
+     "show": "GIVEN BACK"
+    },
+    "sec": 4.75
+   },
+   {
+    "key": "s06",
+    "say": "Pricing power is the moat you can see on a bill.",
+    "cap": "Pricing power = the moat on the bill",
+    "sc": {
+     "t": "stamp",
+     "text": "MOAT SIGNAL",
+     "tone": "good",
+     "sub": "Voltas · pricing power",
+     "text2": "WATCH",
+     "sub2": "Rupa · competition"
+    },
+    "sec": 2.32
+   },
+   {
+    "key": "s07",
+    "say": "Which brand can raise its price without losing you?",
+    "cap": "Which brand can raise prices without losing you?",
+    "sc": {
+     "t": "kin",
+     "words": "WHICH BRAND|CAN RAISE ITS PRICE|WITHOUT LOSING YOU?"
+    },
+    "sec": 3.06
+   }
+  ]
+ },
+ "m4-whirlpool": {
+  "id": "m4-whirlpool",
+  "series": "MOAT IN 30 SECONDS",
+  "src": "SOURCE: WHIRLPOOL OF INDIA NSE FILING 16 OCT 2025",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "This Indian company pays rent to use its own name.",
+    "cap": "It pays rent to use its own name",
+    "sc": {
+     "t": "glyph",
+     "g": "nameplate"
+    },
+    "sec": 2.92
+   },
+   {
+    "key": "s02",
+    "say": "Whirlpool of India sells fridges and washing machines under a famous name.",
+    "cap": "Whirlpool of India: fridges, washing machines",
+    "sc": {
+     "t": "glyph",
+     "g": "fridge"
+    },
+    "sec": 3.87
+   },
+   {
+    "key": "s03",
+    "say": "But the name belongs to its American parent.",
+    "cap": "The name belongs to the US parent",
+    "sc": {
+     "t": "glyph",
+     "g": "parent"
+    },
+    "sec": 2.85
+   },
+   {
+    "key": "s04",
+    "say": "So it pays a royalty: one percent of big-appliance sales, rising to one and a half.",
+    "cap": "Royalty: 1% of big-appliance sales → 1.5%",
+    "sc": {
+     "t": "num",
+     "frm": 1.0,
+     "to": 1.5,
+     "dec": 1,
+     "suf": "%",
+     "label": "ROYALTY ON BIG-APPLIANCE SALES",
+     "color": "red"
+    },
+    "sec": 5.46
+   },
+   {
+    "key": "s05",
+    "say": "The brand pulls buyers in. Part of the reward flows out.",
+    "cap": "Brand pulls buyers in. Part of the reward flows out.",
+    "sc": {
+     "t": "glyph",
+     "g": "pipe",
+     "out": true
+    },
+    "sec": 3.45
+   },
+   {
+    "key": "s06",
+    "say": "Our view: it's a leased moat. And the landlord sets the rent.",
+    "cap": "Our view: a LEASED moat",
+    "sc": {
+     "t": "stamp",
+     "text": "WATCH",
+     "tone": "watch",
+     "sub": "Our view: a leased moat"
+    },
+    "sec": 4.41
+   },
+   {
+    "key": "s07",
+    "say": "Would you rather own a small moat, or rent a big one?",
+    "cap": "Own a small moat, or rent a big one?",
+    "sc": {
+     "t": "kin",
+     "words": "OWN A SMALL MOAT|OR RENT|A BIG ONE?"
+    },
+    "sec": 3.16
+   }
+  ]
+ },
+ "m5-fevicol": {
+  "id": "m5-fevicol",
+  "series": "MOAT IN 30 SECONDS",
+  "src": "SOURCE: CRISIL 2 SEP 2025 · PIDILITE FY26 CONSOLIDATED · OUR ARITHMETIC",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Nobody in India asks for glue. They ask for Fevicol.",
+    "cap": "Nobody asks for glue. They ask for Fevicol.",
+    "sc": {
+     "t": "glyph",
+     "g": "tub"
+    },
+    "sec": 3.87
+   },
+   {
+    "key": "s02",
+    "say": "The rating agency CRISIL says Fevicol is synonymous with the product.",
+    "cap": "CRISIL: “synonymous with the product”",
+    "sc": {
+     "t": "quote",
+     "q": "“Fevicol … is synonymous with the product.”",
+     "src": "CRISIL rating rationale, 2 Sep 2025"
+    },
+    "sec": 4.54
+   },
+   {
+    "key": "s03",
+    "say": "And that name earns a lot, from very little.",
+    "cap": "That name earns a lot from very little",
+    "sc": {
+     "t": "glyph",
+     "g": "candy",
+     "n": 0,
+     "coins": true,
+     "tub": true
+    },
+    "sec": 3.27
+   },
+   {
+    "key": "s04",
+    "say": "Last year, Pidilite made about thirty rupees of operating profit for every hundred rupees of capital.",
+    "cap": "~₹30 profit per ₹100 of capital (FY26)",
+    "sc": {
+     "t": "num",
+     "to": 30,
+     "pre": "₹",
+     "label": "PER ₹100 OF CAPITAL · FY26 · OUR ARITHMETIC",
+     "color": "gold"
+    },
+    "sec": 5.75
+   },
+   {
+    "key": "s05",
+    "say": "That's Buffett's moat: high returns, protected by a name.",
+    "cap": "High returns, protected by a name",
+    "sc": {
+     "t": "castle",
+     "mode": "rise"
+    },
+    "sec": 4.18
+   },
+   {
+    "key": "s06",
+    "say": "What brand name do you use for the product itself?",
+    "cap": "What brand do you use for the product itself?",
+    "sc": {
+     "t": "stamp",
+     "text": "MOAT SIGNAL",
+     "tone": "good",
+     "sub": "Brand · on the filings"
+    },
+    "sec": 2.92
+   },
+   {
+    "key": "s07",
+    "say": "Tell me below.",
+    "cap": "Tell me below ↓",
+    "sc": {
+     "t": "kin",
+     "words": "WHAT BRAND NAME|DO YOU USE FOR|THE PRODUCT?"
+    },
+    "sec": 0.97
+   }
+  ]
+ },
+ "m2-iex": {
+  "id": "m2-iex",
+  "series": "MOAT IN 30 SECONDS",
+  "src": "SOURCE: IEX ANALYST MEET 24 JUL 2026 · FY26 CALL",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "Rivals have the same licence. Yet India's power exchange still holds most of its market.",
+    "cap": "Same licence. One exchange still holds most of the market.",
+    "sc": {
+     "t": "glyph",
+     "g": "network",
+     "n": 3
+    },
+    "sec": 5.96
+   },
+   {
+    "key": "s02",
+    "say": "Indian Energy Exchange is where electricity is bought and sold.",
+    "cap": "IEX: where electricity is bought and sold",
+    "sc": {
+     "t": "glyph",
+     "g": "tower"
+    },
+    "sec": 3.45
+   },
+   {
+    "key": "s03",
+    "say": "Its management says it has always held eighty to eighty-five percent of its market.",
+    "cap": "Management: “always held 80–85%”",
+    "sc": {
+     "t": "quote",
+     "q": "“IEX has always held 80–85%”",
+     "src": "IEX management, analyst meet, 24 Jul 2026"
+    },
+    "sec": 4.94
+   },
+   {
+    "key": "s04",
+    "say": "Rival exchanges hold the same licence.",
+    "cap": "Rivals hold the same licence",
+    "sc": {
+     "t": "glyph",
+     "g": "network",
+     "n": 3,
+     "lit": 0
+    },
+    "sec": 2.92
+   },
+   {
+    "key": "s05",
+    "say": "Sellers go where the buyers are. Buyers go where the sellers are.",
+    "cap": "Sellers follow buyers. Buyers follow sellers.",
+    "sc": {
+     "t": "glyph",
+     "g": "network",
+     "n": 3,
+     "lit": 1
+    },
+    "sec": 3.73
+   },
+   {
+    "key": "s06",
+    "say": "More than nine thousand participants, in one place.",
+    "cap": "9,000+ participants in one place",
+    "sc": {
+     "t": "num",
+     "to": 9000,
+     "suf": "+",
+     "label": "PARTICIPANTS · JUL 2026",
+     "color": "gold"
+    },
+    "sec": 3.66
+   },
+   {
+    "key": "s07",
+    "say": "That's a network moat. But the regulator can change the rules.",
+    "cap": "NETWORK MOAT. Watch the regulator.",
+    "sc": {
+     "t": "stamp",
+     "text": "MOAT SIGNAL",
+     "tone": "good",
+     "sub": "Network · watch the regulator"
+    },
+    "sec": 3.16
+   },
+   {
+    "key": "s08",
+    "say": "Can a network moat ever be broken?",
+    "cap": "Can a network moat ever be broken?",
+    "sc": {
+     "t": "kin",
+     "words": "CAN A NETWORK MOAT|EVER BE|BROKEN?"
+    },
+    "sec": 2.32
+   }
+  ]
+ },
+ "m6-tcs": {
+  "id": "m6-tcs",
+  "series": "MOAT IN 30 SECONDS",
+  "src": "SOURCE: TCS FY26 + QUARTERLY RESULTS FILINGS",
+  "beats": [
+   {
+    "key": "s01",
+    "say": "T C S revenue fell last year. Clients kept signing anyway.",
+    "cap": "TCS revenue fell last year. Clients kept signing.",
+    "sc": {
+     "t": "glyph",
+     "g": "contract"
+    },
+    "sec": 4.47
+   },
+   {
+    "key": "s02",
+    "say": "In the year to March twenty twenty-six, its revenue fell two point four percent, in constant currency.",
+    "cap": "FY26 revenue: −2.4% (constant currency)",
+    "sc": {
+     "t": "num",
+     "frm": 0,
+     "to": -2.4,
+     "dec": 1,
+     "suf": "%",
+     "label": "FY26 REVENUE · CONSTANT CURRENCY",
+     "color": "red"
+    },
+    "sec": 6.48
+   },
+   {
+    "key": "s03",
+    "say": "Yet clients signed about nine to twelve billion dollars of new deals, every quarter.",
+    "cap": "$9–12 billion of new deals every quarter",
+    "sc": {
+     "t": "bars",
+     "items": [
+      {
+       "label": "Q1 FY26",
+       "v": 9.4,
+       "show": "$9.4B",
+       "c": "gold"
+      },
+      {
+       "label": "Q2 FY26",
+       "v": 10,
+       "show": "$10B",
+       "c": "gold"
+      },
+      {
+       "label": "Q3 FY26",
+       "v": 9.3,
+       "show": "$9.3B",
+       "c": "gold"
+      },
+      {
+       "label": "Q4 FY26",
+       "v": 12,
+       "show": "$12B",
+       "c": "gold"
+      }
+     ],
+     "unit": "NEW DEALS SIGNED (TCV)"
+    },
+    "sec": 5.75
+   },
+   {
+    "key": "s04",
+    "say": "Ripping out the systems that run a bank is costly, and risky.",
+    "cap": "Switching the systems that run a bank: costly, risky",
+    "sc": {
+     "t": "glyph",
+     "g": "wires"
+    },
+    "sec": 4.05
+   },
+   {
+    "key": "s05",
+    "say": "That's a switching-cost moat.",
+    "cap": "SWITCHING-COST MOAT",
+    "sc": {
+     "t": "castle",
+     "mode": "rise"
+    },
+    "sec": 1.75
+   },
+   {
+    "key": "s06",
+    "say": "But it protects today's contract, not the next one. Our view: a moat with a maturity date.",
+    "cap": "Our view: a moat with a MATURITY DATE",
+    "sc": {
+     "t": "glyph",
+     "g": "contract"
+    },
+    "sec": 5.96
+   },
+   {
+    "key": "s07",
+    "say": "Can A I make switching easy?",
+    "cap": "Can AI make switching easy?",
+    "sc": {
+     "t": "stamp",
+     "text": "WATCH",
+     "tone": "watch",
+     "sub": "Switching costs · maturity date"
+    },
+    "sec": 2.04
+   }
+  ]
+ }
+}

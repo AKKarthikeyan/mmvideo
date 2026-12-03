@@ -1,0 +1,816 @@
+{
+ "id": "mm-alkem-forensic",
+ "product": "MOAT & MARGIN",
+ "title": "Alkem's ₹15.8 Crore Audit: Small Money, Big Question",
+ "status": "DRAFT 1, 1 Dec 2026, director. Narration NOT locked until AK approves the animatic. Not voiced.",
+ "version": "long film, 46 beats, 873 spoken words",
+ "format": "F10 The Paradox (tiny money, real question), with a midpoint turn on the direction of the money",
+ "research": "productions/mm-alkem-forensic/research/ (chain format)",
+ "claim_ids_note": "Source tags mapped to ALK- claim IDs via CLAIM_MAP in script_src.py; OQ: tags point at open_questions.md (NOT STATED items).",
+ "disclaimer": "Information, not investment advice · AI voice disclosed",
+ "beats": [
+  {
+   "key": "s01a",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "Every big company has one person whose job is to keep its computer systems safe.",
+   "src": [],
+   "label": "illustration",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "PHOTO (CC0): a server room at night, one desk lamp. Torn-paper label: CHIEF INFORMATION SECURITY OFFICER. 'Illustration' tag.",
+   "note": "PLANT: paid off at s06e.",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s01b",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "At Alkem Laboratories, which calls itself the sixth largest company in India's medicine market, that job had a title: Chief Information Security Officer.",
+   "src": [
+    "PR:rank"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Alkem logo stamp. Screen: 6TH LARGEST IN INDIA'S PHARMA MARKET (ALKEM SAYS).",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-042"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s01c",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "On the thirtieth of November, Alkem told the stock exchanges what a forensic audit had found about its former one.",
+   "src": [
+    "FA:date"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "DOC: the 30 Nov filing's subject line, highlight on 'Forensic Audit Report'. Top band: ALKEM · REG 30 · 30 NOV 2026.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-001"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s01d",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "Alkem says the audit found he had influence over certain IT buying, and helped certain vendors win business. And certain vendors paid money into accounts linked to him.",
+   "src": [
+    "FA:influence",
+    "FA:payments"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MOTION: a cream line-art tender table; one hand slides a folder to a favoured seat. Coins drop into a small account box tagged 'LINKED TO HIM'.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-007",
+    "ALK-009"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s01e",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "About fifteen point eight crore rupees, identified so far.",
+   "src": [
+    "FA:15.81"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.8,
+   "see": "Big counter in the centre: ₹15.81 CR (yellow). Coin ding.",
+   "note": "",
+   "spoken_number": "15.81 crore",
+   "claims": [
+    "ALK-010"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s01f",
+   "scene": "01 Hook: the guard (0:00-0:35)",
+   "say": "For a company Alkem's size, that is small change. So why does it matter? And is that even the number that counts?",
+   "src": [],
+   "label": "question",
+   "link": "BUT",
+   "pause": 1.0,
+   "see": "The counter shrinks to a dot next to a huge outline of Alkem's quarterly revenue. Two question marks stamp in.",
+   "note": "Spine question + second loop (closed at s04c).",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s02a",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "It started in October. On the twenty first, Alkem's audit committee approved a forensic audit, over what it called an alleged misappropriation of funds by a former employee.",
+   "src": [
+    "FI:alleged"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "DOC: 21 Oct filing, highlight 'alleged misappropriation of funds by a former employee'. Calendar card 21 OCT.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-020",
+    "ALK-005"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02b",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "Alkem says the auditor, Grant Thornton Bharat, was to look at the buying he had done.",
+   "src": [
+    "FI:auditor",
+    "FI:scope"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Name card GRANT THORNTON BHARAT LLP (text only, no logo). Line art: a stack of purchase orders.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-022",
+    "ALK-023"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02c",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "Forty days later, the report was in.",
+   "src": [
+    "FI:date",
+    "FA:date",
+    "DER:days"
+   ],
+   "label": "our arithmetic",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Calendar flips 21 OCT → 30 NOV; small label OUR ARITHMETIC: 40 DAYS.",
+   "note": "",
+   "spoken_number": "40 days",
+   "claims": [
+    "ALK-020",
+    "ALK-001",
+    "ALK-041"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02d",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "It found what the filing calls a fraudulent scheme.",
+   "src": [
+    "FA:scheme"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.8,
+   "see": "DOC close: Annexure A, highlight wipes on 'fraudulent scheme'. Silence 0.8 s.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-006"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02e",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "The former security chief, it says, had influence over certain IT and cybersecurity buying and vendor selection.",
+   "src": [
+    "FA:influence"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Line art: the tender table again; three vendor chairs, one lit.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-007"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02f",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "The methods it names: steering vendors, and sharing or replicating rival vendors' proposals.",
+   "src": [
+    "FA:methods"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "DOC: the exact words 'vendor steering and sharing or replication of competing vendor proposals', highlighted on the spoken words.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-008"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s02g",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "Sharing proposals means one bidder can see what the others offered before it names its own price. That is our reading of how it works.",
+   "src": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MOTION: two sealed envelopes; one is opened and its page slides across to the lit chair. Label OUR READING.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s02h",
+   "scene": "02 What the audit found (0:35-1:35)",
+   "say": "And the filing says he has admitted his involvement in writing.",
+   "src": [
+    "FA:admitted"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.8,
+   "see": "DOC: highlight 'admitted in writing his involvement'. A signature line draws itself.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-015"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03a",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "Now the money. Certain vendors paid about fifteen point eight crore rupees into accounts linked to him and to people related to him. That's the amount identified so far.",
+   "src": [
+    "FA:payments",
+    "FA:15.81"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Coin stack builds to ₹15.81 CR beside a box labelled ACCOUNTS LINKED TO HIM AND RELATED PERSONS.",
+   "note": "",
+   "spoken_number": "15.81 crore",
+   "claims": [
+    "ALK-009",
+    "ALK-010"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03b",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "Some paid directly. Some paid through other entities in between.",
+   "src": [
+    "FA:intermediary"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Two arrows into the box: one straight, one through a grey middle box (INTERMEDIARY ENTITIES).",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-009"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03c",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "Possible further payments of another seven crore or so are still being checked.",
+   "src": [
+    "FA:7"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.8,
+   "see": "A dashed second stack: ~₹7 CR · UNDER CORROBORATION.",
+   "note": "",
+   "spoken_number": "7 crore",
+   "claims": [
+    "ALK-012"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03d",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "And he has paid five crore back to Alkem.",
+   "src": [
+    "FA:refund"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "A red stack of ₹5 CR slides from his box back to an Alkem box. REFUNDED TO ALKEM.",
+   "note": "",
+   "spoken_number": "5 crore",
+   "claims": [
+    "ALK-014"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03e",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "Now set that against Alkem. In just the July to September quarter, its revenue was about four thousand five hundred and fifty crore rupees.",
+   "src": [
+    "R33:revenue"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Scale reveal: camera pulls back from the ₹15.81 CR stack to a wall-sized block: Q2 FY27 REVENUE ₹4,552 CR (CONSOLIDATED).",
+   "note": "",
+   "spoken_number": "4,552 crore",
+   "claims": [
+    "ALK-025"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03f",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "Fifteen point eight crore is about a third of one percent of that one quarter. That's our arithmetic. The filing doesn't say over what period the payments were made.",
+   "src": [
+    "R33:revenue",
+    "FA:15.81",
+    "DER:pct_rev"
+   ],
+   "label": "our arithmetic",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "A thin sliver on the block lights yellow: 0.35% · OUR ARITHMETIC.",
+   "note": "",
+   "spoken_number": "0.35%",
+   "claims": [
+    "ALK-025",
+    "ALK-010",
+    "ALK-032"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03g",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "And Alkem says it had about four thousand nine hundred crore rupees of net cash at the end of September.",
+   "src": [
+    "PR:netcash"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 1.0,
+   "see": "A second block, NET CASH ₹4,905 CR (30 SEP 2026, ALKEM SAYS). Hold.",
+   "note": "",
+   "spoken_number": "4,905 crore",
+   "claims": [
+    "ALK-028"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s03h",
+   "scene": "03 The money (1:35-2:25)",
+   "say": "In money terms, this barely registers. That is our reading.",
+   "src": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 1.0,
+   "see": "Hold on the two blocks; the ₹15.81 CR sliver is almost invisible.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s04a",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "But read the filing again, slowly. Look at who paid whom.",
+   "src": [],
+   "label": "question",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "DOC: the payments sentence, camera tracks along it word by word.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s04b",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "The filing says vendors paid him the fifteen point eight crore. It does not say Alkem did.",
+   "src": [
+    "FA:direction"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.8,
+   "see": "The arrow on the line art flips its label: FROM VENDORS → TO HIM. Alkem's box is not on the arrow.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-009",
+    "ALK-010"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s04c",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "So the fifteen point eight crore is not stated to be what Alkem lost. The filing does not say what Alkem lost.",
+   "src": [
+    "OQ:loss"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 1.0,
+   "see": "Alkem's box: a blank price tag, '?'. Screen: ALKEM'S OWN LOSS: NOT STATED.",
+   "note": "Closes the second loop from s01f.",
+   "spoken_number": null,
+   "claims": [
+    "ALK-076"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s04d",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "Where would a vendor find the money to pay him? The filing doesn't say. One possibility: the price it charged Alkem. That is our reading, not the filing's.",
+   "src": [
+    "OQ:loss"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "An invoice to Alkem; its total line swells slightly, then a 'OUR READING' stamp. No number on the invoice.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-076"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s04e",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "If prices were padded, Alkem's real cost could be more than fifteen crore, or less. From outside, nobody can tell.",
+   "src": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Two ghost stacks either side of ₹15.81 CR, one taller, one shorter, both with '?'.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s04f",
+   "scene": "04 The turn: who paid whom (2:25-3:15)",
+   "say": "Alkem's summary of the audit itself warns that the amounts should not necessarily be regarded as representing the entire quantum associated with the former employee's conduct.",
+   "src": [
+    "FA:quantum"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "DOC: the warning sentence, highlighted in full.",
+   "note": "Hedge kept word for word (S10).",
+   "spoken_number": null,
+   "claims": [
+    "ALK-013"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s05a",
+   "scene": "05 What the results said (3:15-3:40)",
+   "say": "And here is something else. Alkem reported its quarterly results on the twelfth of November, while the audit was running.",
+   "src": [
+    "R33:date",
+    "FI:date"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Calendar: 21 OCT (audit starts) · 12 NOV (results) · 30 NOV (report).",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-030",
+    "ALK-020"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s05b",
+   "scene": "05 What the results said (3:15-3:40)",
+   "say": "The results filing, the press release, the investor presentation and the transcript of the call with analysts don't mention it. The auditors' review report was unmodified.",
+   "src": [
+    "R33:unmodified",
+    "CT:silent",
+    "PR:silent"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Three document thumbnails, each with an empty search box: 'forensic' · 0 RESULTS.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-030",
+    "ALK-060",
+    "ALK-060"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s05c",
+   "scene": "05 What the results said (3:15-3:40)",
+   "say": "So the thirtieth of November filing is the first time any company document we read describes the scheme.",
+   "src": [],
+   "label": "our reading",
+   "link": "BUT",
+   "pause": 0.8,
+   "see": "The 30 NOV page lifts out of the pile.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s06a",
+   "scene": "06 The moat (3:40-4:30)",
+   "say": "So why should anyone who follows a medicine maker care about an IT buying scheme?",
+   "src": [],
+   "label": "question",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Line art: a pill bottle on one side, a server rack on the other; a thin line between them.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s06b",
+   "scene": "06 The moat (3:40-4:30)",
+   "say": "Because of what protects Alkem's business: its brands, and its reach across India's doctors and chemists.",
+   "src": [
+    "PR:rank"
+   ],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Map of India; dots spread. Screen: ALKEM'S MOAT: BRAND + REACH (OUR READING).",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-042"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s06c",
+   "scene": "06 The moat (3:40-4:30)",
+   "say": "That kind of moat runs on trust. And trust rests on dull, everyday rules: fair tenders, conflict-of-interest checks, people who check each other.",
+   "src": [],
+   "label": "our reading",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Three small icons click in: TENDER · CONFLICT CHECK · SECOND SIGNATURE.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s06d",
+   "scene": "06 The moat (3:40-4:30)",
+   "say": "Alkem now says it is strengthening controls over IT and cybersecurity buying, vendor selection, competitive bidding and conflict-of-interest checks.",
+   "src": [
+    "FA:controls"
+   ],
+   "label": "fact",
+   "link": "BUT",
+   "pause": 0.4,
+   "see": "DOC: the controls sentence; each spoken item ticks one icon.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-016"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s06e",
+   "scene": "06 The moat (3:40-4:30)",
+   "say": "And in this case, Alkem says the audit found that its Chief Information Security Officer, the person with security in his job title, was steering vendors.",
+   "src": [
+    "FA:influence"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 2.0,
+   "see": "SIGNATURE SHOT: the server-room photo from s01a returns; the CISO label slides down onto the tender table from s01d. Music out. 2 s silence.",
+   "note": "PEAK (T9, ~70%). Payoff of the s01a plant.",
+   "spoken_number": null,
+   "claims": [
+    "ALK-007"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s07a",
+   "scene": "07 The other reading (4:30-4:55)",
+   "say": "Now the other reading, and it's a fair one.",
+   "src": [],
+   "label": "counter",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "The scales line art tips the other way.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s07b",
+   "scene": "07 The other reading (4:30-4:55)",
+   "say": "The money is small. The scheme, as described, was in IT and cybersecurity buying. He admitted it in writing, and has paid some back.",
+   "src": [
+    "FA:scope",
+    "FA:admitted",
+    "FA:refund"
+   ],
+   "label": "counter",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Three ticks on a clipboard.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-005",
+    "ALK-007",
+    "ALK-015",
+    "ALK-014"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s07c",
+   "scene": "07 The other reading (4:30-4:55)",
+   "say": "And Alkem ordered an outside audit, and disclosed a summary of what it found, forty days later. On that reading, the checks did work, in the end.",
+   "src": [
+    "FI:date",
+    "FA:date"
+   ],
+   "label": "counter",
+   "link": "BUT",
+   "pause": 0.8,
+   "see": "Calendar 21 OCT → 30 NOV again, this time drawn in calm blue.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-020",
+    "ALK-001"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s08a",
+   "scene": "08 Verdict (4:55-5:40)",
+   "say": "So, the moat. On the filed numbers, Alkem's brands and reach are not damaged.",
+   "src": [],
+   "label": "verdict",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MOAT VERDICT card: NOT DAMAGED ON THE FILED NUMBERS.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s08b",
+   "scene": "08 Verdict (4:55-5:40)",
+   "say": "But the rules underneath them were steered from the inside, and the filing does not say for how long, or how far it went.",
+   "src": [
+    "OQ:period"
+   ],
+   "label": "verdict",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Card adds: GOVERNANCE BASE DENTED, UNMEASURED.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-076"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s08c",
+   "scene": "08 Verdict (4:55-5:40)",
+   "say": "And the margin? Alkem says its EBITDA margin last quarter, its profit before interest, tax and depreciation, was twenty two and a half percent.",
+   "src": [
+    "PR:ebitda"
+   ],
+   "label": "fact",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "MARGIN card: Q2 FY27 EBITDA MARGIN 22.5% (ALKEM SAYS).",
+   "note": "",
+   "spoken_number": "22.5%",
+   "claims": [
+    "ALK-029"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s08d",
+   "scene": "08 Verdict (4:55-5:40)",
+   "say": "Fifteen crore would barely dent that. But Alkem's real cost isn't known, so the margin effect can't be measured yet.",
+   "src": [],
+   "label": "verdict",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Card adds: MARGIN EFFECT: NOT DETERMINABLE.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s08e",
+   "scene": "08 Verdict (4:55-5:40)",
+   "say": "What to watch: the next quarterly results, for any provision, and whether that extra seven crore is confirmed.",
+   "src": [
+    "FA:7",
+    "OQ:provision"
+   ],
+   "label": "monitor",
+   "link": "THEREFORE",
+   "pause": 0.4,
+   "see": "Two checkbox lines: Q3 FY27 RESULTS · ANY PROVISION / ~₹7 CR CONFIRMED?",
+   "note": "",
+   "spoken_number": null,
+   "claims": [
+    "ALK-012",
+    "ALK-076"
+   ],
+   "no_fact": false
+  },
+  {
+   "key": "s09a",
+   "scene": "09 Hand-off (5:40-5:55)",
+   "say": "If you want to know why a brand can be a moat at all, start with our video, what is a moat in business.",
+   "src": [],
+   "label": "hand-off",
+   "link": "end",
+   "pause": 0.4,
+   "see": "End screen with the A01 video card.",
+   "note": "",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  },
+  {
+   "key": "s09b",
+   "scene": "09 Hand-off (5:40-5:55)",
+   "say": "A moat is only as strong as the people guarding it.",
+   "src": [],
+   "label": "ending",
+   "link": "end",
+   "pause": 1.5,
+   "see": "Back to the server-room photo, lamp switches off.",
+   "note": "S7: callback to the plant, not admin.",
+   "spoken_number": null,
+   "claims": [],
+   "no_fact": true
+  }
+ ]
+}

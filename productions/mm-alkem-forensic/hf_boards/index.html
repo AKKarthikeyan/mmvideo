@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- mm-alkem-forensic diagram style frames v2 (1 Dec 2026). LOOK: night-ink stage with depth, lit objects with gradients and
+         rim light, warm lamp light vs cold system blue, frosted labels outside the art, film grain + vignette. House accents kept:
+         highlight yellow #FFF200, cream #F3EAD3, blue #4F93E0, red #E0644C. Numbers: filing (₹15.81 cr, ~₹7 cr, ₹5 cr) and Q2 deck
+         (₹4,552 cr); 1 tile in 288 is our arithmetic (4552 / 15.81 = 287.9). -->
+    <style>
+      :root {
+        --ink0: #05080d; --yel: #fff200; --cream: #f3ead3; --blue: #4f93e0; --red: #e0644c;
+        --font: "Inter", sans-serif; --cond: "Oswald", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink0); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); color: var(--cream); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ink0); }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      svg.art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .grain { position: absolute; inset: -20px; width: 1960px; height: 1120px; pointer-events: none; opacity: 0.16; mix-blend-mode: overlay; }
+      .vig { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(0,0,0,0.72) 100%); }
+      /* frosted labels: always outside the art layer */
+      .tag { position: absolute; padding: 14px 22px 13px; border-radius: 14px; white-space: nowrap;
+        background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05));
+        border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(14px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+        font: 700 26px/1.15 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); }
+      .tag small { display: block; margin-top: 8px; font: 600 17px/1 var(--font); letter-spacing: 0.1em; color: rgba(243,234,211,0.62); }
+      .tag.y { color: #1b1712; background: linear-gradient(180deg, #fff86a, #f4e200); border-color: #fffbb0; }
+      .tag.y small { color: rgba(27,23,18,0.7); }
+      .tag.r { border-color: rgba(224,100,76,0.7); color: #ffb3a3; }
+      .kicker { position: absolute; left: 96px; top: 78px; font: 700 20px/1 var(--font); letter-spacing: 0.22em; color: rgba(243,234,211,0.55); }
+      .kicker b { color: var(--yel); font-weight: 700; }
+      .big { position: absolute; font: 700 120px/1 var(--cond); letter-spacing: -0.01em; color: var(--cream); text-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+      .big .u { font-size: 64px; color: rgba(243,234,211,0.7); margin-left: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0" /></filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="18" /></filter>
+          <filter id="soft6"><feGaussianBlur stdDeviation="6" /></filter>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000" flood-opacity="0.6" /></filter>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4429" /><stop offset="1" stop-color="#2a170c" /></linearGradient>
+          <linearGradient id="woodEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2213" /><stop offset="1" stop-color="#140a04" /></linearGradient>
+          <linearGradient id="chair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3a4f" /><stop offset="1" stop-color="#0d141f" /></linearGradient>
+          <linearGradient id="chairLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a3a" /><stop offset="0.5" stop-color="#4a3420" /><stop offset="1" stop-color="#17100a" /></linearGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.55" /><stop offset="1" stop-color="#ffd27a" stop-opacity="0" /></linearGradient>
+          <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.65" /><stop offset="1" stop-color="#ffd98a" stop-opacity="0" /></radialGradient>
+          <radialGradient id="wallGlow" cx="0.5" cy="0.25" r="0.75"><stop offset="0" stop-color="#1d3352" /><stop offset="1" stop-color="#070c14" /></radialGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1522" /><stop offset="1" stop-color="#03060a" /></linearGradient>
+          <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcbc" /><stop offset="1" stop-color="#b9a47c" /></linearGradient>
+          <linearGradient id="bldFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22395a" /><stop offset="1" stop-color="#0e1a2b" /></linearGradient>
+          <linearGradient id="bldSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16263d" /><stop offset="1" stop-color="#080f1a" /></linearGradient>
+          <linearGradient id="bldTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b5f8f" /><stop offset="1" stop-color="#2a4670" /></linearGradient>
+          <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f93e0" stop-opacity="0.15" /><stop offset="1" stop-color="#9fd0ff" stop-opacity="0.9" /></linearGradient>
+          <linearGradient id="coinSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12" /><stop offset="0.35" stop-color="#f6c75a" /><stop offset="0.6" stop-color="#ffe39a" /><stop offset="1" stop-color="#7a4c0c" /></linearGradient>
+          <linearGradient id="coinTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8" /><stop offset="1" stop-color="#e0a83a" /></linearGradient>
+          <linearGradient id="vault" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f4c" /><stop offset="1" stop-color="#0a1322" /></linearGradient>
+          <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d5a8e" /><stop offset="1" stop-color="#15304f" /></linearGradient>
+          <linearGradient id="tileY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbb0" /><stop offset="1" stop-color="#f2d900" /></linearGradient>
+        </defs>
+      </svg>
+
+      <!-- ================= A: THE TENDER ROOM (s01d / s02e / s06e) 0–8 s ================= -->
+      <div id="sA" class="scene clip" data-start="0" data-duration="8" data-track-index="0">
+        <div id="camA" class="cam">
+          <svg class="art" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#wallGlow)" />
+            <g opacity="0.5" stroke="#1f3350" stroke-width="2" fill="none"><path d="M260 120 V610 M520 120 V610 M780 120 V610 M1140 120 V610 M1400 120 V610 M1660 120 V610" /></g>
+            <rect x="0" y="610" width="1920" height="470" fill="url(#floor)" />
+            <path d="M0 610 H1920" stroke="#2a4466" stroke-width="2" opacity="0.6" />
+            <g opacity="0.55"><rect x="1460" y="170" width="300" height="330" rx="6" fill="#0f2a48" />
+              <g stroke="#2f5f93" stroke-width="7" opacity="0.7"><path d="M1460 200H1760M1460 235H1760M1460 270H1760M1460 305H1760M1460 340H1760M1460 375H1760M1460 410H1760M1460 445H1760M1460 480H1760" /></g></g>
+            <g filter="url(#shadow)"><path d="M520 330 q90 -26 180 0 v250 h-180z" fill="url(#chair)" /><path d="M526 334 q84 -24 168 0" stroke="#5f7fa8" stroke-width="3" fill="none" opacity="0.7" /><rect x="506" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="692" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="540" y="360" width="140" height="120" rx="18" fill="#000" opacity="0.18" /><rect x="530" y="580" width="160" height="40" rx="12" fill="#121c2a" /></g>
+            <g filter="url(#shadow)"><path d="M870 330 q90 -26 180 0 v250 h-180z" fill="url(#chair)" /><path d="M876 334 q84 -24 168 0" stroke="#5f7fa8" stroke-width="3" fill="none" opacity="0.7" /><rect x="856" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="1042" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="890" y="360" width="140" height="120" rx="18" fill="#000" opacity="0.18" /><rect x="880" y="580" width="160" height="40" rx="12" fill="#121c2a" /></g>
+            <g filter="url(#shadow)"><path d="M1220 330 q90 -26 180 0 v250 h-180z" fill="url(#chair)" /><path d="M1226 334 q84 -24 168 0" stroke="#5f7fa8" stroke-width="3" fill="none" opacity="0.7" /><rect x="1206" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="1392" y="500" width="22" height="70" rx="8" fill="#1a2638" /><rect x="1240" y="360" width="140" height="120" rx="18" fill="#000" opacity="0.18" /><rect x="1230" y="580" width="160" height="40" rx="12" fill="#121c2a" />
+              <path id="chair3lit" d="M1220 330 q90 -26 180 0 v250 h-180z" fill="url(#chairLit)" opacity="0" /></g>
+            <path d="M1310 0 V150" stroke="#2b2b2b" stroke-width="4" />
+            <path d="M1255 150 h110 l-22 -40 h-66z" fill="#1a1a1a" />
+            <ellipse id="bulb" cx="1310" cy="152" rx="40" ry="8" fill="#ffe7a8" opacity="0.2" />
+            <polygon id="coneA" points="1262,152 1358,152 1560,760 1060,760" fill="url(#cone)" opacity="0" style="mix-blend-mode:screen" />
+            <polygon points="300,640 1620,640 1800,860 120,860" fill="url(#wood)" />
+            <polygon points="120,860 1800,860 1800,900 120,900" fill="url(#woodEdge)" />
+            <path d="M300 640 H1620" stroke="#a47a52" stroke-width="3" opacity="0.6" />
+            <ellipse id="poolA" cx="1310" cy="730" rx="330" ry="90" fill="url(#pool)" opacity="0" style="mix-blend-mode:screen" />
+            <rect x="170" y="900" width="34" height="180" fill="#120904" /><rect x="1716" y="900" width="34" height="180" fill="#120904" />
+            <g><polygon points="560,700 700,700 716,770 540,770" fill="url(#folder)" filter="url(#shadow)" /><rect x="600" y="694" width="44" height="10" rx="3" fill="#c9b48a" /></g>
+            <g><polygon points="900,700 1040,700 1056,770 884,770" fill="url(#folder)" filter="url(#shadow)" /><rect x="940" y="694" width="44" height="10" rx="3" fill="#c9b48a" /></g>
+            <g><polygon points="1240,700 1380,700 1396,770 1224,770" fill="url(#folder)" filter="url(#shadow)" /><rect x="1280" y="694" width="44" height="10" rx="3" fill="#fff200" /></g>
+            <g id="copy"><polygon points="560,690 700,690 716,760 540,760" fill="#f7f0de" opacity="0.95" filter="url(#shadow)" />
+              <path d="M580 708 h110 M584 722 h96 M588 736 h104" stroke="#9a8a6a" stroke-width="3" /></g>
+            <g id="badge" opacity="0"><rect x="1258" y="400" width="104" height="132" rx="10" fill="#e9eef5" filter="url(#shadow)" />
+              <rect x="1258" y="400" width="104" height="30" rx="10" fill="#4f93e0" /><circle cx="1310" cy="470" r="24" fill="#9fb3c9" />
+              <rect x="1280" y="504" width="60" height="7" rx="3" fill="#9fb3c9" /><path d="M1310 400 V360" stroke="#4f93e0" stroke-width="5" /></g>
+            <g id="dustA" fill="#ffe7a8"></g>
+          </svg>
+        </div>
+        <svg class="grain" viewBox="0 0 1960 1120"><rect width="1960" height="1120" filter="url(#noise)" /></svg>
+        <div class="vig"></div>
+        <div class="kicker">ILLUSTRATION · <b>THE TENDER</b></div>
+        <div id="tagA1" class="tag" style="left:1470px; top:300px">Influence<small>over IT &amp; cyber buying</small></div>
+        <div id="tagA2" class="tag y" style="left:1470px; top:300px">Chief Information<br />Security Officer<small>former · not named in the filing</small></div>
+        <div id="tagA3" class="tag" style="left:470px; top:930px">Competing proposal<small>“sharing or replication”</small></div>
+      </div>
+
+      <!-- ================= B: WHO PAID WHOM (s03a–d / s04b–c) 8–19 s ================= -->
+      <div id="sB" class="scene clip" data-start="8" data-duration="11" data-track-index="0">
+        <div id="camB" class="cam">
+          <svg class="art" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#wallGlow)" />
+            <g opacity="0.18" stroke="#2f5f93" stroke-width="1"><path id="gridB" d="" /></g>
+            <g id="vendors" filter="url(#shadow)"></g>
+            <g fill="none" stroke-linecap="round">
+              <path id="p1" d="M330 300 C 560 300, 600 520, 860 540" stroke="url(#pipe)" stroke-width="10" />
+              <path id="p2" d="M330 540 C 560 540, 640 540, 860 540" stroke="url(#pipe)" stroke-width="10" />
+              <path id="p3" d="M330 780 C 560 780, 600 560, 860 540" stroke="url(#pipe)" stroke-width="10" />
+              <path id="p4" d="M1010 540 C 1150 540, 1200 520, 1330 520" stroke="#9fd0ff" stroke-opacity="0.85" stroke-width="16" filter="url(#glow)" />
+              <path id="pGhost" d="M330 920 C 700 960, 1100 760, 1330 600" stroke="#9fd0ff" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="4 18" />
+              <path id="pBack" d="M1490 690 C 1490 820, 1400 880, 1240 900" stroke="#e0644c" stroke-width="10" filter="url(#glow)" />
+            </g>
+            <g filter="url(#shadow)"><rect x="850" y="470" width="170" height="140" rx="22" fill="#1a2c46" stroke="#5d86b8" stroke-width="2" />
+              <rect x="866" y="486" width="138" height="108" rx="14" fill="#0f1d31" />
+              <g stroke="#4f93e0" stroke-width="3" opacity="0.8"><path d="M890 520h90M890 540h90M890 560h90" /></g></g>
+            <g filter="url(#shadow)"><rect x="1330" y="330" width="320" height="360" rx="28" fill="url(#vault)" stroke="#4f93e0" stroke-opacity="0.6" stroke-width="2" />
+              <circle cx="1490" cy="420" r="46" fill="#0a1322" stroke="#4f93e0" stroke-width="4" /><circle cx="1490" cy="420" r="8" fill="#4f93e0" />
+              <path d="M1490 374v-12M1490 478v-12M1444 420h-12M1548 420h-12" stroke="#4f93e0" stroke-width="4" /></g>
+            <g id="stack"></g>
+            <g id="ghostStack" opacity="0"></g>
+            <g id="hq" filter="url(#shadow)"></g>
+            <g id="coins"></g>
+          </svg>
+        </div>
+        <svg class="grain" viewBox="0 0 1960 1120"><rect width="1960" height="1120" filter="url(#noise)" /></svg>
+        <div class="vig"></div>
+        <div class="kicker">30 NOV FILING · <b>WHO PAID WHOM</b></div>
+        <div id="tagB1" class="tag" style="left:150px; top:150px">Vendors<small>of IT &amp; cyber services</small></div>
+        <div id="tagB2" class="tag" style="left:800px; top:640px">Intermediary<small>entities</small></div>
+        <div id="tagB3" class="tag" style="left:1320px; top:200px">Accounts linked to him<small>and related persons</small></div>
+        <div id="amtB" class="big" style="left:1330px; top:720px">₹0<span class="u">CR</span></div>
+        <div id="tagB4" class="tag" style="left:560px; top:930px">~₹7 cr more<small>still being corroborated</small></div>
+        <div id="tagB5" class="tag r" style="left:1290px; top:960px">₹5 cr refunded<small>by him, to Alkem</small></div>
+        <div id="tagB6" class="tag" style="left:960px; top:1000px; padding:8px 14px; font-size:18px">Alkem</div>
+        <div id="flip" class="tag y" style="left:660px; top:150px">From vendors → to him<small>Alkem's own loss: not stated</small></div>
+      </div>
+
+      <!-- ================= C: HOW SMALL (s03e–f) 19–27 s ================= -->
+      <div id="sC" class="scene clip" data-start="19" data-duration="8" data-track-index="0">
+        <div id="camC" class="cam">
+          <svg class="art" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#wallGlow)" />
+            <ellipse cx="960" cy="560" rx="900" ry="420" fill="#1f4675" opacity="0.18" filter="url(#soft)" />
+            <g id="wall"></g>
+          </svg>
+        </div>
+        <svg class="grain" viewBox="0 0 1960 1120"><rect width="1960" height="1120" filter="url(#noise)" /></svg>
+        <div class="vig"></div>
+        <div class="kicker">OUR ARITHMETIC · <b>HOW SMALL</b></div>
+        <div id="tagC1" class="tag y" style="left:860px; top:600px">₹15.81 cr</div>
+        <div id="tagC2" class="tag" style="left:96px; top:930px">Q2 FY27 revenue: ₹4,552 cr<small>Alkem says · Jul–Sep 2026</small></div>
+        <div id="tagC3" class="big" style="left:1180px; top:900px; font-size:92px">1 tile <span class="u" style="font-size:52px">in 288</span></div>
+      </div>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) if (a[k] !== undefined) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+      let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+      // A: dust motes in the lamp cone
+      const motes = Array.from({length: 26}, () => mk("circle", {cx: 1120 + rnd() * 380, cy: 200 + rnd() * 520, r: 1.5 + rnd() * 2.5, opacity: 0}, document.getElementById("dustA")));
+
+      // B: grid, vendor blocks, Alkem HQ, coin stack, travelling coins
+      document.getElementById("gridB").setAttribute("d", Array.from({length: 25}, (_, i) => `M${i * 80} 0V1080`).join("") + Array.from({length: 14}, (_, i) => `M0 ${i * 80}H1920`).join(""));
+      const block = (g, x, y, w, h, d) => {
+        mk("polygon", {points: `${x},${y} ${x + w},${y} ${x + w + d},${y - d * 0.6} ${x + d},${y - d * 0.6}`, fill: "url(#bldTop)"}, g);
+        mk("rect", {x, y, width: w, height: h, fill: "url(#bldFront)"}, g);
+        mk("polygon", {points: `${x + w},${y} ${x + w + d},${y - d * 0.6} ${x + w + d},${y + h - d * 0.6} ${x + w},${y + h}`, fill: "url(#bldSide)"}, g);
+        for (let r = 0; r < Math.floor(h / 34) - 1; r++) for (let c = 0; c < Math.floor(w / 30); c++)
+          mk("rect", {x: x + 12 + c * 30, y: y + 16 + r * 34, width: 14, height: 18, fill: rnd() > 0.55 ? "#ffd98a" : "#24415f", opacity: 0.85}, g);
+      };
+      const V = document.getElementById("vendors");
+      [300, 540, 780].forEach((y, i) => block(mk("g", {id: "v" + i}, V), 170, y - 90, 140, 150, 40));
+      block(document.getElementById("hq"), 1040, 840, 200, 150, 50);
+      const coin = (g, cx, cy, s = 1) => {
+        mk("rect", {x: cx - 46 * s, y: cy - 12 * s, width: 92 * s, height: 14 * s, fill: "url(#coinSide)"}, g);
+        mk("ellipse", {cx, cy: cy + 2 * s, rx: 46 * s, ry: 14 * s, fill: "#6e440a"}, g);
+        mk("ellipse", {cx, cy: cy - 12 * s, rx: 46 * s, ry: 14 * s, fill: "url(#coinTop)"}, g);
+      };
+      const stackCoins = [];
+      for (let i = 0; i < 16; i++) { const g = mk("g", {opacity: 0}, document.getElementById("stack")); coin(g, 1490, 650 - i * 14); stackCoins.push(g); }
+      for (let i = 0; i < 7; i++) coin(mk("g", {opacity: 0.35}, document.getElementById("ghostStack")), 1600, 650 - i * 14, 0.7);
+      const paths = ["p1", "p2", "p3"].map((id) => document.getElementById(id)), p4 = document.getElementById("p4");
+      const travellers = Array.from({length: 18}, (_, i) => { const g = mk("g", {opacity: 0}, document.getElementById("coins")); coin(g, 0, 0, 0.32); return {g, path: paths[i % 3], off: i / 18}; });
+
+      // C: the revenue wall, 24 x 12 = 288 tiles; one is ₹15.81 cr
+      const W = document.getElementById("wall"), COLS = 24, ROWS = 12, TW = 62, TH = 52, GX = 960 - (COLS * TW) / 2, GY = 540 - (ROWS * TH) / 2 - 30;
+      const HOT = {c: 14, r: 5};
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const hot = c === HOT.c && r === HOT.r;
+        mk("rect", {x: GX + c * TW + 3, y: GY + r * TH + 3, width: TW - 6, height: TH - 6, rx: 6, fill: hot ? "url(#tileY)" : "url(#tile)", opacity: hot ? 1 : 0.55 + 0.35 * rnd()}, W);
+      }
+      const HX = GX + HOT.c * TW + TW / 2, HY = GY + HOT.r * TH + TH / 2;
+      mk("rect", {x: HX - 46, y: HY - 40, width: 92, height: 80, rx: 14, fill: "#fff200", opacity: 0.35, filter: "url(#soft6)", id: "hotGlow"}, W);
+
+      // ---------- timeline ----------
+      const tl = gsap.timeline({paused: true});
+      const pt = (path, u) => path.getPointAtLength(path.getTotalLength() * Math.max(0, Math.min(1, u)));
+      const rise = (sel, at, d = 0.4) => tl.fromTo(sel, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: d, ease: "power3.out"}, at);
+      const draw = (sel, at, d = 0.8) => { const L = document.querySelector(sel).getTotalLength(); tl.fromTo(sel, {strokeDasharray: L, strokeDashoffset: L}, {strokeDashoffset: 0, duration: d, ease: "power2.inOut"}, at); };
+
+      // A 0–8
+      tl.fromTo("#camA", {scale: 1.0}, {scale: 1.09, duration: 8, ease: "none"}, 0);
+      tl.fromTo(["#coneA", "#poolA"], {opacity: 0}, {opacity: 1, duration: 0.25, ease: "steps(3)"}, 0.6);
+      tl.fromTo("#chair3lit", {opacity: 0}, {opacity: 0.85, duration: 0.3}, 0.6);
+      tl.fromTo("#bulb", {opacity: 0.2}, {opacity: 1, duration: 0.25}, 0.6);
+      motes.forEach((m, i) => tl.fromTo(m, {opacity: 0, y: 0}, {opacity: 0.25 + (0.5 * ((i * 37) % 10)) / 10, y: -40 - ((i * 13) % 40), duration: 7, ease: "none"}, 0.8));
+      tl.fromTo("#copy", {x: 0, y: 0, rotation: 0}, {x: 680, y: -8, rotation: 3, svgOrigin: "628 725", duration: 1.6, ease: "power2.inOut"}, 1.8);
+      rise("#tagA3", 1.9); tl.to("#tagA3", {opacity: 0, duration: 0.3}, 3.8);
+      tl.fromTo("#tagA1", {opacity: 0, x: 24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 3.6);
+      tl.to("#tagA1", {opacity: 0, duration: 0.25}, 5.3);
+      tl.fromTo("#badge", {opacity: 0, y: -260, rotation: -8}, {opacity: 1, y: 0, rotation: 0, svgOrigin: "1310 466", duration: 0.7, ease: "back.out(1.4)"}, 5.4);
+      tl.fromTo("#tagA2", {opacity: 0, x: 24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 5.9);
+
+      // B 8–19
+      const B = 8;
+      tl.fromTo("#camB", {scale: 1.06, x: 40}, {scale: 1.0, x: 0, duration: 11, ease: "sine.inOut"}, B);
+      ["#v0", "#v1", "#v2"].forEach((v, i) => tl.fromTo(v, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out"}, B + 0.2 + i * 0.12));
+      rise("#tagB1", B + 0.5);
+      ["#p1", "#p2", "#p3"].forEach((p, i) => draw(p, B + 0.8 + i * 0.1)); draw("#p4", B + 1.4);
+      rise("#tagB2", B + 1.6); rise("#tagB3", B + 2.0);
+      const flow = {u: 0};
+      tl.fromTo(flow, {u: 0}, {u: 1, duration: 4.2, ease: "none", onUpdate: () => {
+        travellers.forEach((c) => { const k = flow.u * 3 - c.off * 2.2; if (k <= 0 || k >= 1.6 || flow.u >= 1) { c.g.setAttribute("opacity", 0); return; }
+          const p = k < 1 ? pt(c.path, k) : pt(p4, (k - 1) / 0.6); c.g.setAttribute("transform", `translate(${p.x},${p.y})`); c.g.setAttribute("opacity", 1); });
+        const n = Math.round(flow.u * stackCoins.length); stackCoins.forEach((g, i) => g.setAttribute("opacity", i < n ? 1 : 0));
+        document.getElementById("amtB").innerHTML = `₹${(15.81 * flow.u).toFixed(2)}<span class="u">CR</span>`; }}, B + 2.2);
+      tl.fromTo("#amtB", {opacity: 0}, {opacity: 1, duration: 0.3}, B + 2.2);
+      tl.fromTo("#pGhost", {opacity: 0}, {opacity: 1, duration: 0.6}, B + 6.4);
+      tl.fromTo("#ghostStack", {opacity: 0}, {opacity: 1, duration: 0.6}, B + 6.6);
+      rise("#tagB4", B + 6.6);
+      tl.fromTo("#hq", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, B + 7.3);
+      rise("#tagB6", B + 7.4);
+      draw("#pBack", B + 7.6); rise("#tagB5", B + 8.0);
+      tl.to("#tagB4", {opacity: 0.75, duration: 0.4}, B + 8.8);
+      tl.fromTo("#flip", {opacity: 0, rotationX: -90, transformPerspective: 800}, {opacity: 1, rotationX: 0, duration: 0.6, ease: "back.out(1.6)"}, B + 9.0);
+
+      // C 19–27: start close on the one tile, pull back to the whole wall
+      const C = 19;
+      tl.fromTo("#camC", {scale: 7, x: (960 - HX) * 7, y: (540 - HY) * 7}, {scale: 1, x: 0, y: 0, duration: 4.2, ease: "power3.inOut"}, C + 0.6);
+      tl.fromTo("#tagC1", {opacity: 1}, {opacity: 0, duration: 0.5}, C + 1.2);
+      tl.fromTo("#hotGlow", {opacity: 0.2}, {opacity: 0.9, duration: 0.6, yoyo: true, repeat: 5, ease: "sine.inOut"}, C + 3.6);
+      rise("#tagC2", C + 4.4, 0.45); rise("#tagC3", C + 5.2, 0.45);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -118,3 +118,21 @@ with shake and shadow; older ones darken. Keep each text to a short verbatim quo
 
 ## On-screen text rules used
 At most 4 words per element except document pages; every number shows its source; figures only from the shown document.
+
+## Vox v2 (3 Dec 2026): default for the M&M Shorts engine (MMSV)
+Source: Moat and Margin/Docs/2026-12-03_Vox_Look_Upgrades_from_Creators.md. Pieces live in `VoxV2.tsx`. The `V2` context is switched on by `MMSVShort v2`, which is the default; `mmsv1-<id>` keeps the old look.
+
+| Upgrade | Where |
+|---|---|
+| Animate on twos (15 drawings/s) | `twos()` in SceneHost and QuoteCard |
+| Boiled rough edges (re-seeded 4×/s) | `RoughDefs` filters `#mmRough` (scene) and `#mmRough3` (quote card) |
+| Ink band under quote words (multiply) | QuoteCard |
+| Pen at reading pace (linear) | `Highlight e=` (Marker.tsx) and DocScene nib |
+| Focus blur around the line being read | DocScene (backdrop blur + radial mask on `aim`) |
+| Callout wash, hard cut, click SFX | DocScene `hole`; cue in MMSVShort |
+| Camera ease-in peaking on the callout | DocScene `peak` |
+| Archive photo look (B&W/sepia, flicker, soft rim) | `PhotoPrint` when V2 (Collage.tsx) |
+| Screen treatment for web/portal captures | `ScreenFrame`; scene `screen` {img, url, box} |
+| Rolling years | `RollYear`; `num` scene `roll: ["FY24","FY25"]` |
+| Radio-wave ping on a map | `Ping`; scene `map` {pins:[{lon,lat,label}], bbox} |
+| Look-away (squint) check | `python3 scripts/mmsv_lookaway.py <id>` → out/lookaway/<id>.png |

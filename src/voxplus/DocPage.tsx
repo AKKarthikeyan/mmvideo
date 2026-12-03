@@ -7,7 +7,7 @@ import {Highlight, MarkerCircle, MarkerStrike, MarkerUnderline, Rect} from "./Ma
 import {C, V, clamp01, ease, inOut, outQuint, spr} from "./tokens";
 
 export type DocMarks = {
-  highlights?: {rects: Rect[]; at: number; dur?: number; color?: string}[];
+  highlights?: {rects: Rect[]; at: number; dur?: number; color?: string; e?: (t: number) => number}[];
   circles?: {rect: Rect; at: number; dur?: number; color?: string}[];
   underlines?: {rect: Rect; at: number; dur?: number; color?: string}[];
   strikes?: {rect: Rect; at: number; dur?: number; color?: string}[];
@@ -63,7 +63,7 @@ export const DocPage: React.FC<DocPageProps> = (p) => {
   const fb = focus ? (focus.blur ?? 2.6) * ease(f, focus.at, focus.at + (focus.dur ?? 18), inOut) : 0;
   const marksSvg = (
     <svg width={width} height={ph} viewBox={`0 0 ${imgW} ${imgH}`} style={{position: "absolute", left: m, top: m, overflow: "visible"}}>
-      {(p.highlights || []).map((h, i) => <Highlight key={"h" + i} f={f} at={h.at} rects={h.rects} dur={h.dur} color={h.color} seed={"hl" + i}/>)}
+      {(p.highlights || []).map((h, i) => <Highlight key={"h" + i} f={f} at={h.at} rects={h.rects} dur={h.dur} color={h.color} seed={"hl" + i} e={h.e}/>)}
       {(p.strikes || []).map((h, i) => <MarkerStrike key={"s" + i} f={f} at={h.at} rect={h.rect} dur={h.dur} color={h.color} width={9 / k * 0.5} seed={"st" + i}/>)}
       {(p.underlines || []).map((h, i) => <MarkerUnderline key={"u" + i} f={f} at={h.at} rect={h.rect} dur={h.dur} color={h.color} width={7 / k * 0.5} seed={"un" + i}/>)}
       {(p.circles || []).map((h, i) => <MarkerCircle key={"c" + i} f={f} at={h.at} rect={h.rect} dur={h.dur} color={h.color} width={8 / k * 0.5} seed={"mc" + i}/>)}

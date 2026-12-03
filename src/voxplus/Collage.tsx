@@ -4,6 +4,7 @@
 // paper animation on a smooth camera. Put pieces inside <Layer depth> from Camera.tsx for parallax.
 import React from "react";
 import {AbsoluteFill, Img, random} from "remotion";
+import {V2, archiveFilter, SoftRim} from "./VoxV2";
 import {Halftone} from "./Texture";
 import {C, F, V, clamp01, outQuint, spr, step} from "./tokens";
 
@@ -64,6 +65,7 @@ export const PhotoPrint: React.FC<{f: number; src: string; x: number; y: number;
   border?: number; tape?: boolean; halftone?: number; enter?: Enter; exit?: Exit; crop?: {s0: number; s1: number; fx?: number; fy?: number; dur?: number};
   darken?: number; caption?: string}> =
   ({f, src, x, y, w, h, rot = 0, border = 14, tape = true, halftone = 0.14, enter, exit, crop, darken = 0, caption}) => {
+    const v2 = React.useContext(V2);
     const pose = piecePose(f, enter, exit);
     if (!pose) return null;
     const cs = crop ? crop.s0 + (crop.s1 - crop.s0) * clamp01((f - (enter?.at ?? 0)) / (crop.dur ?? 120)) : 1;
@@ -72,7 +74,8 @@ export const PhotoPrint: React.FC<{f: number; src: string; x: number; y: number;
         <div style={{position: "absolute", inset: 0, background: C.white, boxShadow: "0 3px 4px rgba(30,20,10,0.2), 0 18px 40px rgba(30,20,10,0.32)"}}/>
         <div style={{position: "absolute", left: border, top: border, right: border, bottom: border + (caption ? 34 : 0), overflow: "hidden", background: "#222"}}>
           <Img src={V(src)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${cs})`,
-            transformOrigin: `${(crop?.fx ?? 0.5) * 100}% ${(crop?.fy ?? 0.5) * 100}%`}}/>
+            transformOrigin: `${(crop?.fx ?? 0.5) * 100}% ${(crop?.fy ?? 0.5) * 100}%`, filter: v2 ? archiveFilter(f, src) : undefined}}/>
+          {v2 ? <SoftRim/> : null}
           {halftone > 0 ? <Halftone opacity={halftone} size={5}/> : null}
           {darken > 0 ? <AbsoluteFill style={{background: `rgba(20,12,6,${darken})`}}/> : null}
           <AbsoluteFill style={{boxShadow: "inset 0 0 40px rgba(0,0,0,0.25)"}}/>

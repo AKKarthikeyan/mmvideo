@@ -1,0 +1,6 @@
+{"zz-v2test": {"id": "zz-v2test", "series": "V2 ENGINE TEST", "src": "TEST ONLY · NOT FOR UPLOAD", "mute": true, "beats": [
+  {"key": "t1", "say": "", "cap": "A website frame with screen look", "hl": "screen look", "sec": 2.5, "v": {"t": "screen", "s": "a", "img": {"src": "media/v2test_screen.png", "ar": 1.99}, "url": "example-portal.in/announcements"}},
+  {"key": "t2", "say": "", "cap": "Then a callout box on the page", "hl": "callout box", "sec": 2.5, "v": {"t": "screen", "s": "a", "box": [0.08, 0.3, 0.55, 0.18]}},
+  {"key": "t3", "say": "", "cap": "Years roll to the one we mean", "hl": "roll", "sec": 3, "v": {"t": "num", "roll": ["FY22", "FY23", "FY24", "FY25", "FY26"], "to": 11.3, "dec": 1, "suf": "%", "sub": "TEST NUMBER"}},
+  {"key": "t4", "say": "", "cap": "Plants ping on the map", "hl": "ping", "sec": 3.5, "v": {"t": "map", "s": "m", "pins": [{"lon": 72.88, "lat": 19.08, "label": "MUMBAI"}, {"lon": 76.96, "lat": 11.02, "label": "COIMBATORE"}]}}
+]}}

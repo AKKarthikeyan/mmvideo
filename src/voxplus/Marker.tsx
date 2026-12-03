@@ -18,12 +18,12 @@ const bandPath = (w: number, h: number, seed: string) => {
  * Yellow highlighter wipe over one or more line rects. Each rect wipes left-to-right in `dur` frames, one after
  * another (multi-line phrases continue onto the next line). Multiply blend so the ink shows through.
  */
-export const Highlight: React.FC<{f: number; at: number; rects: Rect[]; dur?: number; color?: string; pad?: number; opacity?: number; seed?: string}> =
-  ({f, at, rects, dur = 12, color = C.highlight, pad = 0.12, opacity = 0.92, seed = "hl"}) => {
+export const Highlight: React.FC<{f: number; at: number; rects: Rect[]; dur?: number; color?: string; pad?: number; opacity?: number; seed?: string; e?: (t: number) => number}> =
+  ({f, at, rects, dur = 12, color = C.highlight, pad = 0.12, opacity = 0.92, seed = "hl", e = inOut}) => {
     const live = rects.filter((r) => r[2] > 2);
     const total = live.reduce((s, r) => s + r[2], 0);
     // one continuous pen stroke across all lines: global eased progress, shared out by line width
-    const g = ease(f, at, at + dur * live.length, inOut) * total;
+    const g = ease(f, at, at + dur * live.length, e) * total;
     let acc = 0;
     return (
       <g style={{mixBlendMode: "multiply"}} opacity={opacity}>

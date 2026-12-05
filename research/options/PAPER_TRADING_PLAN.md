@@ -71,3 +71,14 @@ What this means:
 **So the paper month is a discipline test, not a green light.** Real money only after we find a rule that makes
 money in both halves of the history. Next ideas to test: entries only after India VIX spikes, Bank Nifty bull put
 spreads with a trend filter, and the stock momentum strategy in `../momentum/`, which did show an edge.
+
+## Update, 5 Dec 2026: paper-trade a second strategy alongside
+
+The deep dive (`STRATEGY_DEEP_DIVE.md`) found one style that held up on real prices: the **monthly Nifty far
+strangle with a stop on each leg** (profitable in both halves of 2019–2026 in 12 of 12 settings).
+Paper-trade it in parallel with the bear call spread, 1 lot:
+- Day after monthly expiry: sell 1 Nifty call about 5% above spot and 1 put about 5% below (monthly expiry).
+- If either sold option reaches 3x its sale price, buy it back at once; keep the other leg.
+- Otherwise hold to expiry. Log it in the same journal (put the call in `short_strike`, the put in `long_strike`
+  and write "strangle" in `setup`; the journal's max-loss column does not apply to it).
+It is market-neutral, not a short trade, and its naked legs carry gap risk beyond the stop.

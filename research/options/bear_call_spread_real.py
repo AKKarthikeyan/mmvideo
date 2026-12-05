@@ -25,18 +25,21 @@ def charges(se, le, sx, lx, q):
     brok, exch, sebi = 80, 0.000355 * (sells + buys), 1e-6 * (sells + buys)
     return brok + 0.001 * sells + exch + sebi + 0.00003 * buys + 0.18 * (brok + exch + sebi)
 
-def load(sym):
+import functools
+@functools.lru_cache(None)
+def load(sym, typ="CE"):
     d = pd.concat(pd.read_pickle(f) for f in sorted(glob.glob(os.path.join(HERE, "data", "opt_*.pkl"))))
-    d = d[(d.sym == sym) & (d.type == "CE")]
+    d = d[(d.sym == sym) & (d.type == typ)]
     return d[["date", "expiry", "strike", "close", "volume"]].drop_duplicates(["date", "expiry", "strike"])
 
-def run(c, delta, stop, filt):
+def run(c, delta, stop, filt, side="call"):
+    """side='call': bear call spread; side='put': bull put spread (sell put ~delta below spot, buy width lower)."""
     idx = pd.read_pickle(os.path.join(HERE, "..", "momentum", "data", "idx_vix.pkl")).ffill()
     S, vix = idx[c["col"]], idx["^INDIAVIX"] / 100
     ma20, ma200 = S.rolling(20).mean(), S.rolling(200).mean()
     rv = lambda s: np.log(s).diff().rolling(60).std()
     ivr = (rv(S) / rv(idx["^NSEI"])).clip(0.8, 2).fillna(1)
-    opt = load(c["sym"]); px = opt.set_index(["date", "expiry", "strike"])["close"].sort_index()
+    opt = load(c["sym"], "CE" if side == "call" else "PE"); px = opt.set_index(["date", "expiry", "strike"])["close"].sort_index()
     days = sorted(opt.date.unique()); exps = sorted(opt.expiry.unique())
     if c["monthly"]:
         e = pd.Series(exps); exps = list(e.groupby([e.dt.year, e.dt.month]).max())
@@ -47,18 +50,21 @@ def run(c, delta, stop, filt):
         if not after or after[0] >= e1: continue
         d0 = after[0]
         if d0 not in S.index: continue
-        ok = dict(always=True, down20=S[d0] < ma20[d0], below200=S[d0] < ma200[d0])[filt]
+        ok = dict(always=True, down20=S[d0] < ma20[d0], below200=S[d0] < ma200[d0],
+                  up20=S[d0] > ma20[d0], above200=S[d0] > ma200[d0])[filt]
         if not ok: continue
         T = max(np.busday_count(d0.date(), e1.date()), 1) / 252; v = vix[d0] * 0.9 * ivr[d0]
-        target = S[d0] * math.exp((0.065 + v * v / 2) * T - N.inv_cdf(delta) * v * math.sqrt(T))
+        dd = delta if side == "call" else 1 - delta          # put delta -x  <=>  call delta 1-x
+        target = S[d0] * math.exp((0.065 + v * v / 2) * T - N.inv_cdf(dd) * v * math.sqrt(T))
         today = opt[(opt.date == d0) & (opt.expiry == e1) & (opt.volume > 0)].set_index("strike")["close"]
         if today.empty: continue
         K1 = today.index[np.abs(today.index - target).argmin()]
-        K2 = K1 + c["width"]
+        sgn = 1 if side == "call" else -1
+        K2 = K1 + sgn * c["width"]
         if K2 not in today.index:
-            above = today.index[today.index >= K2]
-            if above.empty: continue
-            K2 = above.min()
+            beyond = today.index[sgn * today.index >= sgn * K2]
+            if beyond.empty: continue
+            K2 = beyond.min() if side == "call" else beyond.max()
         slip = c["slip"]
         se, le = today[K1] - slip, today[K2] + slip; credit = se - le
         if credit <= 0: continue
@@ -71,11 +77,11 @@ def run(c, delta, stop, filt):
             if a - b >= stop * credit:
                 sx, lx, why = a + slip, max(b - slip, 0), "stop"; break
         if sx is None:
-            s_end = S.asof(e1); sx, lx = max(s_end - K1, 0), max(s_end - K2, 0)
+            s_end = S.asof(e1); sx, lx = max(sgn * (s_end - K1), 0), max(sgn * (s_end - K2), 0)
         q = c["lot"]
         pnl = (credit - (sx - lx)) * q - charges(se, le, sx, lx, q)
         trades.append(dict(date=d0, expiry=e1, spot=S[d0], K1=K1, K2=K2, credit=credit, exit=sx - lx, why=why,
-                           pnl=pnl, maxloss=((K2 - K1) - credit) * q))
+                           pnl=pnl, maxloss=(abs(K2 - K1) - credit) * q))
     return pd.DataFrame(trades).set_index("date")
 
 def summary(t, capital=5e5):

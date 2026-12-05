@@ -12,17 +12,17 @@ strike at expiry: you win when it falls, stays flat or rises a little. The most 
 |---|---|---|
 | Lot size (Dec 2026, from NSE bhavcopy) | 65 | 30 |
 | Sold strike | about 0.20 delta (roughly 1.5–2% above spot) | about 0.20 delta (roughly 4–5% above spot) |
-| Bought strike | sold strike + 200 points | sold strike + 600 points |
+| Bought strike | sold strike + 300 points | sold strike + 1,000 points |
 | Typical credit | 20–35 points | 80–100 points |
-| Max loss per lot | about Rs 11,000 | about Rs 15,000 |
+| Max loss per lot | about Rs 17,500 | about Rs 27,000 |
 | Entry | day after the previous expiry, after 2:30 pm | 3–4 weeks before expiry |
 
 ## Risk rules (these matter more than entries)
 
-1. **One lot per spread** while capital is Rs 5 lakh. Max loss of any one trade under 3% of capital.
-2. **Total open max loss under 6%** (Rs 30,000): at most one Nifty and one Bank Nifty spread at a time.
-3. **Stop-loss:** close the whole spread when its value reaches **2x the credit received**, or the index closes above
-   the sold strike, whichever comes first. Never "wait for it to come back".
+1. **One lot per spread** while capital is Rs 5 lakh: one trade can lose at most 3.5% (Nifty) or 5.5% (Bank Nifty).
+2. **Total open max loss under 9%** (Rs 45,000): at most one Nifty and one Bank Nifty spread at a time.
+3. **Stop-loss:** close the whole spread when its value reaches **3x the credit received** (on real prices 3x beat
+   2x and 1.5x in almost every setting: tight stops get hit by noise), or the index closes beyond the sold strike. Never "wait for it to come back".
 4. **Monthly stop:** if the month is down 6%, no new trades until next month.
 5. **No new entries** the day before RBI policy, the Union Budget, election results or the US Fed decision.
 6. Close both legs together; never leave the bought call alone or the sold call unhedged.
@@ -45,8 +45,29 @@ strike at expiry: you win when it falls, stays flat or rises a little. The most 
 - Paper P&L is not the test: four weeks is far too short to prove an edge. Discipline is the test. The edge question
   is answered by the backtest on real NSE option prices (`bear_call_spread_real.py`, in progress).
 
-## What the model backtest says so far (estimated premiums, Oct 2010 to Dec 2026)
+## What the backtests say (read before risking money)
 
-`bear_call_spread.py` prices options from India VIX, so it is an estimate. Win rates are 74–83%, but an average
-loss is 3–6 times an average win, and results range from about -3% to +3% a year depending on how rich real premiums
-are. That is why the risk rules above are strict, and why the real-price backtest decides the final parameters.
+**Real NSE option closing prices, Feb 2019 to Dec 2026** (`bear_call_spread_real.py`, data from NSE bhavcopies,
+1 lot, after charges and slippage; daily closes only):
+
+| Trade | Settings tested | Made money overall | Made money in BOTH 2019–22 and 2023–26 | Best result, % a year on Rs 5 lakh |
+|---|---|---|---|---|
+| Nifty bear call spread | 54 | 22% | **0%** | +1.2% (max fall −23%) |
+| Bank Nifty bear call spread | 54 | 4% | **0%** | +0.1% |
+| Nifty bull put spread | 36 | 36% | 19% | +2.0% |
+| Bank Nifty bull put spread | 36 | 72% | 42% | +2.6% (max fall −9%) |
+| Nifty iron condor | 36 | 36% | 0% | +3.2% |
+| Bank Nifty iron condor | 36 | 36% | 19% | +1.3% |
+
+What this means:
+- **Selling calls alone (the short-bias trade) has had no edge since 2019.** Win rates of 70–85% hide average
+  losses 2–6 times the average win; the index roughly doubled, and every rally runs over sold calls.
+- Selling puts has done better (rich put premiums, rising market), and Bank Nifty bull put spreads were positive
+  in most settings. But even the best setting earned **less than a bank fixed deposit**, with drops of 5–15%.
+- Wider spreads and a 3x stop helped in almost every case; a trend filter (below 20-day or 200-day average)
+  improved drawdowns but not returns.
+- The model backtest from India VIX (`bear_call_spread.py`, 2010–2026) agrees: roughly break-even.
+
+**So the paper month is a discipline test, not a green light.** Real money only after we find a rule that makes
+money in both halves of the history. Next ideas to test: entries only after India VIX spikes, Bank Nifty bull put
+spreads with a trend filter, and the stock momentum strategy in `../momentum/`, which did show an edge.

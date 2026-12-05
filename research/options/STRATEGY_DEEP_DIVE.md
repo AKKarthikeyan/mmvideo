@@ -82,3 +82,23 @@ and Rs 68,000 in Oct 2026 on one lot. Without stops, Bank Nifty strangles lost u
 - Summary of Mitesh Patel's positional method (Thread Reader): https://threadreaderapp.com/thread/1411611006535487490
 - 9:20 straddle with 20% per-leg stop: https://unofficed.com/courses/the-straddle-bot/lessons/quantitative-approach-to-banknifty-options/
 - SEBI FY25 F&O study coverage (91% lost money): https://www.business-standard.com/markets/news/net-losses-of-traders-in-fo-widens-in-fy25-sebi-study-125070701221_1.html
+
+## Can option selling make 36% a year on Rs 5 lakh? (tested 5 Dec 2026)
+
+Two ways to earn more from the same margin, real prices, 1 lot:
+- **Nifty weekly far strangle with a stop on each leg:** all 9 settings profitable in both halves. Best:
+  short strikes about 0.75 standard deviations out (roughly 1.5–2% each side), stop at 3x the sale price:
+  **+10.7% a year, worst fall −17%, worst week −Rs 46,600** (2019–22: +4.4% a year; 2023–26: +17.1%).
+- **Nifty + Bank Nifty monthly strangles together, 1 lot each:** +10.9% a year, worst fall −22%; the two move
+  together (monthly P&L correlation 0.59), so combining adds little safety.
+
+Scaling the best weekly setting (returns and falls grow with lots; margin about Rs 2–2.5 lakh a lot):
+
+| Lots | % a year | Worst fall | Worst week | Margin needed |
+|---|---|---|---|---|
+| 1 | ~11% | ~−17% | −Rs 47k | ~Rs 2.2 lakh |
+| 2 | ~21% | ~−35% | −Rs 93k | ~Rs 4.4 lakh (all of the Rs 5 lakh) |
+| 3–4 (needed for 36%) | ~32–43% | ~−52% to −70% | −Rs 1.4–1.9 lakh | Rs 6.6–8.8 lakh: **not possible** |
+
+**Conclusion: 36% a year is not supported by any rule tested on 2019–2026 prices.** It needs 3–4 lots, more margin
+than Rs 5 lakh provides, and a likely fall of more than half the account along the way.

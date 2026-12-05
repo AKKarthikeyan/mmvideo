@@ -1,6 +1,7 @@
 """Paper/real trade journal for option credit spreads: P&L after Indian charges, and a monthly review.
 
-Fill journal.csv (copy journal_template.csv), one row per spread. Prices are per unit (as on the option chain);
+Fill journal.csv (copy journal_template.csv), one row per spread or strangle.
+Strangle rows: setup starts with 'strangle'; call strike/prices in short_*, put strike/prices in long_*. Prices are per unit (as on the option chain);
 use the prices you could actually have traded at (bid when selling, ask when buying), not the last price.
 Leave close_date empty while a trade is open.
 
@@ -11,11 +12,18 @@ Charges (approximate, NSE options, check your broker's contract note):
 Usage: python3 journal.py journal.csv --capital 500000
 """
 import argparse
+import numpy as np
 import pandas as pd
+
+def is_strangle(r):
+    return str(r.setup).lower().startswith("strangle")
 
 def charges(r):
     q = r.lots * r.lot_size
-    sells = (r.short_entry + r.long_exit) * q; buys = (r.long_entry + r.short_exit) * q
+    if is_strangle(r):    # both legs sold: call in short_*, put in long_*
+        sells = (r.short_entry + r.long_entry) * q; buys = (r.short_exit + r.long_exit) * q
+    else:
+        sells = (r.short_entry + r.long_exit) * q; buys = (r.long_entry + r.short_exit) * q
     brok, exch, sebi = 80, 0.000355 * (sells + buys), 1e-6 * (sells + buys)
     return brok + 0.001 * sells + exch + sebi + 0.00003 * buys + 0.18 * (brok + exch + sebi)
 
@@ -24,13 +32,17 @@ if __name__ == "__main__":
     a = ap.parse_args()
     j = pd.read_csv(a.file, parse_dates=["open_date", "close_date"])
     q = j.lots * j.lot_size
-    j["credit"] = j.short_entry - j.long_entry
-    j["max_loss"] = ((j.long_strike - j.short_strike) - j.credit) * q
+    st = j.apply(is_strangle, axis=1)
+    j["credit"] = np.where(st, j.short_entry + j.long_entry, j.short_entry - j.long_entry)
+    # spreads: fixed max loss; strangles: planned loss if one leg hits its 3x stop = 2 x the larger premium
+    j["max_loss"] = np.where(st, 2 * np.maximum(j.short_entry, j.long_entry) * q,
+                             ((j.long_strike - j.short_strike) - j.credit) * q)
     print(f"Open risk now: Rs {j[j.close_date.isna()].max_loss.sum():,.0f} "
-          f"({j[j.close_date.isna()].max_loss.sum() / a.capital:.1%} of capital; rule: max 6%)")
+          f"({j[j.close_date.isna()].max_loss.sum() / a.capital:.1%} of capital; strangles: loss if one leg stops out)")
     c = j.dropna(subset=["close_date"]).copy()
     if c.empty: raise SystemExit("No closed trades yet.")
-    c["gross"] = (c.credit - (c.short_exit - c.long_exit)) * c.lots * c.lot_size
+    stc = c.apply(is_strangle, axis=1)
+    c["gross"] = np.where(stc, c.credit - (c.short_exit + c.long_exit), c.credit - (c.short_exit - c.long_exit)) * c.lots * c.lot_size
     c["charges"] = c.apply(charges, axis=1); c["net"] = c.gross - c.charges
     c["R"] = c.net / c.max_loss                                   # result in units of risk taken
     w, l = c[c.net > 0], c[c.net <= 0]

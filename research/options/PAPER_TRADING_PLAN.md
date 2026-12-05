@@ -43,7 +43,7 @@ strike at expiry: you win when it falls, stays flat or rises a little. The most 
 - Zero rule breaks in the last two weeks.
 - You exited every stop on time.
 - Paper P&L is not the test: four weeks is far too short to prove an edge. Discipline is the test. The edge question
-  is answered by the backtest on real NSE option prices (`bear_call_spread_real.py`, in progress).
+  is answered by the backtest on real NSE option prices below.
 
 ## What the backtests say (read before risking money)
 

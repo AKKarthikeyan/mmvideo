@@ -25,14 +25,14 @@ const ip = (f: number, a: number, b: number, x: number, y: number, ease = Easing
   interpolate(f, [a, b], [x, y], {extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease});
 
 // ---------- the chariot as a paper puppet (same layout as ChariotRig in scenes.tsx; hub at 0,0, ground at y = 118) ----------
-const HS: [number, number, number, number][] = [[716, 106, 1.36, 0.55], [676, 110, 1.4, 0.3], [636, 114, 1.44, 0.8], [596, 118, 1.48, 0.05]];
-const HORSE_FILL = ["#A8977E", "#B9A78C", "#CAB99C", "#DCCCAF"];          // the four white horses, far to near, in dusk light
+export const HS: [number, number, number, number][] = [[716, 106, 1.36, 0.55], [676, 110, 1.4, 0.3], [636, 114, 1.44, 0.8], [596, 118, 1.48, 0.05]];
+export const HORSE_FILL = ["#A8977E", "#B9A78C", "#CAB99C", "#DCCCAF"];          // the four white horses, far to near, in dusk light
 const flat = (items: Item[], key: string, evenodd = false) =>
   items.map((it, i) => typeof it === "string" ? <path key={key + i} d={it} fillRule={evenodd ? "evenodd" : "nonzero"}/> : <path key={key + i} d={it.d} transform={it.t}/>);
 // The chariot's parts in coloured paper: ratha() returns [body, back post, top rail, 10 x (pillar, arch), back finial,
 // prow finial, pole, flagstaff, knob, pennant] (figures.ts).
-const LACQ = "#6E2328", WOOD = "#3E1A1C", GOLD = "url(#pc-foil)", CREAM = "#DCC69A", SAFF = "#D47A2C";
-const chariotCards = (car: string[]): CardItem[] => car.map((d, i): CardItem => {
+export const LACQ = "#6E2328", WOOD = "#3E1A1C", GOLD = "url(#pc-foil)", CREAM = "#DCC69A", SAFF = "#D47A2C";
+export const chariotCards = (car: string[]): CardItem[] => car.map((d, i): CardItem => {
   if (i === 0) return {d, fill: LACQ, lip: 1.2};
   if (i === 1 || i === 2) return {d, fill: WOOD};
   if (i >= 3 && i <= 22) return (i - 3) % 2 === 0 ? {d, fill: GOLD, lip: 0.6, thick: 0.6} : {d, fill: CREAM, lip: 0.7, thick: 0.6};
@@ -42,20 +42,20 @@ const chariotCards = (car: string[]): CardItem[] => car.map((d, i): CardItem => 
   return {d, fill: SAFF, lip: 1};
 });
 // Ornament printed on the body: a gold band, a row of pearls, a lotus medallion on the prow.
-const bodyPrint = (): CardItem[] => [
+export const bodyPrint = (): CardItem[] => [
   {d: "M -232 -31 L 236 -31 L 240 -22 L -232 -22 Z", fill: GOLD, lip: 0.5, thick: 0.4},
   ...Array.from({length: 19}, (_, k): CardItem => { const x = -220 + k * 24; return {d: `M ${x + 4} -9 a 4 4 0 1 0 -8 0 a 4 4 0 1 0 8 0 Z`, fill: CREAM, lip: 0.4, thick: 0.3, edge: 0.6}; }),
   {d: "M 344 -96 a 17 17 0 1 0 -34 0 a 17 17 0 1 0 34 0 Z", fill: GOLD, lip: 0.6},
   {d: "M 336 -96 a 9 9 0 1 0 -18 0 a 9 9 0 1 0 18 0 Z", fill: "#9A2E34", lip: 0.4, thick: 0.4},
 ];
-const wheelCards = (r: number, spin: number): CardItem[] => [
+export const wheelCards = (r: number, spin: number): CardItem[] => [
   {d: wheel(r, spin), fill: WOOD, evenodd: true, lip: 0.8},
   {d: `M ${r} 0 A ${r} ${r} 0 1 0 ${-r} 0 A ${r} ${r} 0 1 0 ${r} 0 Z M ${r - 16} 0 A ${r - 16} ${r - 16} 0 1 1 ${-(r - 16)} 0 A ${r - 16} ${r - 16} 0 1 1 ${r - 16} 0 Z`, fill: GOLD, evenodd: true, lip: 0.6, thick: 0.6},
   {d: "M 30 0 A 30 30 0 1 0 -30 0 A 30 30 0 1 0 30 0 Z", fill: GOLD, lip: 0.7},
   {d: "M 13 0 A 13 13 0 1 0 -13 0 A 13 13 0 1 0 13 0 Z", fill: LACQ, lip: 0.4, thick: 0.4},
 ];
 // Krishna's halo as a cut-paper prabhavali: a ring of flame petals, then three discs, turning very slowly.
-const halo = (cx: number, cy: number, f: number): CardItem[] => {
+export const halo = (cx: number, cy: number, f: number): CardItem[] => {
   const rot = f * 0.0012, petals: CardItem[] = Array.from({length: 28}, (_, i) => {
     const a = rot + (i / 28) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), r0 = 118, r1 = i % 2 ? 150 : 168, w = 0.085;
     const p = (r: number, da: number) => `${(cx + Math.cos(a + da) * r).toFixed(1)} ${(cy + Math.sin(a + da) * r).toFixed(1)}`;
@@ -99,22 +99,22 @@ const PaperRig: React.FC<{f: number; pose: "arrive" | "teach"; light: P2; depth?
 };
 
 // ---------- the theatre ----------
-const X0 = -320, X1 = W + 320;
-type Band = [number, string, string, number];
+export const X0 = -320, X1 = W + 320;
+export type Band = [number, string, string, number];
 const BANDS: Band[] = [[160, "#2B2052", "#36285E", 11], [290, "#56305F", "#663667", 12], [410, "#93405A", "#A4485A", 13], [505, "#C6553F", "#D3633F", 14], [592, "#EC9A4C", "#F6B65E", 15]];
-const BANDS2: Band[] = [[150, "#2B2052", "#36285E", 11], [338, "#56305F", "#663667", 12], [440, "#93405A", "#A4485A", 13], [522, "#C6553F", "#D3633F", 14], [598, "#EC9A4C", "#F6B65E", 15]];
+export const BANDS2: Band[] = [[150, "#2B2052", "#36285E", 11], [338, "#56305F", "#663667", 12], [440, "#93405A", "#A4485A", 13], [522, "#C6553F", "#D3633F", 14], [598, "#EC9A4C", "#F6B65E", 15]];
 // clouds per band index: [cx, cy, width] (cy relative to the first-shot band positions)
-const CLOUDS: Record<number, [number, number, number][]> = {1: [[260, 372, 300], [1500, 360, 360]], 2: [[820, 478, 260], [2000, 470, 240]], 3: [[-60, 560, 280], [1260, 566, 220]]};
+export const CLOUDS: Record<number, [number, number, number][]> = {1: [[260, 372, 300], [1500, 360, 360]], 2: [[820, 478, 260], [2000, 470, 240]], 3: [[-60, 560, 280], [1260, 566, 220]]};
 // Kans grass on the plain (in clumps) and along the near grass (x, y, height, lean); puppet time sways the near ones.
-const plainPlumes = (seed: number): [number, number, number, number][] => {
+export const plainPlumes = (seed: number): [number, number, number, number][] => {
   const out: [number, number, number, number][] = [];
   for (let c = 0; c < 16; c++) { const cx = X0 + 80 + rnd(c, seed + 300) * (X1 - X0 - 160), cy = 790 + rnd(c, seed + 301) * 190, sc = 0.5 + (cy - 790) / 190;
     for (let k = 0; k < 3; k++) out.push([cx + (k - 1) * 7 * sc, cy, (58 + rnd(k + c * 4, seed + 302) * 30) * sc, (k - 1) * 0.35 + (rnd(k + c * 4, seed + 303) - 0.5) * 0.3]); }
   return out;
 };
-const grassPlumes = (seed: number, y: number, t: number): [number, number, number, number][] =>
+export const grassPlumes = (seed: number, y: number, t: number): [number, number, number, number][] =>
   Array.from({length: 34}, (_, i) => [X0 - 100 + i * 78 + rnd(i, seed + 310) * 40, y - 10, 70 + rnd(i, seed + 311) * 50, -0.1 + Math.sin(t / 26 + i) * 0.12]);
-const INKS = ["#B9733C", "#C9B48A", "#9C3E36", "#A9843E", "#6E4A7A"];
+export const INKS = ["#B9733C", "#C9B48A", "#9C3E36", "#A9843E", "#6E4A7A"];
 const L: React.FC<{cam: number; par: number; children: React.ReactNode}> = ({cam, par, children}) =>
   <g transform={`translate(${(-cam * par).toFixed(1)} 0)`}>{children}</g>;
 

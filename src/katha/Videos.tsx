@@ -10,6 +10,7 @@ import {KitSheet} from "./KitSheet";
 import {ManuscriptVerse, MVerse} from "./manuscript";
 import {InkLake} from "./ink";
 import {VerseShort, SW, SH} from "./short";
+import {PaperSample, PAPER_N} from "./PaperSample";
 import v634 from "../../public/katha/dev/v634.json";
 
 // 16 Nov 2026 runway pieces (INNER_CHARIOT_PLAN_DEC_JAN.md): the palm-leaf verse card, the ink layer, the 9:16 Short.
@@ -50,6 +51,8 @@ export const KathaCompositions: React.FC = () => (
     <Composition id="KT-dev-ink" component={DevInk as any} defaultProps={{w: 1920, h: 1080}} durationInFrames={330} fps={FPS} width={1920} height={1080}/>
     <Composition id="KT-dev-ink-tall" component={DevInk as any} defaultProps={{w: SW, h: SH}} durationInFrames={330} fps={FPS} width={SW} height={SH}/>
     <Composition id="KT-short-dev" component={VerseShort as any} defaultProps={SHORT_634} durationInFrames={570} fps={FPS} width={SW} height={SH}/>
+    {/* 6 Dec 2026: the layered paper cutout look test (PaperSample.tsx, paper.tsx) */}
+    <Composition id="KT-paper-sample" component={PaperSample} durationInFrames={PAPER_N} fps={FPS} width={1920} height={1080}/>
     <Composition id="KATHA-dev" component={KathaDev as any} defaultProps={{scene: {type: "chariot", pose: "teach"}, sec: 8}} durationInFrames={900} fps={FPS} width={1920} height={1080}/>
   </>
 );

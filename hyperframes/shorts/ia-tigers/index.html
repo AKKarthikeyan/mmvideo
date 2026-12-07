@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- Indica Atlas · Not Where You Think · "7 in 10 wild tigers live in India. But where?" PAPER DIORAMA (7 Dec 2026).
+     Re-made from the India Ledger sample il-tiger at AK's word: for Indica Atlas, bigger paper tigers, more paper feel, a
+     stronger opening, less text on screen. Same approved lines and voice. The picture is a 3D paper model
+     (shared/lib/paper3d.js): India's states as card tiles (tools/paper_states.py; community boundaries showing India's full
+     official outline: swap in Survey of India before publishing), a stepped paper mount around the outline (tools/paper_mount.py;
+     a frame, not sea, no neighbours or borders drawn), paper tigers, and tiger reserves as green paper islands.
+     Facts and sources: MMVideo docs/india_ledger/il-tiger/il-tiger_SCRIPT_DRAFT.md; sources are in the kit description.
+     1 paper tiger = about 300 tigers (2022 count 3,682 -> 12 figures; MP 3, KA 2, UK 2, MH 1 from PIB 29 Jul 2023, the other 4
+     at reserves in other tiger states; positions approximate). Reserves: 58, total area 84,500 km2 (PIB 28 Jul 2026) drawn to
+     scale after "Together"; drawn larger before it and in b7; individual sizes and positions approximate (said in the kit). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Indica Atlas: where India's tigers live (paper)</title>
+    <script type="importmap">{ "imports": { "three": "./assets/lib/three.module.min.js" } }</script>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/hf.js"></script>
+    <script src="assets/lib/shorts.js"></script>
+    <script src="story.js"></script>
+    <script src="assets/data/states.js"></script>
+    <script src="assets/data/mount.js"></script>
+    <link rel="stylesheet" href="assets/css/shorts.css" />
+    <style>
+      #root { --acc: #f2b233; background: #0a1626; }
+      #gl { position: absolute; left: 0; top: 0; }
+      #scrimT { height: 560px; background: linear-gradient(rgba(7, 16, 28, 0.86), rgba(7, 16, 28, 0.55) 50%, rgba(7, 16, 28, 0)); }
+      .tag { position: absolute; left: 0; top: 0; font: 700 38px/1 Oswald, sans-serif; letter-spacing: 0.05em; color: #07090d; background: #f7f3ea; padding: 8px 14px 9px;
+        white-space: nowrap; opacity: 0; box-shadow: 4px 6px 0 rgba(4, 8, 14, 0.5); }
+      .tag small { display: block; font: 600 28px/1 Inter, sans-serif; letter-spacing: 0.01em; margin-top: 6px; color: #2a2f38; }
+      .tag.tig { background: #e8892c; color: #14161a; } .tag.tig small { color: #33240f; }
+      .tag.grey { background: #57544f; color: #f7f3ea; } .tag.grey small { color: #ebe7df; }
+      .tag.acc { background: #f2b233; } .tag.acc small { color: #33270a; }
+      .tag.grn { background: #1f7650; color: #ffffff; } .tag.grn small { color: #ffffff; }
+      .tag.hero { font-size: 56px; padding: 10px 18px 12px; }
+      #pct { position: absolute; left: 64px; top: 250px; opacity: 0; }
+      #pct .big { position: static; display: block; font-size: 190px; line-height: 1; }
+      #pct .lab { position: static; display: block; font-size: 42px; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.100" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="scrimT" data-layout-ignore></div>
+      <div id="scrimB" data-layout-ignore></div>
+      <div id="vig" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <div class="kicker">INDICA ATLAS · NOT WHERE YOU THINK</div>
+      <div id="pct"><span class="big">2.56%</span><span class="lab">OF INDIA'S LAND</span><span class="lab">ALL 58 RESERVES, TO SCALE</span></div>
+      <div id="tags"></div>
+      <div id="capband"></div>
+    </div>
+    <script>
+      window.__sh = SH.init();
+      window.__timelines.main = window.__sh.H.tl;
+    </script>
+    <script type="module">
+      import * as THREE from "three";
+      import * as P3 from "./assets/lib/paper3d.js";
+      const { H, B, A, caps, S } = window.__sh, Z = HF.ease, F = HF.fade, C = HF.clamp01, L = HF.lerp;
+      const $ = (id) => document.getElementById(id), D = S.dur, ST = window.STATES, MOUNT = window.MOUNT;
+      const mk = (id, cls, html) => { const el = document.createElement("div"); el.id = id; el.className = "tag " + cls; el.innerHTML = html; $("tags").appendChild(el); return el; };
+      mk("tIndia", "tig hero", "INDIA"); mk("tWorld", "grey", "REST OF THE WORLD");
+      mk("tUnit", "", "1 PAPER TIGER ≈ 300 TIGERS<small>2022 count</small>");
+      mk("tMP", "tig", "MADHYA PRADESH<small>785 tigers</small>"); mk("tKA", "tig", "KARNATAKA<small>563 tigers</small>");
+      mk("tUK", "tig", "UTTARAKHAND<small>560 tigers</small>"); mk("tMH", "tig", "MAHARASHTRA<small>444 tigers</small>");
+      mk("tCorb", "acc", "CORBETT<small>260 tigers · illustration</small>");
+      mk("tKaw", "grey", "KAWAL<small>Telangana</small>"); mk("tSat", "grey", "SATKOSIA<small>Odisha</small>"); mk("tSah", "grey", "SAHYADRI<small>Maharashtra</small>");
+      mk("tTara", "acc", "OPERATION TARA<small>tigresses from Tadoba · illustration</small>"); mk("tTad", "tig", "TADOBA");
+
+      // ---------- timing ----------
+      const tLive = A("b1", "live in India"), tNot = B("b2"), tTwo = B("b3"), tMP = A("b3", "Madhya Pradesh"), tMost = B("b4"), tRes = B("b5"),
+        tTog = A("b5", "Together"), tCorb = B("b6"), tLast = B("b7"), tKaw = A("b7", "Kawal"), tNow = B("b8"), tRem = B("b9");
+
+      // ---------- scene: km units, x east, y north (local), world = (x, height, -y) ----------
+      const loc = (lon, lat) => [(lon - ST.lon0) * ST.kx, (lat - ST.lat0) * ST.ky];
+      const W = (p, h = 0) => new THREE.Vector3(p[0], h, -p[1]);
+      const renderer = P3.renderer($("gl"), 1080, 1920, { exposure: 1.0 });
+      const scene = new THREE.Scene(); scene.background = new THREE.Color("#0a1626");
+      const camera = new THREE.PerspectiveCamera(32, 1080 / 1920, 5, 60000);
+      camera.setViewOffset(1080, 1920, 0, 170, 1080, 1920);          // the target sits at y = 790 px, above the captions
+      scene.add(new THREE.HemisphereLight(0xfff8ec, 0x24303e, 1.2));
+      const sun = new THREE.DirectionalLight(0xfff0d8, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+      const SUN = new THREE.Vector3(-0.62, 0.58, 0.5).normalize(); scene.add(sun, sun.target);   // a low lamp: long, strong shadows
+      const fill = new THREE.DirectionalLight(0xdfe8f2, 0.3); fill.position.set(3000, 2000, -3000); scene.add(fill);
+
+      // the desk: navy paper
+      const desk = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), P3.paper("#0e1d31", { repeat: 1 / 600, glow: 0.12 }));
+      desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+
+      const shp = (rings) => { const pts = (r) => { const a = []; for (let i = 0; i < r.length; i += 2) a.push(new THREE.Vector2(r[i], r[i + 1])); return a; };
+        const s = new THREE.Shape(pts(rings[0])); rings.slice(1).forEach((h) => s.holes.push(new THREE.Path(pts(h)))); return s; };
+      const flat = (m, y) => { m.rotation.x = -Math.PI / 2; m.position.y = y; scene.add(m); return m; };
+      // a stepped paper mount: three navy sheets, cut wider than India, each a step higher (outermost first)
+      const MR = 15, MC = [["#13273f", "#3a5f8c"], ["#1d3a5d", "#4a74a6"], ["#2a5080", "#6a95c6"]];
+      MOUNT.slice().reverse().forEach((lv, k) => flat(P3.card(lv.polys.map(shp), { depth: MR, color: MC[k][0], edge: MC[k][1], glow: 0.1, repeat: 1 / 250 }), k * MR));
+      // India: a thick base card (the outline), then one tile per state, each a slightly different thickness, light cut edges
+      const BASE = 3 * MR, PL = 14, TL = 13, TOP = BASE + PL + TL + 3;
+      flat(P3.card(ST.outline.map(shp), { depth: PL, color: "#c2ad80", edge: "#e8dcc0", glow: 0.12, repeat: 1 / 250 }), BASE);
+      const TINTS = ["#efe5cf", "#e6d9bd", "#dccdab", "#e9ddc3"];
+      ST.states.forEach((s, i) => { s.jit = Math.round(6 * P3.rnd(i, 5)); s.top = BASE + PL + TL + s.jit;
+        s.tile = flat(P3.card(s.polys.map(shp), { depth: TL + s.jit, color: TINTS[i % 4], edge: "#fffaf0", glow: 0.14, repeat: 1 / 250 }), BASE + PL); });
+      const SID = {}; ST.states.forEach((s) => { SID[s.n] = s; });
+      // the paper surface height at a point (which tile it falls on)
+      const inRing = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+        const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      const topAt = (p) => { for (const s of ST.states) for (const pl of s.polys) if (inRing(pl[0], p[0], p[1])) return s.top; return BASE + PL + TL; };
+
+      // the four tiger states rise as striped orange stacks, one sheet for about 80 tigers
+      const SH4 = [["Madhya Pradesh", 785, "tMP"], ["Karnataka", 563, "tKA"], ["Uttarakhand", 560, "tUK"], ["Maharashtra", 444, "tMH"]], SHEET = 22;
+      const stacks = SH4.map(([n, v, tag], si) => { const s = SID[n], k = Math.round(v / 80), sheets = [];
+        for (let j = 0; j < k; j++) { const stripe = j % 3 === 2 && j < k - 1, c = stripe ? "#2a2520" : j % 2 ? "#ef9a45" : "#e8892c";
+          const m = P3.card(s.polys.map(shp), { depth: SHEET, color: c, edge: stripe ? "#5a5047" : "#f8c891", glow: 0.16, repeat: 1 / 250 });
+          m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); sheets.push(m); }
+        return { n, v, tag, sheets, c: s.c, si, base: s.top }; });
+
+      // ---------- paper tigers: a die-cut card with a cream backing, stripes, a white muzzle; turned to the camera ----------
+      const P = (a) => a.map(([x, y]) => new THREE.Vector2(x - 50, y));
+      const OUT = [[0, 40], [4, 47], [9, 48], [12, 44], [16, 38], [22, 40], [40, 41], [58, 41], [66, 44], [70, 48], [71, 54], [75, 52], [79, 53],
+        [83, 55], [85, 51], [89, 49], [94, 45], [99, 39], [98, 35], [94, 33], [90, 30], [84, 28], [81, 22], [81, 0], [75, 0], [74, 18], [69, 18], [68, 0], [62, 0], [61, 19],
+        [38, 19], [36, 0], [30, 0], [28, 17], [24, 17], [22, 0], [16, 0], [15, 26], [14, 33], [10, 37], [6, 42], [3, 41], [1, 37]];
+      const tigerShape = new THREE.Shape(P(OUT));
+      const backShape = new THREE.Shape(P(OUT.map(([x, y]) => [50 + (x - 50) * 1.07, y * 1.07 - 1.2])));
+      const stripeShapes = [26, 33, 40, 47, 54, 61].map((x, i) => new THREE.Shape(P([[x - 2.6, 40.6], [x + 2.6, 40.6], [x + 0.8, 40.6 - (i % 2 ? 11 : 15)]])))
+        .concat([new THREE.Shape(P([[77, 51.5], [80, 51.5], [78.6, 46]])), new THREE.Shape(P([[4.5, 45.5], [7.5, 47.6], [7.4, 43]])), new THREE.Shape(P([[72, 24], [72, 34], [68, 30]]))]);
+      const muzzle = P3.ellipseShape(4.6, 3.4, 0, 1); const eye = P3.ellipseShape(1.3, 1.3, 0, 1);
+      function tigerTemplate(body, edge, ink, back) {
+        const g = new THREE.Group();
+        const bk = P3.card([backShape], { depth: 3, color: back, edge: "#ffffff", glow: 0.22, repeat: 1 / 40 }); bk.position.z = -3; g.add(bk);
+        g.add(P3.card([tigerShape], { depth: 5, color: body, edge, glow: 0.2, repeat: 1 / 40 }));
+        const st = P3.card(stripeShapes, { depth: 0.6, color: ink, glow: 0.1, repeat: 1 / 40, cast: false }); st.position.z = 5.02; g.add(st);
+        const mz = P3.card([muzzle], { depth: 0.6, color: "#f7f0e2", glow: 0.25, repeat: 1 / 40, cast: false }); mz.position.set(44, 35.5, 5.02); g.add(mz);
+        const ey = P3.card([eye], { depth: 0.8, color: ink, repeat: 1 / 40, cast: false }); ey.position.set(38.5, 44, 5.05); g.add(ey);
+        return g; }
+      const TIG = tigerTemplate("#e8892c", "#f6c08a", "#22201c", "#f7efdc"), GREY = tigerTemplate("#a7a49c", "#cfccc4", "#6e6b65", "#e9e6df");
+      const token = (tpl) => { const g = new THREE.Group(), m = tpl.clone(); g.add(m); scene.add(g); return g; };
+      const placeTok = (g, p, h, s, o, az) => { g.visible = o > 0.02 && s > 0.001; if (!g.visible) return; g.position.copy(W(p, h)); g.scale.setScalar(s); g.rotation.y = az; };
+
+      // reserves (58, NTCA list; positions approximate). [name, lon, lat]
+      const RES = [["Bandipur", 76.5, 11.75], ["Corbett", 78.85, 29.55], ["Amrabad", 78.75, 16.35], ["Dudhwa", 80.65, 28.5], ["Kanha", 80.6, 22.3], ["Manas", 91.0, 26.7],
+        ["Melghat", 77.2, 21.45], ["Palamau", 84.1, 23.85], ["Ranthambore", 76.45, 26.0], ["Simlipal", 86.35, 21.85], ["Sundarbans", 88.85, 21.95], ["Periyar", 77.15, 9.45],
+        ["Sariska", 76.4, 27.35], ["Buxa", 89.6, 26.65], ["Indravati", 80.75, 19.0], ["Namdapha", 96.6, 27.4], ["Nagarjunsagar-Srisailam", 79.0, 15.9], ["Pench (MP)", 79.35, 21.8],
+        ["Tadoba-Andhari", 79.35, 20.25], ["Bandhavgarh", 81.0, 23.65], ["Panna", 80.0, 24.65], ["Dampa", 92.4, 23.7], ["Bhadra", 75.6, 13.55], ["Pench (MH)", 79.15, 21.6],
+        ["Pakke", 92.95, 27.15], ["Nameri", 92.8, 26.9], ["Satpura", 78.3, 22.5], ["Anamalai", 77.05, 10.35], ["Udanti-Sitanadi", 82.2, 20.2], ["Satkosia", 84.85, 20.6],
+        ["Kaziranga", 93.4, 26.6], ["Achanakmar", 81.75, 22.5], ["Kali", 74.6, 15.1], ["Sanjay-Dubri", 81.9, 24.05], ["Mudumalai", 76.6, 11.55], ["Nagarhole", 76.15, 12.05],
+        ["Parambikulam", 76.75, 10.45], ["Sahyadri", 73.8, 17.3], ["Biligiri Ranganatha", 77.15, 11.95], ["Kawal", 78.95, 19.15], ["Sathyamangalam", 77.25, 11.6],
+        ["Mukundra Hills", 75.85, 24.85], ["Navegaon-Nagzira", 80.1, 21.05], ["Pilibhit", 80.0, 28.65], ["Bor", 78.6, 21.0], ["Rajaji", 78.15, 30.05], ["Orang", 92.3, 26.55],
+        ["Kamlang", 96.3, 27.8], ["Srivilliputhur-Megamalai", 77.5, 9.75], ["Ramgarh Vishdhari", 75.5, 25.4], ["Guru Ghasidas-Tamor Pingla", 82.4, 23.7], ["Ranipur", 80.9, 25.15],
+        ["Veerangana Durgavati", 79.5, 23.55], ["Dholpur-Karauli", 77.5, 26.55], ["Ratapani", 77.75, 22.95], ["Madhav", 77.7, 25.45], ["Valmiki", 84.1, 27.35], ["Kalakad-Mundanthurai", 77.35, 8.6]];
+      const ri = (n) => RES.findIndex((r) => r[0] === n), iCorb = ri("Corbett"), iKaw = ri("Kawal"), iSat = ri("Satkosia"), iSah = ri("Sahyadri"), iTad = ri("Tadoba-Andhari");
+      const rr = RES.map((_, i) => 0.7 + 0.6 * P3.rnd(i, 9)), rk = Math.sqrt(84500 / Math.PI / rr.reduce((a, r) => a + r * r, 0));
+      const GRN = P3.paper("#2f8a63", { glow: 0.18, repeat: 1 / 60 }), GRNe = P3.paper("#a9dcc0", { glow: 0.2, repeat: 1 / 60 });
+      const GRY = P3.paper("#9a978f", { glow: 0.18, repeat: 1 / 60 }), GRYe = P3.paper("#d6d2c9", { glow: 0.2, repeat: 1 / 60 });
+      const ISL = 5;   // island thickness
+      const islands = RES.map(([n, lo, la], i) => { const m = P3.card([P3.ellipseShape(1, 1, 0.12, i + 1)], { depth: 1, mats: [GRN, GRNe] });
+        m.rotation.x = -Math.PI / 2; scene.add(m); const p = loc(lo, la); return { m, p, r: rr[i] * rk, top: topAt(p) + 0.4 }; });
+      // paper tigers on the map: 12, each about 300 tigers (MP 3, KA 2, UK 2, MH 1, the other states 4). [lon, lat, state stack index or -1]
+      const TOK = [[80.6, 22.4, 0], [78.0, 23.4, 0], [81.3, 24.3, 0],
+        [76.3, 12.1, 1], [75.3, 14.2, 1],
+        [78.4, 30.1, 2], [79.6, 29.4, 2],
+        [79.35, 20.2, 3],
+        [77.1, 11.2, -1], [93.2, 26.6, -1], [80.5, 28.2, -1], [76.9, 9.6, -1]];
+      const MS = 4.8, GS = 3.0;
+      const toks = TOK.map(([lo, la, s], i) => { const p = loc(lo, la); return { g: token(TIG), p, s, i, top: topAt(p) }; });
+      const forests = TOK.map(([lo, la], i) => { const m = P3.card([P3.ellipseShape(1, 1, 0.16, i + 7)], { depth: 1, color: "#3f9467", edge: "#a9dcc0", glow: 0.18, repeat: 1 / 60 });
+        m.rotation.x = -Math.PI / 2; scene.add(m); return m; });
+      // b1: ten big paper tigers on a paper stage south of India: 7 orange (India), 3 grey (the rest of the world).
+      // The seven orange ones are seven of the map's tigers: they hop to their places, and back again for the loop.
+      const GY = -2190, GB = GY + 200, GF = GY - 200, GX = [-540, -270, 0, 270, 540];
+      const grid = [...GX.map((x) => [x, GB]), ...GX.map((x) => [x, GF])];
+      const HOPTO = [4, 1, 5, 0, 9, 8, 7];         // back row, west to east, then the front row's two
+      HOPTO.forEach((ti, k) => { toks[ti].hop = k; });
+      const greys = [7, 8, 9].map((k) => ({ g: token(GREY), p: grid[k] }));
+      const STG = 9, stage = (() => { const w = 760, y0 = GF - 260, y1 = GB + 170, r = 60, s = new THREE.Shape();
+        s.moveTo(-w + r, y0); s.lineTo(w - r, y0); s.quadraticCurveTo(w, y0, w, y0 + r); s.lineTo(w, y1 - r); s.quadraticCurveTo(w, y1, w - r, y1);
+        s.lineTo(-w + r, y1); s.quadraticCurveTo(-w, y1, -w, y1 - r); s.lineTo(-w, y0 + r); s.quadraticCurveTo(-w, y0, -w + r, y0);
+        const m = P3.card([s], { depth: 1, color: "#e9dfc8", edge: "#fffaf0", glow: 0.14, repeat: 1 / 250 }); m.rotation.x = -Math.PI / 2; scene.add(m); return m; })();
+      // b6: Corbett close up: paper trees and a crowd of small tigers (illustration)
+      const treeCrown = P3.ellipseShape(4.2, 4.6, 0.1, 3), trunk = new THREE.Shape([new THREE.Vector2(-0.7, 0), new THREE.Vector2(0.7, 0), new THREE.Vector2(0.7, 5), new THREE.Vector2(-0.7, 5)]);
+      const CP = islands[iCorb].p, CR = islands[iCorb].r, CT = islands[iCorb].top + ISL;
+      const trees = Array.from({ length: 34 }, (_, i) => { const g = new THREE.Group(), cr = P3.card([treeCrown], { depth: 0.5, color: i % 2 ? "#2e7a52" : "#3c8d5f", glow: 0.2, repeat: 1 / 20 });
+        cr.position.y = 8; const tr = P3.card([trunk], { depth: 0.5, color: "#7a5a3a", glow: 0.15, repeat: 1 / 20 }); g.add(cr, tr); scene.add(g);
+        const a = P3.rnd(i, 21) * Math.PI * 2, d = Math.sqrt(P3.rnd(i, 22)) * CR * 0.92; return { g, p: [CP[0] + Math.cos(a) * d, CP[1] + Math.sin(a) * d], s: 0.45 + 0.3 * P3.rnd(i, 23) }; });
+      const crowd = Array.from({ length: 26 }, (_, i) => { const a = P3.rnd(i, 31) * Math.PI * 2, d = Math.sqrt(P3.rnd(i, 32)) * CR * 0.75;
+        return { g: token(TIG), p: [CP[0] + Math.cos(a) * d, CP[1] + Math.sin(a) * d] }; });
+      // b8: a paper crate on a dotted route from Tadoba to Sahyadri (illustration)
+      const crate = new THREE.Group(); { const box = P3.card([new THREE.Shape([new THREE.Vector2(-15, 0), new THREE.Vector2(15, 0), new THREE.Vector2(15, 22), new THREE.Vector2(-15, 22)])], { depth: 20, color: "#b98450", edge: "#dcb68a", glow: 0.18, repeat: 1 / 30 });
+        box.position.z = -10; crate.add(box); [-9, 0, 9].forEach((x) => { const s = P3.card([new THREE.Shape([new THREE.Vector2(x - 1.4, 1), new THREE.Vector2(x + 1.4, 1), new THREE.Vector2(x + 1.4, 21), new THREE.Vector2(x - 1.4, 21)])], { depth: 0.8, color: "#2a2520", repeat: 1 / 30, cast: false });
+        s.position.z = 10.05; crate.add(s); }); scene.add(crate); }
+      const TP = islands[iTad].p, SP = islands[iSah].p, NDASH = 16;
+      const dashes = Array.from({ length: NDASH }, (_, k) => { const u0 = k / NDASH, u1 = (k + 0.55) / NDASH, a = [L(TP[0], SP[0], u0), L(TP[1], SP[1], u0)], b = [L(TP[0], SP[0], u1), L(TP[1], SP[1], u1)];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m = new THREE.Mesh(new THREE.BoxGeometry(len, 2, 9), P3.paper("#14161a", { glow: 0.2, repeat: 1 / 30 }));
+        m.position.copy(W(mid, topAt(mid) + 2)); m.rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); m.castShadow = true; scene.add(m); return m; });
+
+      // ---------- camera: [t, target x, target y, distance, azimuth (deg), pitch (deg)] ----------
+      const OPEN0 = [0, GY + 20, 4750, 0, 27], OPEN1 = [0, GY + 20, 4300, 0, 27], MAP = [180, 40, 8600, 0, 52], STK = [60, 120, 8200, -16, 34], FOR = [180, 60, 9000, 0, 56],
+        RESV = [200, 40, 7600, 0, 64], RESW = [180, 120, 10600, 0, 74], CORB = [CP[0], CP[1] - 4, 105, 8, 36], CORBUP = [CP[0], CP[1] - 60, 2200, 4, 52],
+        SOUTH = [-70, -340, 4700, 0, 52], TARA = [-330, -380, 3200, -4, 48];
+      const KEYS = [[0, ...OPEN0], [tLive - 0.2, ...OPEN1], [tNot + 0.7, ...MAP], [tTwo + 0.1, ...MAP], [tTwo + 1.3, ...STK], [tMost - 0.1, ...STK], [tMost + 0.9, ...FOR],
+        [tRes, ...RESV], [tTog, ...RESV], [tTog + 1.1, ...RESW], [tCorb - 0.4, ...RESW], [tCorb + 1.4, ...CORB], [tLast - 0.1, ...CORB], [tLast + 0.75, ...CORBUP], [tLast + 1.7, ...SOUTH],
+        [tNow - 0.1, ...SOUTH], [tNow + 0.8, ...TARA], [tRem - 0.25, ...TARA], [D - 0.05, ...OPEN0], [D, ...OPEN0]];
+      const keyAt = (t) => { let i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++;
+        const a = KEYS[i], b = KEYS[i + 1], u = P3.io((t - a[0]) / Math.max(1e-3, b[0] - a[0]));
+        return a.slice(1).map((v, k) => k === 2 ? Math.exp(L(Math.log(v), Math.log(b[k + 1]), u)) : L(v, b[k + 1], u)); };
+      const scr = (v) => P3.toScreen(v, camera, 1080, 1920);
+      const place = (id, x, y, o) => { const el = $(id); el.style.opacity = o; if (o > 0) { const xs = Math.max(40, Math.min(1080 - 130 - el.offsetWidth, x)), ys = Math.max(250, Math.min(1230 - el.offsetHeight, y));
+        el.style.transform = `translate(${Math.round(xs)}px, ${Math.round(ys)}px)`; } };
+      const above = (id, p) => { const el = $(id); return [p[0] - el.offsetWidth / 2, p[1] - el.offsetHeight - 14]; };
+
+      H.render = (t) => {
+        // ---- camera and the lamp that follows it (shadow box sized to the view)
+        const [tx, ty, dist, az, pitch] = keyAt(t), a = az * Math.PI / 180, p = pitch * Math.PI / 180;
+        camera.position.set(tx + Math.sin(a) * Math.cos(p) * dist, TOP + Math.sin(p) * dist, -ty + Math.cos(a) * Math.cos(p) * dist);
+        camera.near = dist * 0.02; camera.far = dist * 8; camera.updateProjectionMatrix(); camera.lookAt(tx, TOP, -ty); camera.updateMatrixWorld();
+        const box = dist * 0.7, ld = dist * 2;
+        sun.target.position.set(tx, 0, -ty); sun.position.copy(sun.target.position).addScaledVector(SUN, ld);
+        Object.assign(sun.shadow.camera, { left: -box, right: box, top: box, bottom: -box, near: ld * 0.2, far: ld * 2 }); sun.shadow.camera.updateProjectionMatrix();
+        sun.shadow.bias = -0.0004; sun.shadow.normalBias = dist * 0.0006;
+        const inLoop = t >= tRem - 0.4, near = Math.min(1, 1 - P3.fold(t, tCorb + 0.2, 0.5) + P3.fold(t, tLast + 1.0, 0.6));   // the big tigers step aside for the Corbett close-up
+        // ---- b1: the stage and the three grey tigers; they fold away at "But not", and come back for the loop
+        const stU = inLoop ? P3.fold(t, tRem - 0.3, 0.5) : 1 - P3.fold(t, tLive + 0.15, 0.4);
+        const sxy = Math.max(L(0.35, 1, stU), 0.001), yc = (GF - 260 + GB + 170) / 2;
+        stage.visible = stU > 0.01; stage.scale.set(sxy, sxy, Math.max(stU, 0.001) * STG); stage.position.set(0, 0, -yc * (1 - sxy));
+        const stH = STG * stU;
+        greys.forEach((gr, k) => { const o = inLoop ? P3.fold(t, tRem - 0.2 + 0.06 * k, 0.4) : 1 - P3.fold(t, tLive + 0.02 * k, 0.3); placeTok(gr.g, gr.p, stH, GS * o, o, a); });
+        // ---- stacks (b3), sink in b4
+        const stackU = (si) => si < 0 ? 0 : (1 - P3.fold(t, tMost - 0.25, 0.7)) * stacks[si].sheets.reduce((acc, _, j) => acc + P3.fold(t, tTwo + 0.2 + stacks[si].si * 0.25 + j * 0.06, 0.4), 0) * SHEET;
+        stacks.forEach((st) => { const sink = 1 - P3.fold(t, tMost - 0.25, 0.7); let y = st.base;
+          st.sheets.forEach((m, j) => { const u = P3.fold(t, tTwo + 0.2 + st.si * 0.25 + j * 0.06, 0.4) * sink; m.visible = u > 0.01; m.scale.z = Math.max(u, 0.001); m.position.y = y; y += SHEET * u; }); st.top = y; });
+        // ---- the 19 paper tigers: seven hop from the stage at "live in India" (and back for the loop); the rest pop up at "But not"
+        const hop = Z.io2((t - tLive) / 1.0), back = Z.io2((t - tRem + 0.35) / 0.7);
+        toks.forEach((k) => { const mapH = k.top + stackU(k.s);
+          if (k.hop !== undefined) { const u = inLoop ? 1 - back : hop, g = grid[k.hop];
+            const pos = [L(g[0], k.p[0], u), L(g[1], k.p[1], u)], h = L(stH, mapH, u) + Math.sin(Math.PI * u) * 700;
+            placeTok(k.g, pos, h, L(GS, MS, u) * (u > 0.5 ? near : 1), u > 0.5 ? Math.max(near, 0.03) : 1, a); return; }
+          const pop = P3.fold(t, tNot + 0.04 * k.i, 0.35) * (1 - P3.fold(t, tRem - 0.35, 0.3)); placeTok(k.g, k.p, mapH, MS * pop * near, pop * near, a); });
+        // ---- forest under the tigers (b4)
+        forests.forEach((m, i) => { const u = P3.fold(t, tMost + 0.2 + i * 0.02, 0.4) * (1 - P3.fold(t, tRes + 0.2, 0.4)); m.visible = u > 0.01; m.scale.set(160 * u, 160 * u, 3); m.position.set(toks[i].p[0], toks[i].top + 0.2, -toks[i].p[1]); });
+        // ---- reserves (b5 on): pop in large, shrink to scale at "Together", large again for b7; three go grey; Sahyadri green again in b8
+        const big = 1 + 1.6 * (1 - Z.io2((t - tTog) / 0.9)) * (t < tLast ? 1 : 0) + 1.6 * Z.io2((t - tLast) / 0.8) * (t >= tLast ? 1 : 0);
+        const resOut = 1 - P3.fold(t, tRem - 0.35, 0.3);
+        islands.forEach((isl, i) => { const u = P3.fold(t, tRes + 0.1 + i * 0.024, 0.35) * resOut, three = i === iKaw || i === iSat || i === iSah;
+          const greyNow = three && t >= tLast + 0.3 && !(i === iSah && t >= tNow + 1.6), lift = three && t >= tLast ? 10 * Z.io2((t - tLast - 0.3) / 0.5) : 0;
+          isl.m.material = greyNow ? [GRY, GRYe] : [GRN, GRNe]; isl.m.visible = u > 0.01; const r = isl.r * big * u;
+          isl.m.scale.set(Math.max(r, 0.01), Math.max(r, 0.01), three && t >= tLast ? ISL + 2 + lift : ISL); isl.m.position.set(isl.p[0], isl.top, -isl.p[1]); });
+        // ---- Corbett close up (b6)
+        const cIn = F(t, tCorb + 0.7, tLast + 1.1, 0.35);
+        trees.forEach((tr, i) => { const u = P3.fold(t, tCorb + 0.6 + i * 0.012, 0.3) * cIn; placeTok(tr.g, tr.p, CT, tr.s * u, u, a); });
+        crowd.forEach((c, i) => placeTok(c.g, c.p, CT, 0.055 * P3.fold(t, tCorb + 0.8 + i * 0.015, 0.3) * cIn, cIn, a + (P3.rnd(i, 41) - 0.5) * 0.8));
+        // ---- Operation TARA (b8): the route draws, the crate travels (illustration)
+        const ru = Z.io2((t - tNow - 0.1) / 1.1), cu = Z.io2((t - tNow - 0.3) / 1.3), tOn = F(t, tNow, tRem - 0.3, 0.25);
+        dashes.forEach((m, k) => { m.visible = tOn > 0.02 && k / NDASH < ru; });
+        const cp = [L(TP[0], SP[0], cu), L(TP[1], SP[1], cu)];
+        crate.visible = tOn > 0.02 && cu < 0.999; crate.position.copy(W(cp, topAt(cp) + 4 + Math.sin(Math.PI * cu) * 260)); crate.rotation.y = a; crate.scale.setScalar(4.2);
+        renderer.render(scene, camera);
+
+        // ---- tags (HTML over the canvas): only names and numbers
+        const showOpen = (1 - F(t, tLive - 0.1, 99, 0.2)) + F(t, tRem + 0.2, 99, 0.2);
+        const gI = scr(W(grid[2], stH + 175 * GS / 3 + 20)), gW = scr(W(grid[8], 0));
+        place("tIndia", ...above("tIndia", gI), showOpen);
+        place("tWorld", gW[0] - $("tWorld").offsetWidth / 2, gW[1] + 26, (1 - F(t, tLive, 99, 0.2)) + F(t, tRem + 0.2, 99, 0.2));
+        place("tUnit", 64, 250, F(t, tNot + 0.5, tMost, 0.25));
+        stacks.forEach((st, i) => { const q = scr(W(st.c, (st.top || st.base) + 20)), el = $(st.tag), sd = ["r", "l", "u", "l"][i];
+          const xy = sd === "u" ? above(st.tag, [q[0], q[1] - 40]) : sd === "r" ? [q[0] + 90, q[1] - el.offsetHeight / 2] : [q[0] - el.offsetWidth - 90, q[1] - el.offsetHeight / 2];
+          place(st.tag, ...xy, F(t, tMP + 0.22 * i - 0.1, tMost - 0.1, 0.2)); });
+        $("pct").style.opacity = F(t, tTog + 0.6, tCorb - 0.2, 0.25);
+        const pc = scr(W(CP, CT + 30)); place("tCorb", ...above("tCorb", [pc[0], pc[1] - 120]), F(t, tCorb + 1.2, tLast, 0.25));
+        const pk = scr(W(islands[iKaw].p, TOP + 20)), ps = scr(W(islands[iSat].p, TOP + 20)), ph = scr(W(SP, TOP + 20)), pt = scr(W(TP, TOP + 20));
+        const g3 = F(t, tKaw - 0.2, tNow, 0.2);
+        place("tKaw", pk[0] - $("tKaw").offsetWidth / 2, pk[1] + 46, g3); place("tSat", ps[0] - $("tSat").offsetWidth / 2, ps[1] - $("tSat").offsetHeight - 44, g3);
+        $("tSah").className = "tag " + (t >= tNow + 1.6 ? "grn" : "grey");
+        place("tSah", ph[0] - $("tSah").offsetWidth / 2, ph[1] + 46, Math.max(g3, F(t, tNow, tRem - 0.3, 0.2)));
+        place("tTara", 64, 250, F(t, tNow + 0.2, tRem - 0.3, 0.25)); place("tTad", pt[0] - $("tTad").offsetWidth / 2, pt[1] - $("tTad").offsetHeight - 40, F(t, tNow + 0.1, tRem - 0.3, 0.2));
+        caps(t);
+      };
+      document.fonts.ready.then(() => H.ready());
+    </script>
+  </body>
+</html>

@@ -15,7 +15,8 @@ AK's decisions:
 - **6 Dec 2026, rollout.** AK asked how to use the look on the other channels. The plan: Indica Atlas gets paper relief maps, India Ledger gets paper dioramas, and Moat & Margin uses it for story scenes only. AK said "Indica Atlas first". The order after that is India Ledger, then Moat & Margin, one at a time, and only once AK approves the sample before.
 - **Samples so far:**
   - Indica Atlas W4-09 Kedarnath as a paper relief: delivered 6 Dec, waiting for AK's verdict.
-  - India Ledger "Where India's tigers live": script approved 7 Dec, build in progress.
+  - India Ledger "Where India's tigers live": script approved 7 Dec, built 7 Dec (`il-tiger`). On seeing it AK said "Needs changes" and moved it to Indica Atlas.
+  - **Indica Atlas "7 in 10 wild tigers live in India. But where?" (`ia-tigers`): APPROVED by AK, 7 Dec 2026.** This is the first approved paper-look Short; use it as the reference for map Shorts.
 
 AK judges taste. Show AK a sample before rolling the look out on a channel, and never publish anything (AK uploads).
 
@@ -73,6 +74,18 @@ What AK's Kedarnath sample taught:
 - Run it with a Python that has shapely; on the Mini that is `~/docling-env313/bin/python`.
 - The boundaries are community data (datta07/INDIAN-SHAPEFILES). They show India's full official outline, but swap in Survey of India boundaries before publishing.
 
+`hyperframes/tools/paper_mount.py` cuts the stepped paper mount that India sits on: the national outline buffered by 45, 100 and 170 km (shapely, same Python as above). It writes `assets/data/mount.js` (`window.MOUNT`). It is a frame, not sea: no neighbours, no coastline claims.
+
+### What AK's approved tigers Short taught (ia-tigers)
+
+AK's four asks on the first cut were: bigger paper tigers, more paper feel, a stronger opening, less text on screen. What answered them:
+- **Bigger means fewer.** On the whole-India map, figures under about 150 px read as small. Twelve die-cut tigers at about 200 px or more (1 figure = about 300 tigers) read as paper; 37 small ones did not. Use a lower map pitch (about 52 degrees) so the figures stand up.
+- **Hide the map figures in close-ups,** or they fill the frame. Drive this from time (`P3.fold`), never from camera distance, or giant figures flash mid-move.
+- **Paper feel:** a stepped navy mount (three rings, thick, real contrast, or it reads as a glow), state tiles at slightly different heights with a light cut edge, a lower lamp for longer shadows, and a cream backing card behind each die-cut figure.
+- **Opening:** state the hook as objects in the first frame. Ten big tigers on a paper stage, 7 orange and 3 grey; the seven hop onto the map at the line, and hop back at the end so the Short loops.
+- **Less text:** keep only names and numbers on screen. Sources, method notes and "positions approximate" go in the YouTube kit description; keep "illustration" tags on illustrated scenes.
+- **Camera:** when pulling out of a close-up, go up first (an extra key above the spot), then across. A low swoop over the tiles looks wrong.
+
 ## Rules that still apply
 
 - No CC BY-SA images. Pexels, Pixabay and AI images need AK's yes. The paper look is drawn in code, so it needs none.
@@ -86,9 +99,16 @@ What AK's Kedarnath sample taught:
 - `hyperframes/shared/lib/paper3d.js`: the kit.
 - `hyperframes/tools/paper_relief.py`: elevation cut into contour sheets.
 - `hyperframes/tools/paper_states.py`: India cut into state tiles.
+- `hyperframes/tools/paper_mount.py`: the stepped paper mount around India.
+- `hyperframes/shared/lib/ledger_short.js`: India Ledger Short helpers, used by `il-tiger`.
 - `hyperframes/shorts/ia-kedarnath-paper/`: the Indica Atlas sample page, with its relief data. Its voice is the approved ia-kedarnath voice, muxed in after the render.
+- `hyperframes/shorts/ia-tigers/`: **the approved Indica Atlas tigers Short** (page, story, script, YouTube kit, mount and state data). Build: `shorts_build.py story ia-tigers`, `hf.py sync`, `hf.py check ia-tigers`, `hf.py render ia-tigers`, then `shorts_build.py mux ia-tigers` (Indica music bed) and `shorts_build.py kit ia-tigers`.
+- `hyperframes/shorts/il-tiger/`: the first cut, made for India Ledger (voice only). Kept for comparison.
+
+Fonts, CSS and `assets/lib` inside each Short are copied in by `hf.py sync`, so they are not committed. Voice mp3s and renders are not in git either; `shorts_build.py story` remakes the voice from the script (MiniMax, Diligent Man).
 
 ## Where the samples are on the SSD
 
 - Inner Chariot: `Common/Visuals/Samples/Paper cutout (Inner Chariot)/` (v1, v2, v3 and the 3D test, with a README).
-- Indica Atlas: `Indica Atlas/02 Shorts/Paper Look Samples/09_kedarnath_PAPER-SAMPLE_2026-12-06.mp4`, with a README.
+- Indica Atlas: `Indica Atlas/02 Shorts/Paper Look Samples/`, with a README: `09_kedarnath_PAPER-SAMPLE_2026-12-06.mp4` (awaiting AK) and `tigers_PAPER-SAMPLE_2026-12-07.mp4` (approved). The tigers YouTube kit is in `Indica Atlas/04 YouTube Kit/Paper Look Samples - Metadata/`.
+- India Ledger: `MMVideo/out/india_ledger/shorts/paper-samples/6-tigers_PAPER-SAMPLE_2026-12-07.mp4` (the first cut).

@@ -1,0 +1,94 @@
+# The layered paper cutout look, in real 3D
+
+A guide for any Claude (or Codex, Hermes or Gemini) working on AK's channels. Written 7 Dec 2026.
+
+## What it is, and what AK decided
+
+Every part of the picture is a real card, built in three.js:
+- Each card has real thickness, and its cut side is a lighter tint.
+- Paper grain sits in the surface: fibres and soft mottling, drawn from a seeded random function, so every render comes out the same.
+- One lamp casts soft shadows across the cards.
+- Things rise into place like a pop-up book. They ease out, with no bounce.
+
+AK's decisions:
+- **6 Dec 2026, The Inner Chariot.** AK approved the 2D paper look (v3), then saw a real-3D test of the same chariot shot and said "Go with 3D". 3D is now the paper look.
+- **6 Dec 2026, rollout.** AK asked how to use the look on the other channels. The plan: Indica Atlas gets paper relief maps, India Ledger gets paper dioramas, and Moat & Margin uses it for story scenes only. AK said "Indica Atlas first". The order after that is India Ledger, then Moat & Margin, one at a time, and only once AK approves the sample before.
+- **Samples so far:**
+  - Indica Atlas W4-09 Kedarnath as a paper relief: delivered 6 Dec, waiting for AK's verdict.
+  - India Ledger "Where India's tigers live": script approved 7 Dec, build in progress.
+
+AK judges taste. Show AK a sample before rolling the look out on a channel, and never publish anything (AK uploads).
+
+## Two versions of the same look
+
+| | Remotion (React) | HyperFrames (HTML + GSAP) |
+|---|---|---|
+| Use it for | Katha / The Inner Chariot scenes, anything already in Remotion | Shorts and maps (Indica Atlas, India Ledger, Data Kadai) |
+| Branch | `claude/spiritual-channel-research` (commit 5f2dcab) | `claude/paper-look-3d` (this branch) |
+| Code | `src/katha/Paper3D.tsx`, with shapes from `src/katha/paper.tsx` and `src/katha/PaperSample.tsx` | `hyperframes/shared/lib/paper3d.js` |
+| Libraries | `@remotion/three` 4.0.529, `three` 0.187, `@react-three/fiber` 9.8.2 (in package.json on that branch) | three.js from `hyperframes/shared/lib/three.module.min.js` |
+| Render | `npx remotion render <entry> KT-paper-3d out.mp4 --gl=angle`: 330 frames in about 21 s on the Mini | `python3 hyperframes/tools/hf.py sync`, then `check <id>`, then `render <id>`: 35 s of video in about 30 s |
+| Sample | KT-paper-3d (the chariot) | `hyperframes/shorts/ia-kedarnath-paper/` |
+
+Both versions share the same parts: the grain texture, the card materials (face and lighter cut side), the lamp and the tone mapping. paper3d.js is a port of Paper3D.tsx.
+
+## HyperFrames: how to use paper3d.js
+
+1. Load three.js through an import map, then load the module:
+   ```html
+   <script type="importmap">{ "imports": { "three": "./assets/lib/three.module.min.js" } }</script>
+   <script type="module">
+     import * as THREE from "three";
+     import * as P3 from "./assets/lib/paper3d.js";
+   ```
+   `hf.py sync` copies everything in `shared/lib` into each project's `assets/lib`.
+2. Make the renderer: `P3.renderer(canvas, 1080, 1920, { exposure })`. It sets Neutral tone mapping and PCF soft shadows.
+3. Add light. Use one `P3.lamp(scene, { dir, dist, intensity, box, map, target })` for the soft shadows. Add a HemisphereLight and a weak fill light, so the shadow side never goes black.
+4. Make cards with `P3.card(shapes, { depth, color, edge, glow, repeat })`:
+   - `shapes` are THREE.Shape objects in the xy plane, and the card's thickness grows along +z.
+   - `repeat` sets the grain scale: 1/300 means the grain repeats every 300 scene units. Match it to your scene's units.
+   - `P3.paper(color, { glow, repeat })` gives you the bare material.
+   - Ready-made shapes: `P3.ellipseShape(rx, ry, wobble, seed)` and `P3.cloudShape(w, h, seed)`.
+5. Build every mesh once, at load. HyperFrames seeks frames out of order, so `H.render(t)` must set every transform, opacity and camera from `t` alone. Never move anything step by step from one frame to the next. Use `P3.fold(t, at, dur)` for the pop-up rise and `P3.rnd(i, seed)` for any randomness.
+6. Labels are HTML over the canvas. `P3.toScreen(vec3, camera, 1080, 1920)` gives the pixel position. In Shorts, keep tags clear of YouTube's buttons: clamp x to at most `1080 - 130 - width`.
+
+### Paper relief maps from real elevation (Indica Atlas)
+
+`hyperframes/tools/paper_relief.py <lat0> <lat1> <lon0> <lon1> <out.js> --zoom 13 --step 100 --res 15` cuts AWS Terrain Tiles into stacked contour sheets.
+- Run it with `.venv/bin/python` in MMVideo-week4, which has rasterio.
+- It needs `tools/terrain_dem.py`.
+- In the page, `P3.relief(window.RELIEF, { color: (e, i) => ..., plinth })` returns the sheets. It also gives you `top(x, y)` (the paper surface height) and `local(lon, lat)` for placing pins, lakes and paths.
+- `P3.ribbonGeometry(points, R3, { w, lift, u })` lays a paper ribbon on the relief, for rivers, floods and routes.
+
+What AK's Kedarnath sample taught:
+- A sheet every 100 m reads as paper. 150 m looks like cliffs.
+- The top sheets need snow white, and the lamp must be bright, or the whole model reads olive.
+- Cut-paper clouds should be flat and wide. Tall bumps look like tombstones.
+
+### India as paper tiles (India Ledger, Data Kadai)
+
+`hyperframes/tools/paper_states.py <out.js>` turns the district map (`shared/geo/india_districts.js`) into one tile per state.
+- Each tile is cut slightly inside its border, so a seam shows between states.
+- The output also has the national outline for a base card. Units are km.
+- Run it with a Python that has shapely; on the Mini that is `~/docling-env313/bin/python`.
+- The boundaries are community data (datta07/INDIAN-SHAPEFILES). They show India's full official outline, but swap in Survey of India boundaries before publishing.
+
+## Rules that still apply
+
+- No CC BY-SA images. Pexels, Pixabay and AI images need AK's yes. The paper look is drawn in code, so it needs none.
+- Inner Chariot figures keep the Katha no-colour-fill rule. Gold on the figures needs AK's word first.
+- Label illustrations as illustrations, and mark approximate positions as approximate.
+- Keep Shorts content clear of YouTube's top, right and bottom overlays.
+- India Ledger: voice only, no music under the narration.
+
+## Files on this branch
+
+- `hyperframes/shared/lib/paper3d.js`: the kit.
+- `hyperframes/tools/paper_relief.py`: elevation cut into contour sheets.
+- `hyperframes/tools/paper_states.py`: India cut into state tiles.
+- `hyperframes/shorts/ia-kedarnath-paper/`: the Indica Atlas sample page, with its relief data. Its voice is the approved ia-kedarnath voice, muxed in after the render.
+
+## Where the samples are on the SSD
+
+- Inner Chariot: `Common/Visuals/Samples/Paper cutout (Inner Chariot)/` (v1, v2, v3 and the 3D test, with a README).
+- Indica Atlas: `Indica Atlas/02 Shorts/Paper Look Samples/09_kedarnath_PAPER-SAMPLE_2026-12-06.mp4`, with a README.

@@ -8,6 +8,15 @@
   from the matching sample there instead of building from scratch. AK asked for this on 26 Oct 2026.
 - Run `python3 hyperframes/tools/hf.py sync` before checking or rendering a sample; renders go to `out/hyperframes/`.
 - Every visual uses real data with its source on screen; anything illustrative is labelled as such on screen.
+- Industry analysis may use YouTube videos as research sources when needed (AK, 9 Dec 2026). Use them where the
+  documents leave a gap, for example management interviews, earnings-call or investor-day recordings, industry
+  conference talks, regulator or industry-body briefings, and factory or plant tours. Prefer the official channel (the
+  company, regulator, industry body or conference organiser). Log the URL, channel, upload date and timestamp for every
+  point taken. Check any number heard in a video against a filing or report where one exists. If none exists, keep the
+  number and label it on screen as said in the video (speaker, channel, date). Other creators' explainer or commentary
+  videos are for leads and background only, never a cited fact. Never put YouTube footage, audio or thumbnails in our
+  videos (`src/voxplus/LICENSES.md`). This does not change the Indica Atlas "No YouTube" rule in
+  `docs/geo/RESEARCH_RULES.md`.
 - Every Short is built in the Reveal Loop format, `docs/SHORTS_FORMAT.md` (topic test, beat sheet, series per channel).
   The benchmark Shorts to copy from are in `hyperframes/shorts/` (`docs/SHORTS_BENCHMARKS.md`; build with
   `hyperframes/tools/shorts_build.py`).

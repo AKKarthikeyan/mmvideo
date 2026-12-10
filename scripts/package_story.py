@@ -85,6 +85,9 @@ def main():
     print(long_len)
     print(chapters)
     print("wrote", outs[0], outs[1])
+    left = sum(x.count(FILL) + x.count("[AK to fill]") for x in L)
+    if left:
+        print(f"{left} placeholder(s) still to fill. Before upload: python3 scripts/upload_check.py {outs[1]} --channel mm")
 
 
 if __name__ == "__main__":

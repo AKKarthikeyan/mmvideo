@@ -117,6 +117,10 @@ Frame 1 is the subject itself, never text on a plain background (S8 in `shorts_c
   to suggest where a price goes. No buy, sell or target language. Disclaimer on screen ("Educational research, not
   investment advice · not SEBI-registered"; the loop engine adds it). Our own calculations carry "our arithmetic". SEBI
   circular, 29 Jan 2025. **[Official]**
+  *Update 10 Dec 2026:* SEBI's circular of 8 May 2026 ("Norms for Sharing and Usage of Price Data for Educational
+  Purposes", in force from 1 Jul 2026) cut the legal window from three months to **30 days**. Our three months is stricter,
+  so it stays until AK decides otherwise (ANTISLOP_PLAN.md, AK's calls). `scripts/upload_check.py --channel mm` checks the
+  upload text. **[Official]**
 - **O6 No bait.** The hook must be paid off in the Short. YouTube weighs viewer satisfaction, and a hook that lies trains
   the audience to swipe. We build curiosity and payoff, not compulsion: the addiction studies in the Gemini report describe
   harms to viewers, not methods for us. **[Official] [Judgement]**

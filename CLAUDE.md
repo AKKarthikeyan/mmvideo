@@ -14,6 +14,9 @@
 - Shorts and Reels on every channel follow `docs/SHORTS_RULES.md` (AK, 10 Nov 2026; fact-check behind it in
   `docs/SHORTS_FACTCHECK.md`). Write each Short as its own loop script, never a cut-down of long-video beats, and run
   `python3 scripts/shorts_check.py <id>` after the build: fix every FAIL before rendering.
+- Before any upload, on every channel, run `python3 scripts/upload_check.py <kit or description> --channel <mm|ia|il|ma|id>`
+  and fix every FAIL: placeholders ("[AK to fill]") and internal file paths have reached live descriptions
+  (`docs/ANTISLOP_PLAN.md`, 10 Dec 2026).
 - Motion design: the LottieFiles motion-design skill is installed at `.claude/skills/motion-design` (MIT, unmodified;
   AK, 18 Nov 2026). Use it for timing, easing, choreography and the 12 principles. Ignore its "Creator MCP" handoff: our
   MP4s are rendered by HyperFrames or Remotion. Optional libraries (Tweakpane, three.quarks, lottie-web) are in

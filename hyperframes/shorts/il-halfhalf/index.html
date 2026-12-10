@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- India Ledger · Doesn't Add Up · "Up 50%, down 50%. Why you have ₹75". Reveal Loop Short, 1080 x 1920.
+     Pure arithmetic, labelled illustrative on screen: 100 x 1.5 x 0.5 = 75; 100 x 0.5 x 1.5 = 75; 50 x 2 = 100.
+     The formula is quant-trading-math level 4.5 (Jensen / volatility drag), MIT, vendored in darwin-research.
+     The picture is one money column whose height is the rupees, so every step is the same object moving. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>India Ledger: up 50%, down 50%</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/hf.js"></script>
+    <script src="assets/lib/shorts.js"></script>
+    <script src="assets/lib/ledger_short.js"></script>
+    <script src="story.js"></script>
+    <link rel="stylesheet" href="assets/css/shorts.css" />
+    <style>
+      #col { position: absolute; left: 0; top: 0; }
+      #amt { left: 64px; top: 300px; }
+      #amtl { left: 70px; top: 500px; }
+      .pct { position: absolute; left: 64px; top: 590px; font: 700 120px/1 Oswald, sans-serif; white-space: nowrap; opacity: 0; }
+      .pct.up { color: var(--acc); } .pct.dn { color: var(--acc2); }
+      #q { position: absolute; left: 400px; top: 500px; font: 700 300px/1 Oswald, sans-serif; color: var(--acc2); opacity: 0; }
+      #l100 { left: 650px; top: 640px; }
+      #gapl { left: 330px; top: 760px; color: var(--acc2); }
+      #no { left: 120px; top: 840px; }
+      #half { left: 64px; top: 770px; width: 500px; white-space: normal; text-align: right; line-height: 1.1; }
+      .seg { position: absolute; left: 64px; width: 520px; white-space: normal; line-height: 1.1; }
+      #sUp { top: 600px; } #sDn { top: 770px; }
+      .seg b { display: block; font: 700 96px/1 Oswald, sans-serif; }
+      #sUp b { color: var(--acc); } #sDn b { color: var(--acc2); }
+      #avg { left: 64px; top: 600px; }
+      #avg0 { left: 64px; top: 690px; font-size: 150px; }
+      #wal { left: 64px; top: 880px; font-size: 150px; color: var(--acc2); }
+      #note { position: absolute; left: 0; top: 0; width: 300px; height: 136px; background: #cdbfe0; border: 5px solid var(--fg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; box-shadow: 8px 8px 0 rgba(20,22,26,.14); }
+      #note b { font: 700 76px/1 Oswald, sans-serif; color: var(--fg); }
+      #note i { font: 400 28px/1 Plex, monospace; font-style: normal; color: var(--fg); letter-spacing: .06em; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.500" data-width="1080" data-height="1920">
+      <div id="rules" data-layout-ignore></div>
+      <canvas id="col" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="vig" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <div class="kicker">INDIA LEDGER · DOESN'T ADD UP</div>
+      <div class="src" id="srcs" style="top: 166px">
+        <div id="s0">Illustrative: ₹100, not a real investment · 100 × 1.5 × 0.5 = 75 · our arithmetic</div>
+        <div id="s1">A 50% fall takes half of ₹150 (₹75); a 50% rise added half of ₹100 (₹50) · our arithmetic</div>
+        <div id="s2">Either order: 100 × 0.5 × 1.5 = 75 · from ₹50, ₹100 needs +100% · our arithmetic</div>
+        <div id="s3">Illustrative · our arithmetic · Educational research, not investment advice · not SEBI-registered</div>
+      </div>
+      <div id="note"><b>₹100</b><i>ILLUSTRATIVE</i></div>
+      <div class="big" id="amt">₹100</div>
+      <div class="lab mut" id="amtl">YOUR MONEY (ILLUSTRATIVE)</div>
+      <div class="pct up" id="pUp">+50%</div>
+      <div class="pct dn" id="pDn">−50%</div>
+      <div class="pct up" id="pUp2">+100%</div>
+      <div id="q">?</div>
+      <div class="lab" id="l100">₹100?</div>
+      <div class="lab" id="gapl">−₹25</div>
+      <div class="stamp" id="no">NOT ₹100</div>
+      <div class="lab" id="half">HALF OF ₹150<br />= ₹75</div>
+      <div class="lab seg" id="sUp"><b>+₹50</b>UP 50% OF ₹100</div>
+      <div class="lab seg" id="sDn"><b>−₹75</b>DOWN 50% OF ₹150</div>
+      <div class="lab" id="avg">+50% AND −50%: AVERAGE</div>
+      <div class="big acc" id="avg0">0%</div>
+      <div class="big" id="wal">−25%</div>
+      <div id="capband"></div>
+    </div>
+    <script>
+      LS.init();
+      const { H, B, E, A, caps, S } = SH.init(), Z = HF.ease, F = HF.fade, C = HF.clamp01, L = HF.lerp, on = LS.on;
+      window.__timelines.main = H.tl;
+      const $ = (id) => document.getElementById(id), D = S.dur;
+      // the column: rupees -> pixels, base line at y = BASE
+      const BASE = 1180, PX = 4.6, X0 = 600, W = 280, yOf = (r) => BASE - r * PX;
+      const tUp = A("b1", "goes up"), tFall = B("b2"), tWhere = A("b2", "Where are"), tB3 = B("b3"), tBack = A("b3", "Back to a hundred"),
+        tNo = B("b4"), t75 = A("b4", "seventy five"), tB5 = B("b5"), tBig = A("b5", "a bigger"), tB6 = B("b6"), tDn6 = A("b6", "Down fifty was"),
+        tB7 = B("b7"), tDF = A("b7", "Down first"), tStill = A("b7", "Still seventy"), tB8 = B("b8"), tFF = A("b8", "fifty percent fall"),
+        tHP = A("b8", "a hundred percent"), tB9 = B("b9"), tWal = A("b9", "Your wallet"), tOne = A("b9", "So, one more");
+      // rupees in the column at time t: a chain of eased moves, each landing on its spoken phrase
+      const MOVES = [[tUp, 100, 150, 0.8], [tFall, 150, 75, 0.8], [tB7, 75, 100, 0.35], [tDF, 100, 50, 0.6], [tStill, 50, 75, 0.6],
+        [tB8, 75, 50, 0.45], [tHP, 50, 100, 0.9], [tWal, 100, 75, 0.7], [tOne, 75, 100, 0.8]];
+      function rupees(t) {
+        let v = 100;
+        for (const [t0, a, b, d] of MOVES) if (t >= t0) v = L(a, b, Z.io2((t - t0) / d));
+        return v;
+      }
+      const g = $("col").getContext("2d"), K = LS.C;
+      function rect(y0, y1, fill, stroke, dash) {
+        g.save(); if (dash) g.setLineDash(dash);
+        if (fill) { g.fillStyle = fill; g.fillRect(X0, y0, W, y1 - y0); }
+        if (stroke) { g.strokeStyle = stroke; g.lineWidth = 5; g.strokeRect(X0, y0, W, y1 - y0); }
+        g.restore();
+      }
+      H.render = (t) => {
+        g.clearRect(0, 0, 1080, 1920);
+        const v = rupees(t), top = yOf(v);
+        // ghost of the ₹150 peak while the "bigger number" is explained
+        const gh = F(t, tB5, tB7 - 0.1, 0.25);
+        if (gh > 0) { g.globalAlpha = gh; rect(yOf(150), BASE, null, K.muted, [14, 10]); g.globalAlpha = 1; }
+        // the column itself
+        rect(top, BASE, K.acc, K.ink);
+        g.fillStyle = K.ink; g.fillRect(540, BASE, 420, 6);
+        // b6: what +50% added (green, on ₹100) and what -50% took (red, from ₹150)
+        const gUp = F(t, tB6, tDn6 - 0.05, 0.2), gDn = F(t, tDn6, tB7 - 0.1, 0.2);
+        if (gUp > 0) { g.globalAlpha = gUp; rect(yOf(150), yOf(100), "rgba(14,124,102,.35)", K.acc, [10, 8]); g.globalAlpha = 1; }
+        if (gDn > 0) { g.globalAlpha = gDn; rect(yOf(150), yOf(75), "rgba(200,67,31,.28)", K.red, [10, 8]); g.globalAlpha = 1; }
+        // the ₹100 line the viewer expects, and the ₹25 gap
+        const ln = Math.max(F(t, tBack, tB5 - 0.1, 0.2), F(t, tB9, tOne, 0.2));
+        if (ln > 0) {
+          g.save(); g.globalAlpha = ln; g.setLineDash([22, 14]); g.strokeStyle = K.ink; g.lineWidth = 5;
+          g.beginPath(); g.moveTo(560, yOf(100)); g.lineTo(930, yOf(100)); g.stroke(); g.restore();
+        }
+        const gp = Math.max(F(t, t75, tB5 - 0.1, 0.2), F(t, tWal + 0.4, tOne, 0.2));
+        if (gp > 0 && v < 100) { g.globalAlpha = gp; rect(yOf(100), top, "rgba(200,67,31,.4)", null); g.globalAlpha = 1; }
+        // the counter
+        $("amt").textContent = "₹" + Math.round(v);
+        on($("amt"), 1); on($("amtl"), 1);
+        // the note rides on top of the column at the start, and drops in again before the loop
+        const nIn = 1 - F(t, tUp, 99, 0.2), nLoop = F(t, tOne + 0.1, 99, 0.25);
+        const drop = t < 0.6 ? Z.o3(t / 0.6 + 0.35) : 1, rest = top - 150;
+        if (t >= tOne) on($("note"), nLoop, X0 - 10, L(rest - 160, rest, Z.o3((t - tOne - 0.1) / Math.max(0.3, D - tOne - 0.5)) * 0.725));
+        else on($("note"), nIn, X0 - 10, L(rest - 160, rest, drop));
+        // percentages, each on its word
+        on($("pUp"), Math.max(F(t, tUp, tFall - 0.05, 0.15), F(t, tStill, tB8 - 0.1, 0.15)), 0, 0, Z.back((t - (t < tB7 ? tUp : tStill)) / 0.35));
+        on($("pDn"), Math.max(F(t, tFall, tB3 - 0.1, 0.15), F(t, tDF, tStill - 0.05, 0.15), F(t, tFF, tHP - 0.05, 0.15)), 0, 0,
+          Z.back((t - (t < tDF ? tFall : t < tFF ? tDF : tFF)) / 0.35));
+        on($("pUp2"), F(t, tHP, tB9 - 0.1, 0.15), 0, 0, Z.back((t - tHP) / 0.35));
+        on($("q"), F(t, tWhere, tB3 - 0.05, 0.15), 0, 0, Z.back((t - tWhere) / 0.4));
+        on($("l100"), F(t, tBack, tB5 - 0.1, 0.2), 0, yOf(100) - 760);     // labelled only while the viewer is guessing
+        on($("gapl"), F(t, t75 + 0.3, tB5 - 0.1, 0.2));
+        on($("no"), F(t, tNo, tB5 - 0.1, 0.12), 0, 0, 1.6 - 0.6 * Z.o3((t - tNo) / 0.25), -6);
+        on($("half"), F(t, tBig - 0.3, tB6 + 0.5, 0.2));
+        on($("sUp"), F(t, tB6, tB7 - 0.1, 0.2)); on($("sDn"), F(t, tDn6, tB7 - 0.1, 0.2));
+        on($("avg"), F(t, tB9, tOne, 0.2)); on($("avg0"), F(t, tB9 + 0.3, tOne, 0.2), 0, 0, Z.back((t - tB9 - 0.3) / 0.4));
+        on($("wal"), F(t, tWal, tOne, 0.2), 0, 0, Z.back((t - tWal) / 0.4));
+        // sources, one per stretch
+        const SRC = [[0, tB5, 0], [tB5, tB7, 1], [tB7, tB9, 2], [tB9, tOne, 3], [tOne, 99, 0]];
+        ["s0", "s1", "s2", "s3"].forEach((id) => { $(id).style.opacity = 0; });
+        for (const [a, b, i] of SRC) if (t >= a && t < b) $("s" + i).style.opacity = 1;
+        caps(t);
+      };
+      H.ready();
+    </script>
+  </body>
+</html>

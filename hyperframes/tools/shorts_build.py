@@ -247,6 +247,58 @@ S["il-buffalo"] = dict(
     ])
 
 
+# ---- India Ledger · Doesn't Add Up · money maths (10 Dec 2026). Pure arithmetic, no market data: every number is our
+# arithmetic and the setups are labelled illustrative on screen. Formulas from quant-trading-math (MIT), levels 4.5 and
+# 2.5 / 10.1, vendored in darwin-research/vendor/qtmath. Drafts for AK.
+# Short 3 · +50% then -50%. 100 x 1.5 x 0.5 = 75 (and 100 x 0.5 x 1.5 = 75); back from -50% needs +100%.
+S["il-halfhalf"] = dict(
+    channel="India Ledger", lang="en-IN", series="Doesn't Add Up", music=False,
+    title="Up 50%, down 50%. Why you have ₹75",
+    send="Almost everyone answers 'back to ₹100'; people forward it to win the argument.",
+    beats=[
+        ("b1", [("Your hundred rupees", "Your *₹100*"), ("goes up fifty percent.", "goes up *50%*")], ["Your hundred", "goes up"]),
+        ("b2", [("Then it falls fifty percent.", "then falls *50%*"), ("Where are you now?", "*Where* are you now?")],
+         ["Then it falls", "Where are"]),
+        ("b3", [("Up fifty, down fifty.", "Up 50, down 50"), ("Back to a hundred, right?", "Back to *₹100?*")], ["Up fifty", "Back to a hundred"]),
+        ("b4", [("No. You have seventy five.", "*No.* You have *₹75*")], ["No.", "seventy five"]),
+        ("b5", [("Because the fall", "Because the fall"), ("is half of a bigger number.", "is half of a *bigger* number")], ["Because the fall", "a bigger"]),
+        ("b6", [("Up fifty was fifty rupees.", "Up 50% = *+₹50*"), ("Down fifty was seventy five.", "Down 50% = *−₹75*")],
+         ["Up fifty was", "Down fifty was"]),
+        ("b7", [("Flip the order?", "Flip the order?"), ("Down first, then up.", "Down first, then up"), ("Still seventy five.", "Still *₹75*")],
+         ["Flip the", "Down first", "Still seventy"]),
+        ("b8", [("And to climb back from a fifty percent fall,", "Back from *−50%*"), ("you need a hundred percent gain.", "needs *+100%*")],
+         ["And to climb", "fifty percent fall", "a hundred percent"]),
+        ("b9", [("The average says zero.", "Average: *0%*"), ("Your wallet says minus twenty five.", "Your wallet: *−25%*"),
+                ("So, one more time:", "So, one more time…")],
+         ["The average", "Your wallet", "So, one more"]),
+    ])
+
+# Short 4 · the perfect tipster. 1,024 coin-flip guessers; one has 10/10 right in expectation (1,024 / 2^10);
+# P(at least one perfect) = 1 - (1 - 1/1024)^1024 = 63.2%.
+S["il-tipster"] = dict(
+    channel="India Ledger", lang="en-IN", series="Doesn't Add Up", music=False,
+    title="10 stock calls right in a row. Genius?",
+    send="Every family group has someone forwarding a tipster's 'perfect record'; this is the reply.",
+    beats=[
+        ("b1", [("Ten stock calls in a row.", "*10 calls* in a row"), ("All ten right.", "All ten *right*")], ["Ten stock", "All ten"]),
+        ("b2", [("Genius?", "*Genius?*"), ("Not so fast.", "Not so fast")], ["Genius", "Not so"]),
+        ("b3", [("Take a thousand and twenty four people", "Take *1,024* people"), ("who know nothing.", "who know *nothing*")],
+         ["Take a thousand", "who know"]),
+        ("b4", [("Each one just guesses:", "Each one guesses"), ("up or down.", "*up* or *down*"), ("Like a coin.", "like a *coin*")],
+         ["Each one", "Like a coin"]),
+        ("b5", [("After day one,", "After *day 1*"), ("about half are still perfect.", "*512* still perfect")], ["After day one", "about half"]),
+        ("b6", [("Day two, two fifty six.", "Day 2: *256*"), ("Day three, one twenty eight.", "Day 3: *128*")], ["Day two", "Day three"]),
+        ("b7", [("Keep going for ten days,", "Keep going: *10 days*"), ("and about one is left with a perfect record.", "*1* perfect record")],
+         ["Keep going", "about one"]),
+        ("b8", [("Pure luck.", "Pure *luck*"), ("The odds that at least one gets there:", "Odds at least one does:"),
+                ("sixty three percent.", "*63%*")],
+         ["Pure luck", "The odds", "sixty three"]),
+        ("b9", [("And the other thousand and twenty three?", "And the other *1,023?*"), ("Nobody screenshots those.", "Nobody *screenshots* those"),
+                ("So when someone shows you,", "So when someone shows you…")],
+         ["And the other", "Nobody", "So when"]),
+    ])
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 def tts(text, lang, path):
     cmd = os.environ.get("SHORTS_TTS_CMD_" + lang.upper().replace("-", "_"))

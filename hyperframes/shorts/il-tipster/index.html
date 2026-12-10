@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- India Ledger · Doesn't Add Up · "10 stock calls right in a row. Genius?". Reveal Loop Short, 1080 x 1920.
+     A thought experiment, labelled illustrative on screen: 1,024 people guess up or down, 50/50, for 10 days.
+     Expected perfect records after day d: 1,024 / 2^d (512, 256, 128 ... 1). P(at least one 10/10) =
+     1 - (1 - 1/1024)^1024 = 63.2%. Multiple testing and survivorship: quant-trading-math levels 2.5 and 10.1 (MIT,
+     vendored in darwin-research). The grid halves on the spoken day, so the counts on screen are the expected values. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>India Ledger: the perfect tipster</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/hf.js"></script>
+    <script src="assets/lib/shorts.js"></script>
+    <script src="assets/lib/ledger_short.js"></script>
+    <script src="story.js"></script>
+    <link rel="stylesheet" href="assets/css/shorts.css" />
+    <style>
+      #grid { position: absolute; left: 0; top: 0; }
+      #card { left: 190px; top: 330px; width: 700px; height: 540px; opacity: 0; }
+      #card .t { position: absolute; left: 40px; top: 34px; font: 400 30px/1 Plex, monospace; color: var(--muted); letter-spacing: .06em; }
+      #card .n { position: absolute; right: 40px; top: 28px; font: 700 40px/1 Oswald, sans-serif; color: var(--fg); }
+      .tk { position: absolute; width: 104px; height: 104px; border: 5px solid var(--fg); background: var(--card); }
+      .tk i { position: absolute; inset: 0; background: var(--acc); opacity: 0; }
+      .tk i::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font: 700 76px/1 Inter, sans-serif; color: var(--card); }
+      .tk s { position: absolute; left: 0; bottom: -40px; width: 104px; text-align: center; font: 400 26px/1 Plex, monospace; color: var(--muted); text-decoration: none; }
+      #ten { left: 560px; top: 760px; }
+      #gen { left: 64px; top: 930px; font-size: 170px; }
+      #genk { left: 40px; top: 1010px; width: 700px; }
+      #cnt { left: 64px; top: 250px; font-size: 150px; }
+      #cntl { left: 70px; top: 400px; }
+      #day { position: absolute; left: 640px; top: 290px; font: 700 64px/1 Oswald, sans-serif; color: var(--fg); white-space: nowrap; opacity: 0; }
+      #luck { left: 600px; top: 300px; background: var(--acc2); color: var(--card); }
+      #pick { left: 0; top: 0; }
+      #nos { left: 150px; top: 760px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.833" data-width="1080" data-height="1920">
+      <div id="rules" data-layout-ignore></div>
+      <canvas id="grid" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="vig" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <div class="kicker">INDIA LEDGER · DOESN'T ADD UP</div>
+      <div class="src" id="srcs" style="top: 166px">
+        <div id="s0">Illustrative thought experiment, not a real tipster · our arithmetic</div>
+        <div id="s1">Each guess is 50/50 · perfect records expected after each day: 1,024 ÷ 2 ÷ 2 … · our arithmetic</div>
+        <div id="s2">Chance at least one of 1,024 guessers goes 10 for 10: 1 − (1 − 1/1,024)¹⁰²⁴ = 63.2% · our arithmetic</div>
+        <div id="s3">Illustrative · Educational research, not investment advice · not SEBI-registered</div>
+      </div>
+      <div class="card" id="card"><div class="t">TIP RECORD · 10 CALLS</div><div class="n" id="cardn">0/10</div></div>
+      <div class="stamp" id="ten">10/10</div>
+      <div class="big" id="gen">GENIUS?</div>
+      <div class="strike" id="genk"></div>
+      <div class="big acc" id="cnt">1,024</div>
+      <div class="lab mut" id="cntl">PEOPLE GUESSING</div>
+      <div id="day">DAY 1</div>
+      <div class="chip red" id="luck">PURE LUCK</div>
+      <div class="lab acc" id="pick">10/10</div>
+      <div class="stamp" id="nos">NO SCREENSHOTS</div>
+      <div id="capband"></div>
+    </div>
+    <script>
+      LS.init();
+      const { H, B, E, A, caps, S } = SH.init(), Z = HF.ease, F = HF.fade, C = HF.clamp01, L = HF.lerp, on = LS.on;
+      window.__timelines.main = H.tl;
+      const $ = (id) => document.getElementById(id), D = S.dur, K = LS.C;
+      // ---- the tip record: ten boxes, two rows of five
+      const ticks = [];
+      for (let k = 0; k < 10; k++) {
+        const d = document.createElement("div"); d.className = "tk";
+        d.style.left = 40 + (k % 5) * 128 + "px"; d.style.top = 110 + Math.floor(k / 5) * 190 + "px";
+        d.innerHTML = `<i></i><s>DAY ${k + 1}</s>`; $("card").appendChild(d); ticks.push(d.firstChild);
+      }
+      const tAll = A("b1", "All ten"), tGen = B("b2"), tNot = A("b2", "Not so"), tTake = B("b3"), tKnow = A("b3", "who know"),
+        tEach = B("b4"), tCoin = A("b4", "Like a coin"), tD1 = B("b5"), tD2 = B("b6"), tD3 = A("b6", "Day three"), tKeep = B("b7"),
+        tOne = A("b7", "about one"), tLuck = B("b8"), tOdds = A("b8", "The odds"), t63 = A("b8", "sixty three"), tOther = B("b9"),
+        tNob = A("b9", "Nobody"), tSo = A("b9", "So when");
+      // ---- 1,024 guessers in a 32 x 32 grid; a fixed shuffle decides who keeps a perfect record longest
+      const N = 1024, COLS = 32, GAP = 24, GX = 540 - (COLS - 1) * GAP / 2, GY = 500;
+      const rank = new Array(N); { let s = 7; const p = [...Array(N).keys()];
+        for (let i = N - 1; i > 0; i--) { s = (s * 1103515245 + 12345) % 2147483648; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; }
+        p.forEach((dot, r) => { rank[dot] = r; }); }
+      // the moment each day is settled: days 1-3 on their words, days 4-10 quickly through "Keep going ..."
+      const DAYT = [0, tD1, tD2, tD3]; for (let d = 4; d <= 10; d++) DAYT.push(tKeep + 0.35 + (d - 4) * ((tOne - tKeep - 0.45) / 6));
+      const dayAt = (t) => { let d = 0; for (let k = 1; k <= 10; k++) if (t >= DAYT[k]) d = k; return d; };
+      // a dot of rank r stays perfect through day d while r < 1024 / 2^d; it drops out on the first day that fails
+      const outDay = (r) => { for (let d = 1; d <= 10; d++) if (r >= N >> d) return d; return 11; };
+      const OUT = rank.map(outDay), winner = rank.indexOf(0), dotXY = (i) => [GX + (i % COLS) * GAP, GY + Math.floor(i / COLS) * GAP];
+      const g = $("grid").getContext("2d");
+      H.render = (t) => {
+        g.clearRect(0, 0, 1080, 1920);
+        // ---- the opener (and the loop): a tip record filling in, one call at a time
+        const cardO = Math.max(1 - F(t, tTake - 0.2, 99, 0.25), F(t, tSo, 99, 0.3));
+        on($("card"), cardO, 0, 0, 1);
+        const filled = t >= tSo ? (t > D - 0.25 ? 1 : 0) : Math.min(10, Math.floor((t + 0.12) / 0.22) + 1);   // last frame = first frame
+        ticks.forEach((el, k) => { el.style.opacity = k < filled ? 1 : 0; });
+        $("cardn").textContent = filled + "/10";
+        on($("ten"), F(t, tAll + 0.15, tTake - 0.2, 0.12), 0, 0, 1.6 - 0.6 * Z.o3((t - tAll - 0.15) / 0.25), -7);
+        on($("gen"), F(t, tGen, tTake - 0.2, 0.15), 0, 0, Z.back((t - tGen) / 0.35));
+        on($("genk"), F(t, tNot, tTake - 0.2, 0.1)); $("genk").style.transform = `scaleX(${Z.o3((t - tNot) / 0.3)}) rotate(-4deg)`;
+        // ---- the grid
+        const gO = F(t, tTake, tSo, 0.3);
+        if (gO > 0) {
+          const day = dayAt(t), flick = t >= tEach && t < tD1;
+          for (let i = 0; i < N; i++) {
+            const [x, y] = dotXY(i), appear = C((t - tTake - (i / N) * 0.9) / 0.2);
+            const od = OUT[i], gone = od <= 10 ? C((t - DAYT[od]) / 0.25) : 0;
+            let col = K.acc;
+            if (flick) col = ((i * 2654435761 + Math.floor(t * 7) * 40503) >>> 0) % 2 ? K.acc : K.red;
+            g.globalAlpha = gO * appear;
+            g.beginPath(); g.arc(x, y, 9, 0, 7);
+            if (gone > 0) {
+              const red = F(t, tOther, tSo, 0.3);      // the 1,023 nobody screenshots
+              g.fillStyle = red > 0 ? `rgba(200,67,31,${0.15 + 0.55 * red})` : `rgba(20,22,26,${0.9 - 0.78 * gone})`;
+              if (red === 0 && gone < 1) g.fillStyle = `rgba(14,124,102,${1 - gone * 0.88})`;
+            } else g.fillStyle = col;
+            g.fill();
+          }
+          g.globalAlpha = 1;
+          // the last one standing
+          const w = F(t, tOne, tOther, 0.2);
+          if (w > 0) {
+            const [x, y] = dotXY(winner); g.globalAlpha = gO * w; LS.pin(g, [x, y], t, K.acc, 12); g.globalAlpha = 1;
+            on($("pick"), gO * w, x - 44, y - 92);
+          } else on($("pick"), 0);
+          // the counter: people, then perfect records, then the odds
+          const shown = t < tD1 ? N : N >> day;
+          if (t >= tOdds) $("cnt").textContent = Math.round(63 * Z.o2((t - t63 + 0.3) / 0.9)) + "%";
+          else $("cnt").textContent = LS.inr(shown);
+          $("cntl").textContent = t >= tOdds ? "CHANCE AT LEAST ONE GOES 10/10" : t >= tD1 ? "STILL A PERFECT RECORD" : "PEOPLE GUESSING";
+          if (t >= tOther) { $("cnt").textContent = "1,023"; $("cntl").textContent = "WRONG AT LEAST ONCE"; }
+          on($("cnt"), gO, 0, 0, t >= tOdds && t < tOther ? Z.back((t - tOdds) / 0.35) : 1); on($("cntl"), gO);
+          $("day").textContent = t < tEach ? "KNOW NOTHING" : t < tD1 ? "UP OR DOWN?" : "DAY " + day;
+          on($("day"), gO * F(t, tKnow, tLuck - 0.1, 0.15));
+        } else { on($("cnt"), 0); on($("cntl"), 0); on($("day"), 0); on($("pick"), 0); }
+        on($("luck"), F(t, tLuck, tOther - 0.1, 0.15), 0, 0, Z.back((t - tLuck) / 0.3));
+        on($("nos"), F(t, tNob, tSo - 0.05, 0.12), 0, 0, 1.6 - 0.6 * Z.o3((t - tNob) / 0.25), -6);
+        // ---- sources
+        const SRC = [[0, tTake, 0], [tTake, tLuck, 1], [tLuck, tOther, 2], [tOther, tSo, 3], [tSo, 99, 0]];
+        ["s0", "s1", "s2", "s3"].forEach((id) => { $(id).style.opacity = 0; });
+        for (const [a, b, i] of SRC) if (t >= a && t < b) $("s" + i).style.opacity = 1;
+        caps(t);
+      };
+      H.ready();
+    </script>
+  </body>
+</html>

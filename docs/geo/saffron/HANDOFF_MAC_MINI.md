@@ -16,13 +16,15 @@ voiced or rendered yet.** By AK's rule (18 Nov 2026), all of that happens on the
 ## Steps on the Mac Mini
 1. Bring in the Kurz engine (`src/looks/kurz/`) from `claude/intelligent-dijkstra-eqmiim`, and the three.js setup
    (`@remotion/three`, `three`, `@react-three/fiber`) from `claude/spiritual-channel-research` (`KT-paper-3d`).
-2. Open the five pending primary sources in `CLAIMS_LEDGER.md` §1 (Lok Sabha 6 Feb 2024; J&K Assembly reply of 12 Feb 2026;
-   *Ain-i-Akbari*; Godwin-Austen 1859; J&K Saffron Act 2007). Scenes S19 and S20 stay on HOLD until these are opened.
+2. Sources: four of the five were opened on 10 Dec 2026 (ledger P13–P16). **S19 is cleared.** Only the J&K Assembly
+   written reply of **11 Feb 2026** (PP2) is still unopened: jkla.nic.in refuses cloud sessions, so open the 11 Feb 2026
+   unstarred question list in a browser on the Mac Mini. If it isn't opened before the voice is recorded, S20 uses
+   Fallback B (Lok Sabha figures only).
 3. **Style test first:** build S05 (dawn harvest) and S13 (the lake drains, the terraces light up) in 2.5D. Render both
    and show AK before building the rest.
 4. Then build the rest of the sets, the cast (Gaanth the corm), the props and the terrain insert (from `hyperframes/samples/s02-terrain`).
    Record the voice, time the scenes to it, run the Kurz pre-ship checks and render.
 
-## Open decision
-- Depth-of-field blur: add `@react-three/postprocessing` (a real bokeh pass), or fake the blur on each card by its
-  distance. AK has not decided yet.
+## Decided (AK, 10 Dec 2026)
+- Depth-of-field blur: **fake it on each card by its distance** from the focus plane. Add `@react-three/postprocessing`
+  only if the S05/S13 style test looks flat.

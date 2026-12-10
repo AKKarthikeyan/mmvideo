@@ -51,7 +51,7 @@
 3. **Instanced flower fields:** thousands of crocus sprites as `InstancedMesh` across the plateau depth, each with its own breathe phase. Up close they become toon heads; far away, small cards.
 4. **Light:** one low warm key from the upper left (the autumn sun) with **soft shadows** cast by cards onto the ground cards (PCF soft), a cool hemisphere fill so shade never goes black, and **light shafts** as additive gradient planes angled through the haze.
 5. **Depth atmosphere:** exponential fog tinted `S.haze`, so far planes go lighter and bluer; floating motes as a particle volume (`three.quarks` is in `hyperframes/shared/vendor/` if needed).
-6. **Depth of field:** a bokeh pass (`@react-three/postprocessing`, add with AK's OK) or per-card blur by distance. Focus is pulled on the narrator's key word.
+6. **Depth of field (AK, 10 Dec 2026): fake it per card**, a CSS/texture blur set by each card's distance from the focus plane, animated for the focus pull on the narrator's key word. No `@react-three/postprocessing` unless the S05/S13 style test looks flat.
 7. **Finish:** the same grain, vignette and slight bloom as the 2D kit, so 2.5D and the terrain insert match.
 
 **Camera grammar (the reason to go 2.5D):**
@@ -192,15 +192,16 @@ Format: **VO** (claim IDs) · **Scene** (kind · set) · **What we see** · **In
 **See:** A grey `S.dust` haze drifts across violet fields and petals dull (ILLUSTRATIVE; no place named). Cut to an illustrated lab bench: two pots, clean vs dusted, with `KBadge` "−10.7 to −16.7 %". A crocin vial stays gold. **Gaanth coughs** under a dusty leaf. Source panel: "Lone, J. Ind. Bot. Soc. 84 (2005)".
 **In →** the wind from S17 turns grey.
 
-**S19 · 8:40–9:05** · `stage` · `kiln-ridge` · **HOLD (C25)**
-**VO (when PP1 is opened):** "Yet when Parliament asked, the government's reply said it had received no report of cement dust harming the flowers." *(C25)*
+**S19 · 8:40–9:05** · `stage` · `kiln-ridge` · **CLEARED (C25 verified, P13, 10 Dec 2026)**
+**VO:** "Yet when Parliament asked, the government's reply said it had received no report of cement dust harming the flowers." *(C25)*
 **Fallback VO:** cut this line; S18 ends on its own.
 **See:** The same ridge; a scroll with a red ribbon floats up (no doc cut-in), and the camera glides past it.
 
-**S20 · 9:05–9:35** · `stage` + `timeline` · **HOLD (C22, C23)**
+**S20 · 9:05–9:35** · `stage` + `timeline` · **HOLD for the main VO (C22: the 23.53 MT half needs PP2); Fallback B is cleared**
 **VO (when PP1 and PP2 are opened):** "Even how much saffron Kashmir grows is disputed. For the 2023–24 crop, one official reply to Parliament put it at two-point-six tonnes. The J&K government's own reply to its Assembly said twenty-three-point-five. Same crop. Same year. Two official numbers." *(C22)*
 **See:** Two weighing scales drop from the sky onto the plateau. The left one, under a tiny Parliament dome icon, holds 3 jars; the right one, under the Assembly icon, holds 24. Both tip and wobble; a red "?" assembles from three saffron threads. Each scale names its source on a small panel.
-**Fallback VO (if not opened in time):** "And nobody agrees on how much saffron the valley really grows. Official figures for the same year don't match." → still HOLD; this needs at least PP2 to say "official". If neither is opened, drop S20.
+**Fallback VO (if not opened in time):** "And nobody agrees on how much saffron the valley really grows. Official figures for the same year don't match." → still HOLD; this needs at least PP2 to say "official".
+**Fallback B (cleared, P13 only):** "Even the official numbers are shrinking. In a reply to Parliament, the government said Kashmir's saffron crop fell from eight tonnes in 2010–11 to two-point-six in 2023–24: down about two-thirds." *(C22b)* **See:** one scale under the Parliament icon; 8 jars drain to under 3, year labels 2010–11 → 2023–24, source panel "Lok Sabha, 6 Feb 2024". Use this if PP2 is not opened before the voice is recorded.
 
 ### ACT 7: Payoff (9:35–10:30)
 
@@ -233,7 +234,7 @@ No map for the cement beat: the experiment's site is not named in what was opene
 - **New props:** `crocus` (instanced), `thread`, `jar`, `scale`, `book` (The Book), `plough-blade`, `chimney`, `pot`, `vial`, `depth-gauge`.
 - **New counter visual:** `flowers` (scale ladder).
 - **Terrain insert:** copy `hyperframes/samples/s02-terrain`. Fetch the DEM with `terrain_dem.py` for the Kashmir basin (check the bounds against the house map), re-skin it to the `S` palette, add the lake sheet and the Baramulla opening, and render it to composite in Remotion.
-- **figures.json:** `sf_g_per_kg` 20–22 · `sf_flowers_kg` 45–50 · `sf_flowers_count` 1.13–1.50 lakh · `sf_mud_m` 1300 · `sf_bed_m` 1.5 · `sf_dust_loss` 10.71–16.66 · HOLD: `sf_prod_union_2324` 2.6 · `sf_prod_jk_2324` 23.53.
+- **figures.json:** `sf_g_per_kg` 20–22 · `sf_flowers_kg` 45–50 · `sf_flowers_count` 1.13–1.50 lakh · `sf_mud_m` 1300 · `sf_bed_m` 1.5 · `sf_dust_loss` 10.71–16.66 · `sf_prod_union_1011` 8.0 · `sf_prod_union_2324` 2.6 (P13) · HOLD: `sf_prod_jk_2324` 23.53 (PP2).
 - **Checks before render:** the Kurz pre-ship check (no frame without motion, no pop-in, no shot unchanged over 8 s, text in SAFE), every number through `KBadge`, honesty pills present, and every VO line's claim IDs matched against the ledger.
 
 **Style test first:** S05 (harvest dawn in 2.5D: the density and parallax benchmark) and S13 (the lake drains and the terraces light up). Show AK both before building the rest.

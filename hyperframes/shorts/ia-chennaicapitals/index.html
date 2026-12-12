@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- Indica Atlas · Not Where You Think · W5-05 "4 foreign capitals are closer to Chennai than Delhi". PAPER DIORAMA (10 Dec 2026),
+     the first Week 5 Short in the 3D paper look (AK 10 Dec: "Try Paper Cut out 3D for Indica Atlas"; script approved as written).
+     The map is an azimuthal equidistant projection centred on Chennai (tools/paper_aeqd.py), so the paper ring is exactly the
+     great-circle distance to Delhi everywhere on it. India: state tiles from community boundaries showing India's full official
+     outline (swap in Survey of India before publishing). Neighbours: Natural Earth 10m, India point-of-view edition, with India's
+     outline cut out; Pakistan and China are not drawn. Mount: tools/paper_mount.py (a frame, not sea).
+     The Maldives atolls are drawn as enlarged chips (at true size they are under a pixel). The race (b4) and the two buildings (b6)
+     are illustrations (said in the kit). Facts: MMVideo docs/geo/research/W5-05-chennaicapitals (C001-C008). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Indica Atlas: 4 foreign capitals closer to Chennai than Delhi (paper)</title>
+    <script type="importmap">{ "imports": { "three": "./assets/lib/three.module.min.js" } }</script>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/hf.js"></script>
+    <script src="assets/lib/shorts.js"></script>
+    <script src="story.js"></script>
+    <script src="assets/data/region.js"></script>
+    <script src="assets/data/mount.js"></script>
+    <link rel="stylesheet" href="assets/css/shorts.css" />
+    <style>
+      #root { --acc: #f2b233; background: #0a1626; }
+      #gl { position: absolute; left: 0; top: 0; }
+      #scrimT { height: 560px; background: linear-gradient(rgba(7, 16, 28, 0.86), rgba(7, 16, 28, 0.55) 50%, rgba(7, 16, 28, 0)); }
+      .tag { position: absolute; left: 0; top: 0; font: 700 40px/1 Oswald, sans-serif; letter-spacing: 0.05em; color: #07090d; background: #f7f3ea; padding: 8px 14px 9px;
+        white-space: nowrap; opacity: 0; box-shadow: 4px 6px 0 rgba(4, 8, 14, 0.5); }
+      .tag small { display: block; font: 600 28px/1 Inter, sans-serif; letter-spacing: 0.01em; margin-top: 6px; color: #2a2f38; }
+      .tag.warm { background: #e8892c; color: #14161a; } .tag.warm small { color: #33240f; }
+      .tag.acc { background: #f2b233; } .tag.acc small { color: #33270a; }
+      .tag.q { font-size: 58px; padding: 6px 18px 8px; }
+      .tag.hero { font-size: 64px; padding: 10px 20px 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.167" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920" data-layout-ignore></canvas>
+      <div id="scrimT" data-layout-ignore></div>
+      <div id="scrimB" data-layout-ignore></div>
+      <div id="vig" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <div class="kicker">INDICA ATLAS · NOT WHERE YOU THINK</div>
+      <div id="tags"></div>
+      <div id="capband"></div>
+    </div>
+    <script>
+      window.__sh = SH.init();
+      window.__timelines.main = window.__sh.H.tl;
+    </script>
+    <script type="module">
+      import * as THREE from "three";
+      import * as P3 from "./assets/lib/paper3d.js";
+      const { H, B, A, caps, S } = window.__sh, Z = HF.ease, F = HF.fade, L = HF.lerp;
+      const $ = (id) => document.getElementById(id), D = S.dur, RG = window.REGION, MOUNT = window.MOUNT;
+      const mk = (id, cls, html) => { const el = document.createElement("div"); el.id = id; el.className = "tag " + cls; el.innerHTML = html; $("tags").appendChild(el); return el; };
+      mk("tChe", "acc", "CHENNAI"); mk("tDel", "", "DELHI");
+      ["qLK", "qMV", "qBD", "qNP"].forEach((id) => mk(id, "q", "?"));
+      mk("nLK", "warm", "SRI LANKA<small>under 700 km</small>"); mk("nMV", "warm", "MALÉ<small>1,240 km</small>");
+      mk("nBD", "warm", "DHAKA<small>1,590 km</small>"); mk("nNP", "warm", "KATHMANDU<small>1,710 km</small>");
+      mk("rChe", "acc", "CHENNAI"); mk("rDel", "", "DELHI"); mk("rKtm", "warm", "KATHMANDU"); mk("rGap", "acc hero", "45 KM");
+      mk("tKm", "acc hero", "1,756 KM"); mk("sNay", "", "NAYPYIDAW"); mk("sThi", "", "THIMPHU");
+
+      // ---------- timing ----------
+      const tB2 = B("b2"), tWide = A("b2", "as wide"), tKm = A("b2", "seventeen hundred"), tB3 = B("b3"), tLK = A("b3", "Sri Lanka's"),
+        tMV = A("b3", "Then Malé"), tBD = A("b3", "Then Dhaka"), tB4 = B("b4"), tKtm = A("b4", "Kathmandu"), t45 = A("b4", "forty-five"),
+        tB5 = B("b5"), tB6 = B("b6"), tQ = A("b6", "Naypyidaw");
+      const scene4 = (t) => t >= tB4 - 0.04 && t < tB5 - 0.04, scene6 = (t) => t >= tB6 - 0.04 && t < D - 0.13;   // cutaways (hard cuts)
+
+      // ---------- scene: km, x east, y north of Chennai (azimuthal equidistant), world = (x, height, -y) ----------
+      const W = (p, h = 0) => new THREE.Vector3(p[0], h, -p[1]);
+      const renderer = P3.renderer($("gl"), 1080, 1920, { exposure: 1.0 });
+      const scene = new THREE.Scene(); scene.background = new THREE.Color("#0a1626");
+      const camera = new THREE.PerspectiveCamera(32, 1080 / 1920, 5, 80000);
+      camera.setViewOffset(1080, 1920, 0, 170, 1080, 1920);          // the target sits at y = 790 px, above the captions
+      scene.add(new THREE.HemisphereLight(0xfff8ec, 0x24303e, 1.2));
+      const sun = new THREE.DirectionalLight(0xfff0d8, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+      const SUN = new THREE.Vector3(-0.62, 0.58, 0.5).normalize(); scene.add(sun, sun.target);
+      const fill = new THREE.DirectionalLight(0xdfe8f2, 0.3); fill.position.set(3000, 2000, -3000); scene.add(fill);
+      const desk = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000), P3.paper("#0e1d31", { repeat: 1 / 600, glow: 0.12 }));
+      desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+
+      const pts = (r) => { const a = []; for (let i = 0; i < r.length; i += 2) a.push(new THREE.Vector2(r[i], r[i + 1])); return a; };
+      const shp = (rings) => { const s = new THREE.Shape(pts(rings[0])); rings.slice(1).forEach((h) => s.holes.push(new THREE.Path(pts(h)))); return s; };
+      const flat = (m, y) => { m.rotation.x = -Math.PI / 2; m.position.y = y; scene.add(m); return m; };
+      const poly = (a) => new THREE.Shape(a.map(([x, y]) => new THREE.Vector2(x, y)));
+      // the stepped navy mount (outermost lowest)
+      const MR = 15, MC = [["#13273f", "#3a5f8c"], ["#1d3a5d", "#4a74a6"], ["#2a5080", "#6a95c6"]];
+      MOUNT.slice().reverse().forEach((lv, k) => flat(P3.card(lv.polys.map(shp), { depth: MR, color: MC[k][0], edge: MC[k][1], glow: 0.1, repeat: 1 / 250 }), k * MR));
+      // India: a base card and one tile per state, as in ia-tigers
+      const BASE = 3 * MR, PL = 14, TL = 13, TOP = BASE + PL + TL + 3;
+      flat(P3.card(RG.outline.map(shp), { depth: PL, color: "#c2ad80", edge: "#e8dcc0", glow: 0.12, repeat: 1 / 250 }), BASE);
+      const TINTS = ["#efe5cf", "#e6d9bd", "#dccdab", "#e9ddc3"];
+      RG.states.forEach((s, i) => { s.jit = Math.round(6 * P3.rnd(i, 5)); s.top = BASE + PL + TL + s.jit;
+        flat(P3.card(s.polys.map(shp), { depth: TL + s.jit, color: TINTS[i % 4], edge: "#fffaf0", glow: 0.14, repeat: 1 / 250 }), BASE + PL); });
+      const inRing = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+        const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      const topAt = (p) => { for (const s of RG.states) for (const pl of s.polys) if (inRing(pl[0], p[0], p[1])) return s.top; return BASE + PL + TL; };
+
+      // neighbours: one step lower than India, muted; the four "closer" ones lift and turn warm at their line
+      const MUTE = [P3.paper("#8d887d", { glow: 0.12, repeat: 1 / 250 }), P3.paper("#b8b2a5", { glow: 0.14, repeat: 1 / 250 })];
+      const WARM = [P3.paper("#e8892c", { glow: 0.2, repeat: 1 / 250 }), P3.paper("#f6c08a", { glow: 0.22, repeat: 1 / 250 })];
+      const CTY = {}; const LIFT = 34;
+      RG.countries.forEach((c) => { if (c.iso === "MDV") return;
+        c.m = flat(P3.card(c.polys.map(shp), { depth: PL, mats: MUTE }), BASE); CTY[c.iso] = c; });
+      // the Maldives: chips along the atoll chain, enlarged so they read (the real atolls are under a pixel here)
+      const MDV = RG.countries.find((c) => c.iso === "MDV"), cen = MDV.polys.map((p) => { let x = 0, y = 0, n = p[0].length / 2; for (let i = 0; i < p[0].length; i += 2) { x += p[0][i]; y += p[0][i + 1]; } return [x / n, y / n]; });
+      cen.sort((a, b) => b[1] - a[1]);
+      const chipsAt = []; cen.forEach((c) => { if (!chipsAt.some((d) => Math.hypot(d[0] - c[0], d[1] - c[1]) < 36)) chipsAt.push(c); });
+      const chips = chipsAt.map((c, i) => { const m = P3.card([P3.ellipseShape(15 + 6 * P3.rnd(i, 3), 11 + 5 * P3.rnd(i, 4), 0.15, i + 2)], { depth: PL, mats: MUTE });
+        m.rotation.x = -Math.PI / 2; m.position.set(c[0], BASE, -c[1]); scene.add(m); return m; });
+      CTY.MDV = { m: null, chips };
+      const lifted = { LKA: tLK - 0.15, MDV: tMV - 0.1, BGD: tBD - 0.1, NPL: tB4 + 0.2 };
+      const liftU = (iso, t) => (iso in lifted ? P3.fold(t, lifted[iso], 0.45) : 0) * (1 - P3.fold(t, D - 0.35, 0.2));
+
+      // places
+      const PL_ = {}; RG.places.forEach((p) => { PL_[p.n] = p; });
+      const XY = (n) => [PL_[n].x, PL_[n].y];
+      const CHE = XY("Chennai"), DEL = XY("New Delhi"), KOT = XY("Sri Jayawardenepura Kotte"), MLE = XY("Malé"), DHA = XY("Dhaka"), KTM = XY("Kathmandu");
+      const RING = 1756, dAng = Math.atan2(DEL[1], DEL[0]);
+
+      // flag-pins: a paper pole with a flag card that turns to the camera
+      const pinMat = P3.paper("#2a2520", { glow: 0.1, repeat: 1 / 40 });
+      function pin(color, edge) { const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.BoxGeometry(9, 1, 9), pinMat); pole.castShadow = true; g.add(pole);
+        const fl = P3.card([poly([[0, 0], [170, 0], [170, -110], [0, -110]])], { depth: 5, color, edge, glow: 0.2, repeat: 1 / 60 }); g.add(fl);
+        scene.add(g); return { g, pole, fl }; }
+      const PH = 300;
+      const placePin = (pn, p, h0, u, az) => { pn.g.visible = u > 0.01; if (!pn.g.visible) return; pn.g.position.copy(W(p, h0)); pn.g.rotation.y = az;
+        const hh = PH * u; pn.pole.scale.y = hh; pn.pole.position.y = hh / 2; pn.fl.position.set(4, hh, 0); pn.fl.scale.setScalar(Math.max(u, 0.01)); };
+      const pChe = pin("#f2b233", "#ffe2a0"), pDel = pin("#f7f3ea", "#ffffff");
+      const qPins = [["LKA", KOT, "qLK", "nLK"], ["MDV", MLE, "qMV", "nMV"], ["BGD", DHA, "qBD", "nBD"], ["NPL", KTM, "qNP", "nNP"]].map(([iso, p, q, n]) => ({ iso, p, q, n, pn: pin("#f7f3ea", "#ffffff") }));
+
+      // the paper crow (top view, wings spread), and its thread, which swings round into the ring
+      const CR = [[0, 0.58], [0.07, 0.5], [0.09, 0.34], [0.3, 0.36], [0.56, 0.32], [0.82, 0.22], [1.0, 0.1], [0.93, 0.05], [0.98, -0.01], [0.86, -0.02], [0.9, -0.09],
+        [0.74, -0.07], [0.52, -0.07], [0.28, -0.1], [0.11, -0.2], [0.17, -0.55], [0, -0.62]];
+      const crowShape = poly([...CR, ...CR.slice(1, -1).reverse().map(([x, y]) => [-x, y])]);
+      const crow = new THREE.Group(); { const m = P3.card([crowShape], { depth: 0.06, color: "#1d1e22", edge: "#55585f", glow: 0.12, repeat: 1 / 2 }); m.rotation.x = -Math.PI / 2;
+        const eye = P3.card([P3.ellipseShape(0.035, 0.035, 0, 1)], { depth: 0.07, color: "#f2b233", repeat: 1 / 2, cast: false }); eye.rotation.x = -Math.PI / 2; eye.position.set(0.035, 0.02, -0.46);
+        const eye2 = eye.clone(); eye2.position.x = -0.035; crow.add(m, eye, eye2); } scene.add(crow);
+      const CRS = 330, RH = TOP + 22;                                   // crow half-span (km); the ring floats just above the map
+      const threadM = new THREE.Mesh(new THREE.BoxGeometry(1, 5, 16), P3.paper("#f2b233", { glow: 0.3, repeat: 1 / 40 })); threadM.castShadow = true; scene.add(threadM);
+      const NSEG = 180, ringSegs = Array.from({ length: NSEG }, (_, k) => { const a0 = dAng + (k / NSEG) * Math.PI * 2, a1 = dAng + ((k + 1.04) / NSEG) * Math.PI * 2, r0 = RING - 15, r1 = RING + 15, s = new THREE.Shape();
+        const n = 4; for (let j = 0; j <= n; j++) { const a = L(a0, a1, j / n); j ? s.lineTo(Math.cos(a) * r1, Math.sin(a) * r1) : s.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); }
+        for (let j = n; j >= 0; j--) { const a = L(a0, a1, j / n); s.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); }
+        const m = P3.card([s], { depth: 7, color: "#f2b233", edge: "#ffe2a0", glow: 0.3, repeat: 1 / 200 }); return flat(m, RH); });
+
+      // b5: a big paper "4" standing in the sea west of India
+      const four = new THREE.Group(); { const s = poly([[300, 0], [420, 0], [420, 160], [500, 160], [500, 270], [420, 270], [420, 700], [300, 700], [0, 270], [0, 160], [300, 160]]);
+        s.holes.push(new THREE.Path([new THREE.Vector2(300, 270), new THREE.Vector2(300, 520), new THREE.Vector2(130, 270)]));
+        const m = P3.card([s], { depth: 60, color: "#f2b233", edge: "#ffe2a0", glow: 0.25, repeat: 1 / 200 }); m.position.x = -250; four.add(m); } scene.add(four);
+      const FOURP = [-1330, 180];
+
+      // ---------- b4 cutaway: a tape-measure race on a cream desk (illustration). Built along +x, then turned to run up the screen ----------
+      const RX = 14000, RY = 0, SX = -880, FIN = SX + 1754, KEND = SX + 1708, LD = -110, LK = 110;          // race coords: x along the race, y across
+      const rp = (x, y) => [RX + y, RY + x];                                                                 // race -> map: the race runs north, up the screen
+      const raceDesk = flat(P3.card([poly([[RX - 2500, RY - 2600], [RX + 2500, RY - 2600], [RX + 2500, RY + 3000], [RX - 2500, RY + 3000]])], { depth: 12, color: "#efe6d2", edge: "#fffaf0", glow: 0.14, repeat: 1 / 400 }), 0);
+      const RT = 12;
+      const tapeMat = [P3.paper("#f2c230", { glow: 0.22, repeat: 1 / 60 }), P3.paper("#ffe48a", { glow: 0.22, repeat: 1 / 60 })];
+      const hookMat = P3.paper("#6e7178", { glow: 0.2, repeat: 1 / 40 });
+      const mkTape = (y) => { const g = new THREE.Group(), m = P3.card([poly([[0, -25], [1, -25], [1, 25], [0, 25]])], { depth: 5, mats: tapeMat }); m.rotation.x = -Math.PI / 2; g.add(m);
+        const ticks = []; for (let k = 10; k <= 1750; k += 10) { const big = k % 100 === 0, mid = k % 50 === 0, len = big ? 30 : mid ? 18 : 10, tk = new THREE.Mesh(new THREE.BoxGeometry(big ? 2.4 : 1.2, 1.2, len), pinMat); tk.position.set(k, 5.6, 25 - len / 2); g.add(tk); ticks.push([k, tk]); }
+        const head = new THREE.Mesh(new THREE.BoxGeometry(5, 22, 54), hookMat); head.castShadow = true; head.position.y = 11; g.add(head);
+        const caseM = new THREE.Mesh(new THREE.CylinderGeometry(48, 48, 40, 40), P3.paper("#c43c2c", { glow: 0.18, repeat: 1 / 60 })); caseM.castShadow = true;
+        const at = rp(SX, y); g.position.copy(W(at, RT)); g.rotation.y = Math.PI / 2; scene.add(g); caseM.position.copy(W(rp(SX - 50, y), RT + 20)); scene.add(caseM); return { g, m, ticks, head, caseM }; };
+      const tD = mkTape(LD), tK = mkTape(LK);
+      const finish = new THREE.Group(); { for (let k = 0; k < 24; k++) for (let c = 0; c < 2; c++) { const sq = new THREE.Mesh(new THREE.BoxGeometry(14, 3, 28), P3.paper((k + c) % 2 ? "#14161a" : "#f7f3ea", { glow: 0.2, repeat: 1 / 40 }));
+          sq.position.set(c * 14 - 7, 1.5, -(-336 + k * 28 + 14)); sq.receiveShadow = true; finish.add(sq); }
+        [-350, 350].forEach((y) => { const post = new THREE.Mesh(new THREE.BoxGeometry(12, 90, 12), P3.paper("#c43c2c", { glow: 0.2, repeat: 1 / 40 })); post.position.set(0, 45, -y); post.castShadow = true; finish.add(post); }); }
+      finish.position.copy(W(rp(FIN, 0), RT)); finish.rotation.y = Math.PI / 2; scene.add(finish);
+
+      // ---------- b6 cutaway: two paper buildings on a stage (illustration) ----------
+      const SXc = -16000, SYc = 0;
+      const stageM = flat(P3.card([poly([[SXc - 4000, SYc - 2600], [SXc + 4000, SYc - 2600], [SXc + 4000, SYc + 9000], [SXc - 4000, SYc + 9000]])], { depth: 14, color: "#e9dfc8", edge: "#fffaf0", glow: 0.14, repeat: 1 / 300 }), 0);
+      const layer = (g, s, col, edge, z, d = 10) => { const m = P3.card([poly(s)], { depth: d, color: col, edge: edge || col, glow: 0.18, repeat: 1 / 120 }); m.position.z = z; g.add(m); return m; };
+      const hall = new THREE.Group(); {
+        layer(hall, [[-320, 0], [320, 0], [320, 42], [-320, 42]], "#d8cdb5", "#f2ead8", 0, 40);
+        layer(hall, [[-230, 42], [230, 42], [230, 210], [-230, 210]], "#efe6d2", "#ffffff", 4, 24);
+        for (let k = -4; k <= 4; k++) layer(hall, [[k * 50 - 9, 50], [k * 50 + 9, 50], [k * 50 + 9, 200], [k * 50 - 9, 200]], "#b8963e", "#e3c46e", 29, 3);
+        layer(hall, [[-300, 205], [300, 205], [215, 265], [-215, 265]], "#8c3b2a", "#c46a50", 6, 26);
+        layer(hall, [[-215, 268], [215, 268], [150, 320], [-150, 320]], "#8c3b2a", "#c46a50", 8, 22);
+        layer(hall, [[-150, 323], [150, 323], [90, 368], [-90, 368]], "#8c3b2a", "#c46a50", 10, 18);
+        layer(hall, [[-16, 368], [16, 368], [0, 470]], "#d9a43a", "#f6d98a", 14, 8); }
+      const dzong = new THREE.Group(); {
+        layer(dzong, [[-320, 0], [320, 0], [280, 230], [-280, 230]], "#f4efe4", "#ffffff", 0, 30);
+        layer(dzong, [[-282, 196], [282, 196], [280, 230], [-280, 230]], "#a5352a", "#d8705e", 30, 3);
+        for (let r = 0; r < 2; r++) for (let k = -4; k <= 4; k++) layer(dzong, [[k * 58 - 12, 70 + r * 70], [k * 58 + 12, 70 + r * 70], [k * 58 + 12, 104 + r * 70], [k * 58 - 12, 104 + r * 70]], "#3a2b20", "#6b5240", 30, 2);
+        layer(dzong, [[-100, 230], [100, 230], [92, 335], [-92, 335]], "#f4efe4", "#ffffff", 6, 22);
+        layer(dzong, [[-93, 305], [93, 305], [92, 335], [-92, 335]], "#a5352a", "#d8705e", 28, 2);
+        layer(dzong, [[-135, 335], [135, 335], [80, 378], [-80, 378]], "#6b4a2e", "#a07a52", 8, 18);
+        layer(dzong, [[-80, 380], [80, 380], [36, 410], [-36, 410]], "#d9a43a", "#f6d98a", 10, 14);
+        layer(dzong, [[-10, 410], [10, 410], [0, 450]], "#d9a43a", "#f6d98a", 12, 6); }
+      const BX = 255, BS = 0.68; hall.position.set(SXc - BX, 14, -(SYc - 60)); dzong.position.set(SXc + BX, 14, -(SYc - 60)); hall.scale.setScalar(BS); dzong.scale.setScalar(BS); scene.add(hall, dzong);
+
+      // ---------- camera: [t, target x, target y, distance, azimuth (deg), pitch (deg)] ----------
+      const OPEN = [150, 330, 8300, 0, 52], CROW = [-60, 760, 7600, 0, 52], RINGW = [0, -60, 11600, 0, 60], SOUTHV = [-300, -420, 6900, 0, 52], NEV = [520, 900, 6900, 0, 52],
+        R0 = [RX, RY + 60, 3900, 0, 56], R1 = [RX, RY + FIN - 50, 1300, 0, 50], ST0 = [SXc, SYc + 120, 3300, 0, 20], ST1 = [SXc, SYc + 120, 3050, 0, 20];
+      const KEYS = [[0, ...OPEN], [tB2 + 0.2, ...OPEN], [tWide + 0.6, ...CROW], [tKm, ...CROW], [tKm + 1.6, ...RINGW], [tB3 + 0.2, ...RINGW], [tLK + 0.4, ...SOUTHV],
+        [tBD - 0.3, ...SOUTHV], [tBD + 0.5, ...NEV], [tB4 - 0.05, ...NEV],
+        [tB4, ...R0], [tKtm - 0.3, ...R0], [tKtm + 1.2, ...R1], [tB5 - 0.05, ...R1],
+        [tB5, ...RINGW], [tB6 - 0.05, ...RINGW], [tB6, ...ST0], [D - 0.14, ...ST1], [D - 0.13, ...OPEN], [D, ...OPEN]];
+      const keyAt = (t) => { let i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++;
+        const a = KEYS[i], b = KEYS[i + 1], u = P3.io((t - a[0]) / Math.max(1e-3, b[0] - a[0]));
+        return a.slice(1).map((v, k) => k === 2 ? Math.exp(L(Math.log(v), Math.log(b[k + 1]), u)) : L(v, b[k + 1], u)); };
+      const scr = (v) => P3.toScreen(v, camera, 1080, 1920);
+      const place = (id, x, y, o) => { const el = $(id); el.style.opacity = o; if (o > 0) { const xs = Math.max(40, Math.min(1080 - 130 - el.offsetWidth, x)), ys = Math.max(250, Math.min(1230 - el.offsetHeight, y));
+        el.style.transform = `translate(${Math.round(xs)}px, ${Math.round(ys)}px)`; } };
+      const onScr = (q) => q[0] > 20 && q[0] < 1000 && q[1] > 300 && q[1] < 1240;
+      const above = (id, p, gap = 14) => { const el = $(id); return [p[0] - el.offsetWidth / 2, p[1] - el.offsetHeight - gap]; };
+
+      H.render = (t) => {
+        const [tx, ty, dist, az, pitch] = keyAt(t), a = az * Math.PI / 180, p = pitch * Math.PI / 180;
+        camera.position.set(tx + Math.sin(a) * Math.cos(p) * dist, TOP + Math.sin(p) * dist, -ty + Math.cos(a) * Math.cos(p) * dist);
+        camera.near = dist * 0.02; camera.far = dist * 8; camera.updateProjectionMatrix(); camera.lookAt(tx, TOP, -ty); camera.updateMatrixWorld();
+        const box = dist * 0.75, ld = dist * 2;
+        sun.target.position.set(tx, 0, -ty); sun.position.copy(sun.target.position).addScaledVector(SUN, ld);
+        Object.assign(sun.shadow.camera, { left: -box, right: box, top: box, bottom: -box, near: ld * 0.2, far: ld * 2 }); sun.shadow.camera.updateProjectionMatrix();
+        sun.shadow.bias = -0.0004; sun.shadow.normalBias = dist * 0.0006;
+        const cut4 = scene4(t), cut6 = scene6(t), onMap = !cut4 && !cut6;
+
+        // ---- neighbours lift and warm
+        Object.entries(CTY).forEach(([iso, c]) => { const u = liftU(iso, t), warm = u > 0.35;
+          if (c.m) { c.m.position.y = BASE + LIFT * u; c.m.material = warm ? WARM : MUTE; }
+          if (c.chips) c.chips.forEach((m, i) => { m.position.y = BASE + LIFT * P3.fold(t, lifted.MDV + i * 0.012, 0.4) * (1 - P3.fold(t, D - 0.35, 0.2)); m.material = warm ? WARM : MUTE; }); });
+        // ---- pins: Chennai and Delhi, and four "?" pins (present in the first frame; they stay through the loop)
+        const pinU = 1;
+        placePin(pChe, CHE, topAt(CHE), pinU, a); placePin(pDel, DEL, topAt(DEL), pinU, a);
+        qPins.forEach((q) => placePin(q.pn, q.p, BASE + PL + LIFT * liftU(q.iso, t), pinU, a));
+        // ---- the crow flies Chennai -> Delhi, then sweeps the circle as a compass; the thread follows it
+        const fly = Z.io2((t - tB2 - 0.25) / Math.max(0.5, tKm - tB2 - 0.55)), sweep = Z.io2((t - tKm) / 2.3), gone = P3.fold(t, tB3 - 0.1, 0.6);
+        const ang = dAng + sweep * Math.PI * 2, tip = sweep > 0 ? [Math.cos(ang) * RING, Math.sin(ang) * RING] : [L(0, DEL[0], fly), L(0, DEL[1], fly)];
+        const crowOn = onMap && t > tB2 + 0.15 && gone < 0.999;
+        crow.visible = crowOn; if (crowOn) { const off = gone * 2600, hd = sweep > 0 ? ang + Math.PI / 2 : Math.atan2(DEL[1], DEL[0]);
+          crow.position.copy(W([tip[0] + Math.cos(hd) * off, tip[1] + Math.sin(hd) * off], RH + 120 + Math.sin(Math.PI * Math.min(fly, 1)) * 140 + gone * 300));
+          crow.rotation.set(0, hd - Math.PI / 2, 0); const fl = 0.8 + 0.2 * Math.abs(Math.sin(t * 9)); crow.scale.set(CRS * fl, CRS, CRS); }
+        const thrU = F(t, tB2 + 0.3, tB3 + 0.1, 0.3), tl = Math.hypot(tip[0], tip[1]);
+        threadM.visible = onMap && thrU > 0.02 && tl > 1; if (threadM.visible) { threadM.scale.set(tl, 1, thrU); threadM.position.copy(W([tip[0] / 2, tip[1] / 2], RH + 4)); threadM.rotation.set(0, Math.atan2(tip[1], tip[0]), 0); }
+        ringSegs.forEach((m, k) => { m.visible = onMap && sweep > (k + 0.5) / NSEG && t < D - 0.13; });
+        // ---- the big 4 (b5)
+        const f4 = P3.fold(t, tB5 + 0.35, 0.5); four.visible = onMap && f4 > 0.01 && t < tB6; if (four.visible) { four.position.copy(W(FOURP, BASE)); four.rotation.set(-(1 - f4) * Math.PI / 2, a, 0); four.scale.setScalar(1); }
+        // ---- the race (b4): both tapes unroll; Delhi reaches the finish, Kathmandu stops 46 km short
+        const run = (t - tB4 - 0.15) / 1.9;
+        const runL = (len) => Math.max(1, Math.min(len, 1754 * Z.io2(run)));
+        [[tD, 1754], [tK, 1708]].forEach(([tp, len]) => { const l = runL(len); tp.m.scale.x = l; tp.head.position.x = l; tp.ticks.forEach(([k, tk]) => { tk.visible = k <= l - 2; }); });
+        // ---- the stage (b6): the two buildings pop up like a pop-up book, and fold flat for the loop
+        const up = P3.fold(t, tB6 + 0.1, 0.55) * (1 - P3.fold(t, D - 0.55, 0.38));
+        hall.rotation.x = -(1 - up) * Math.PI / 2; dzong.rotation.x = -(1 - P3.fold(t, tB6 + 0.3, 0.55) * (1 - P3.fold(t, D - 0.55, 0.38))) * Math.PI / 2;
+        renderer.render(scene, camera);
+
+        // ---- tags: names and numbers only
+        const pinTop = (pp, h0) => scr(W(pp, h0 + PH + 20));
+        const opn = onMap ? 1 : 0;
+        place("tChe", ...(() => { const q = pinTop(CHE, topAt(CHE)); return [q[0] + 70, q[1] - 30]; })(), opn * (1 - F(t, tB3 + 0.2, 99, 0.2) + F(t, tB5, 99, 0.2)));
+        const dh = t >= tKm - 0.1 ? "DELHI<small>1,756 km</small>" : "DELHI"; if ($("tDel").dataset.h !== dh) { $("tDel").innerHTML = dh; $("tDel").dataset.h = dh; }
+        const dq = pinTop(DEL, topAt(DEL)); place("tDel", ...above("tDel", dq), onScr(dq) ? opn : 0);
+        qPins.forEach((q) => { const h0 = BASE + PL + LIFT * liftU(q.iso, t), s = pinTop(q.p, h0), named = liftU(q.iso, t) > 0.35;
+          const vis = onScr(s) ? opn : 0; place(q.q, ...above(q.q, s), vis * (named ? 0 : 1)); place(q.n, ...above(q.n, s), vis * (named ? 1 : 0)); });
+        const rs = scr(W([0, -RING], RH)); place("tKm", rs[0] - $("tKm").offsetWidth / 2, rs[1] - $("tKm").offsetHeight - 18, onMap ? F(t, tKm + 1.5, tB3 + 0.5, 0.25) : 0);
+        // race tags
+        const rr = cut4 ? 1 : 0, hD = scr(W(rp(SX + runL(1754), LD), RT + 40)), hK = scr(W(rp(SX + runL(1708), LK), RT + 40));
+        place("rChe", ...above("rChe", scr(W(rp(SX - 90, 0), RT + 90))), rr * (1 - F(t, tKtm + 0.1, 99, 0.25)));
+        const rv = rr * F(t, tB4 + 0.8, 99, 0.2); place("rDel", hD[0] - $("rDel").offsetWidth - 40, hD[1] - $("rDel").offsetHeight / 2, rv); place("rKtm", hK[0] + 40, hK[1] - $("rKtm").offsetHeight / 2, rv);
+        const gm = scr(W(rp((KEND + FIN) / 2, 0), RT));
+        place("rGap", gm[0] - $("rGap").offsetWidth / 2, gm[1] - $("rGap").offsetHeight / 2 + 40, rr * F(t, t45 - 0.25, 99, 0.2));
+        // stage tags
+        const sg = cut6 ? up : 0, sN = scr(W([SXc - BX, SYc - 60], 14)), sT = scr(W([SXc + BX, SYc - 60], 14));
+        place("sNay", sN[0] - $("sNay").offsetWidth / 2, sN[1] + 30, sg); place("sThi", sT[0] - $("sThi").offsetWidth / 2, sT[1] + 30, sg);
+        caps(t);
+      };
+      document.fonts.ready.then(() => H.ready());
+    </script>
+  </body>
+</html>

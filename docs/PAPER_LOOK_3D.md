@@ -17,6 +17,8 @@ AK's decisions:
   - Indica Atlas W4-09 Kedarnath as a paper relief: delivered 6 Dec, waiting for AK's verdict.
   - India Ledger "Where India's tigers live": script approved 7 Dec, built 7 Dec (`il-tiger`). On seeing it AK said "Needs changes" and moved it to Indica Atlas.
   - **Indica Atlas "7 in 10 wild tigers live in India. But where?" (`ia-tigers`): APPROVED by AK, 7 Dec 2026.** This is the first approved paper-look Short; use it as the reference for map Shorts.
+  - **Indica Atlas W5-05 "4 foreign capitals closer to Chennai than Delhi" (`ia-chennaicapitals`): APPROVED by AK, 10 Dec 2026.** The first Week 5 Short in the paper look, with paper cutaways between the map scenes.
+- **12 Dec 2026, Indica Atlas Week 5.** AK: "Yes, paper look". W5-06 to W5-14 are all made in the paper look, not mixed with the old map look.
 
 AK judges taste. Show AK a sample before rolling the look out on a channel, and never publish anything (AK uploads).
 
@@ -86,6 +88,22 @@ AK's four asks on the first cut were: bigger paper tigers, more paper feel, a st
 - **Less text:** keep only names and numbers on screen. Sources, method notes and "positions approximate" go in the YouTube kit description; keep "illustration" tags on illustrated scenes.
 - **Camera:** when pulling out of a close-up, go up first (an extra key above the spot), then across. A low swoop over the tiles looks wrong.
 
+### Distances from one city: a map centred on it (ia-chennaicapitals)
+
+`hyperframes/tools/paper_aeqd.py <out.js> [--center lon,lat] [--iso LKA,MDV,...] [--places ...]` cuts India's state tiles and neighbour cards in an azimuthal equidistant projection centred on one city (default Chennai).
+- In this projection, the straight line from the centre to any point is its true great-circle distance. A paper ring of radius r around the centre is exactly "everything within r km". The tool prints a check: on-screen distance against great-circle distance for every place (W5-05: within 1 km).
+- Neighbour cards come from Natural Earth 10m admin-0, India point-of-view edition (`ne_10m_admin_0_countries_ind`), with India's outline cut out, so no neighbour card ever covers India's official outline. Leave out countries the story doesn't need (W5-05 drew no Pakistan or China).
+- Tiny islands (the Maldives) are under a pixel at this scale: draw them as enlarged chips, and say so in the description.
+- `paper_mount.py` reads this output too (region.js), and mounts India and its neighbours together.
+- Run both with `~/docling-env313/bin/python` (shapely).
+
+What the W5-05 build taught:
+- A portrait frame is narrow. A cutaway that compares lengths (the tape-measure race) must run up the screen, not across it. Make the objects narrower than the difference you want seen (tapes 50 km wide for a 46 km gap).
+- A crow that flies to Delhi and then sweeps the ring like a compass reads at once: show how a shape is made, not just the shape.
+- `shorts_build.py` cue names are shared by every beat. A name used twice overwrites the first.
+- Hide a map tag when its anchor is off screen, or the tags pile up at the clamp edge.
+- Set a tag's innerHTML only when its text changes, or `hf.py check` reports line_unread.
+
 ## Rules that still apply
 
 - No CC BY-SA images. Pexels, Pixabay and AI images need AK's yes. The paper look is drawn in code, so it needs none.
@@ -103,6 +121,8 @@ AK's four asks on the first cut were: bigger paper tigers, more paper feel, a st
 - `hyperframes/shared/lib/ledger_short.js`: India Ledger Short helpers, used by `il-tiger`.
 - `hyperframes/shorts/ia-kedarnath-paper/`: the Indica Atlas sample page, with its relief data. Its voice is the approved ia-kedarnath voice, muxed in after the render.
 - `hyperframes/shorts/ia-tigers/`: **the approved Indica Atlas tigers Short** (page, story, script, YouTube kit, mount and state data). Build: `shorts_build.py story ia-tigers`, `hf.py sync`, `hf.py check ia-tigers`, `hf.py render ia-tigers`, then `shorts_build.py mux ia-tigers` (Indica music bed) and `shorts_build.py kit ia-tigers`.
+- `hyperframes/tools/paper_aeqd.py`: India and its neighbours as paper tiles on a map centred on one city.
+- `hyperframes/shorts/ia-chennaicapitals/`: **the approved W5-05 Short** (page, story, script, YouTube kit, region and mount data). Same build steps as ia-tigers.
 - `hyperframes/shorts/il-tiger/`: the first cut, made for India Ledger (voice only). Kept for comparison.
 
 Fonts, CSS and `assets/lib` inside each Short are copied in by `hf.py sync`, so they are not committed. Voice mp3s and renders are not in git either; `shorts_build.py story` remakes the voice from the script (MiniMax, Diligent Man).
@@ -111,4 +131,5 @@ Fonts, CSS and `assets/lib` inside each Short are copied in by `hf.py sync`, so 
 
 - Inner Chariot: `Common/Visuals/Samples/Paper cutout (Inner Chariot)/` (v1, v2, v3 and the 3D test, with a README).
 - Indica Atlas: `Indica Atlas/02 Shorts/Paper Look Samples/`, with a README: `09_kedarnath_PAPER-SAMPLE_2026-12-06.mp4` (awaiting AK) and `tigers_PAPER-SAMPLE_2026-12-07.mp4` (approved). The tigers YouTube kit is in `Indica Atlas/04 YouTube Kit/Paper Look Samples - Metadata/`.
+- Indica Atlas Week 5: `Indica Atlas/02 Shorts/Week 5 - Shorts - DRAFT 2026-12-07/05_chennaicapitals.mp4` (approved), kit in `Indica Atlas/04 YouTube Kit/Week 5 - Metadata/05_chennaicapitals*`.
 - India Ledger: `MMVideo/out/india_ledger/shorts/paper-samples/6-tigers_PAPER-SAMPLE_2026-12-07.mp4` (the first cut).

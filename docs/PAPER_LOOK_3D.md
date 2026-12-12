@@ -19,6 +19,7 @@ AK's decisions:
   - **Indica Atlas "7 in 10 wild tigers live in India. But where?" (`ia-tigers`): APPROVED by AK, 7 Dec 2026.** This is the first approved paper-look Short; use it as the reference for map Shorts.
   - **Indica Atlas W5-05 "4 foreign capitals closer to Chennai than Delhi" (`ia-chennaicapitals`): APPROVED by AK, 10 Dec 2026.** The first Week 5 Short in the paper look, with paper cutaways between the map scenes.
 - **12 Dec 2026, Indica Atlas Week 5.** AK: "Yes, paper look". W5-06 to W5-14 are all made in the paper look, not mixed with the old map look.
+  - **Indica Atlas W5-06 "Punjab's capital isn't in Punjab" (`ia-chandigarh`): APPROVED by AK, 12 Dec 2026.** A local map: a 380 km disc around Chandigarh, fine enough to show a 12 km city.
 
 AK judges taste. Show AK a sample before rolling the look out on a channel, and never publish anything (AK uploads).
 
@@ -104,6 +105,15 @@ What the W5-05 build taught:
 - Hide a map tag when its anchor is off screen, or the tags pile up at the clamp edge.
 - Set a tag's innerHTML only when its text changes, or `hf.py check` reports line_unread.
 
+### A small place on a local map (ia-chandigarh)
+
+`hyperframes/tools/paper_local.py <out.js> --center lon,lat --radius 380 [--fine Name:km,...] [--near "A>B"]` cuts only the states near one point, clipped to a disc, with finer detail for the states named in --fine. Use it when the subject is too small for paper_aeqd.py: its whole-India settings (3 km simplification, 3.5 km inset) would erase Chandigarh. `--near` writes the closest pair of points between two states, for a paper ruler (W5-06: Chandigarh to Himachal Pradesh, 12 km). No neighbouring country is drawn. Run it with `~/docling-env313/bin/python` (shapely).
+
+What the W5-06 build taught:
+- When a tile slides out to show a split (Haryana in 1966), bring it back before the close-up. Left out, it leaves bare paper that reads as a third state.
+- A voice clip whose last word is soft can be misread by whisper. Pad the clip with 1 s of silence before `verify`; if it still fails, re-voice that beat with `shorts_build.py story <id> --fresh bN`.
+- Map thickness should scale with camera distance, or a close-up on a small tile looks like a brick.
+
 ## Rules that still apply
 
 - No CC BY-SA images. Pexels, Pixabay and AI images need AK's yes. The paper look is drawn in code, so it needs none.
@@ -123,6 +133,8 @@ What the W5-05 build taught:
 - `hyperframes/shorts/ia-tigers/`: **the approved Indica Atlas tigers Short** (page, story, script, YouTube kit, mount and state data). Build: `shorts_build.py story ia-tigers`, `hf.py sync`, `hf.py check ia-tigers`, `hf.py render ia-tigers`, then `shorts_build.py mux ia-tigers` (Indica music bed) and `shorts_build.py kit ia-tigers`.
 - `hyperframes/tools/paper_aeqd.py`: India and its neighbours as paper tiles on a map centred on one city.
 - `hyperframes/shorts/ia-chennaicapitals/`: **the approved W5-05 Short** (page, story, script, YouTube kit, region and mount data). Same build steps as ia-tigers.
+- `hyperframes/tools/paper_local.py`: a local paper map, a disc around one point with fine detail, for small places.
+- `hyperframes/shorts/ia-chandigarh/`: **the approved W5-06 Short** (page, story, script, YouTube kit, region and mount data). Same build steps as ia-tigers.
 - `hyperframes/shorts/il-tiger/`: the first cut, made for India Ledger (voice only). Kept for comparison.
 
 Fonts, CSS and `assets/lib` inside each Short are copied in by `hf.py sync`, so they are not committed. Voice mp3s and renders are not in git either; `shorts_build.py story` remakes the voice from the script (MiniMax, Diligent Man).
